@@ -5,6 +5,7 @@ import { CheckForm, CheckErrorState } from "@/components/pages/careers/offers/ch
 import { InternshipResult } from "@/components/pages/careers/internships";
 import { checkInternshipRequest } from "@/stores/useInternshipsStore";
 import type { APIInternshipRequest } from "@/data/internships";
+import { resolveStorageUrl } from "@/lib/api/file";
 
 interface CheckSearchParams {
   email?: string;
@@ -39,9 +40,11 @@ function CheckInternshipPage() {
       if (!found) {
         throw new Error("Aucune demande de stage ne correspond à l'email et au token renseignés.");
       }
-      setRequest(found);
+      setRequest({ ...found, cvUrl: resolveStorageUrl(found.cvUrl) });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Une erreur est survenue lors de la recherche.");
+      setError(
+        err instanceof Error ? err.message : "Une erreur est survenue lors de la recherche.",
+      );
       setRequest(null);
     } finally {
       setIsLoading(false);
@@ -71,7 +74,9 @@ function CheckInternshipPage() {
   return (
     <div className="container max-w-2xl mx-auto px-4 py-12 md:py-16">
       <div className="text-center mb-8 space-y-2">
-        <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground">Suivi de demande de stage</h1>
+        <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground">
+          Suivi de demande de stage
+        </h1>
         <p className="text-sm text-muted-foreground">
           Consultez l'état d'avancement de votre demande de stage.
         </p>
@@ -80,7 +85,9 @@ function CheckInternshipPage() {
       {isLoading && !request && (
         <div className="flex flex-col items-center justify-center p-12 space-y-3 rounded-2xl border border-border bg-card">
           <Loader2 size={32} className="animate-spin text-primary" />
-          <p className="text-sm text-muted-foreground font-medium">Vérification de votre demande…</p>
+          <p className="text-sm text-muted-foreground font-medium">
+            Vérification de votre demande…
+          </p>
         </div>
       )}
 
@@ -91,7 +98,14 @@ function CheckInternshipPage() {
       )}
 
       {!isLoading && !error && !request && (
-        <CheckForm email={email} onEmailChange={setEmail} token={token} onTokenChange={setToken} onSubmit={handleSubmit} isLoading={isLoading} />
+        <CheckForm
+          email={email}
+          onEmailChange={setEmail}
+          token={token}
+          onTokenChange={setToken}
+          onSubmit={handleSubmit}
+          isLoading={isLoading}
+        />
       )}
     </div>
   );
