@@ -11,15 +11,20 @@ type Props = { open: boolean; onOpenChange: (v: boolean) => void };
 
 export function SearchDialog({ open, onOpenChange }: Props) {
   const [q, setQ] = useState("");
+  const [modalPerPage, setModalPerPage] = useState(8);
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
   const { queries, pages, pushPage, pushQuery, clearAll } = useSearchHistory();
-  const { items: results } = useGlobalSearchData(q, { limit: 8, debounceMs: 150 });
+  const { items: results, meta, isLoading: searchLoading } = useGlobalSearchData(q, { perPage: modalPerPage, debounceMs: 150 });
 
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 50);
     else setQ("");
   }, [open]);
+
+  useEffect(() => {
+    setModalPerPage(8);
+  }, [q]);
 
 
   const goToItem = (item: SearchItem) => {
@@ -152,6 +157,12 @@ export function SearchDialog({ open, onOpenChange }: Props) {
                   )}
                 </>
               )}
+            </div>
+          ) : searchLoading ? (
+            <div className="space-y-2 p-2" aria-busy="true">
+              {Array.from({ length: 4 }).map((_, index) => (
+                <div key={index} className="h-16 animate-pulse rounded-md bg-muted/80" />
+              ))}
             </div>
           ) : results.length === 0 ? (
             <p className="p-6 text-center text-sm text-muted-foreground">Aucun résultat pour « {q} ».</p>
