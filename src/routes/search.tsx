@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import { SiteShell } from "@/components/site/SiteShell";
-import { searchItems, categoriesForType, TYPE_LABELS } from "@/lib/search";
+import { categoriesForType, TYPE_LABELS } from "@/lib/search";
 import { type SearchType } from "@/data/categories";
 import { useSearchHistory } from "@/hooks/use-search-history";
 import { buildShareUrl } from "@/lib/share/build-share-url";
@@ -21,6 +21,7 @@ import {
   type SearchSortOption,
   type SearchSortDirection,
 } from "@/components/pages/search";
+import { Pagination } from "@/components/site/Pagination";
 
 // 1. Schéma de validation dérivé des sources uniques
 const searchSchema = z.object({
@@ -29,6 +30,8 @@ const searchSchema = z.object({
   category: fallback(z.string(), "Toutes").default("Toutes"),
   sortBy: fallback(z.enum(SEARCH_SORT_OPTIONS), "relevance").default("relevance"),
   sortDir: fallback(z.enum(SEARCH_SORT_DIRECTIONS), "asc").default("asc"),
+  page: fallback(z.number().min(1), 1).default(1),
+  perPage: fallback(z.number().min(1).max(100), 20).default(20),
 });
 
 export const Route = createFileRoute("/search")({
@@ -47,12 +50,12 @@ export const Route = createFileRoute("/search")({
 
 function SearchPage() {
   // 2. Récupération des paramètres typés depuis l'URL
-  const { q, type, category, sortBy, sortDir } = Route.useSearch();
+  const { q, type, category, sortBy, sortDir, page, perPage } = Route.useSearch();
   const navigate = useNavigate({ from: "/search" });
   const [input, setInput] = useState(q);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { pushQuery, pushPage } = useSearchHistory();
-  const { services, projects, formations, articles, faqs, jobs, resources, ecosystemSites } = useGlobalSearchData();
+  const { items: matched, meta, isLoading: searchLoading } = useGlobalSearchData(q, { type, page, perPage });
 
   useEffect(() => setInput(q), [q]);
 
@@ -66,19 +69,11 @@ function SearchPage() {
     }
   }, [filtersOpen]);
 
-  const categories = useMemo(
-    () => categoriesForType(type, services, projects, formations, articles, faqs, jobs, resources, ecosystemSites),
-    [type, services, projects, formations, articles, faqs, jobs, resources, ecosystemSites]
-  );
-
-  const matched = useMemo(
-    () => searchItems(q, services, projects, formations, articles, faqs, jobs, resources, ecosystemSites, { type, category }),
-    [q, services, projects, formations, articles, faqs, jobs, resources, ecosystemSites, type, category]
-  );
+  const categories = useMemo(() => categoriesForType(type, matched), [type, matched]);
 
   // 3. Tri appliqué après le filtrage
   const results = useMemo(() => {
-    const list = [...matched];
+    const list = category === "Toutes" ? [...matched] : matched.filter((item) => item.category === category);
     const dir = sortDir === "desc" ? -1 : 1;
 
     switch (sortBy) {
@@ -108,14 +103,14 @@ function SearchPage() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    updateSearch({ q: input.trim() });
+    updateSearch({ q: input.trim(), page: 1 });
   };
 
-  const setType = (t: SearchType | "all") => updateSearch({ type: t, category: "Toutes" });
-  const setCategory = (c: string) => updateSearch({ category: c });
-  const setSortBy = (s: SearchSortOption) => updateSearch({ sortBy: s, sortDir: "asc" });
-  const setSortDir = (d: SearchSortDirection) => updateSearch({ sortDir: d });
-  const resetFilters = () => updateSearch({ type: "all", category: "Toutes", sortBy: "relevance", sortDir: "asc" });
+  const setType = (t: SearchType | "all") => updateSearch({ type: t, category: "Toutes", page: 1 });
+  const setCategory = (c: string) => updateSearch({ category: c, page: 1 });
+  const setSortBy = (s: SearchSortOption) => updateSearch({ sortBy: s, sortDir: "asc", page: 1 });
+  const setSortDir = (d: SearchSortDirection) => updateSearch({ sortDir: d, page: 1 });
+  const resetFilters = () => updateSearch({ type: "all", category: "Toutes", sortBy: "relevance", sortDir: "asc", page: 1 });
 
   const activeFilterCount =
     (type !== "all" ? 1 : 0) + (category !== "Toutes" ? 1 : 0) + (sortBy !== "relevance" ? 1 : 0);
@@ -165,8 +160,17 @@ function SearchPage() {
             <SearchResultsCount query={q} type={type} category={category} count={results.length} />
             <SearchGrid
               items={results}
+              isLoading={searchLoading}
               onNavigate={(item) => pushPage({ id: item.id, title: item.title, url: item.url, type: item.type })}
             />
+            {meta && meta.last_page > 1 && (
+              <Pagination
+                currentPage={meta.current_page}
+                lastPage={meta.last_page}
+                onPageChange={(nextPage) => updateSearch({ page: nextPage })}
+                meta={meta}
+              />
+            )}
           </div>
         </div>
       </section>
