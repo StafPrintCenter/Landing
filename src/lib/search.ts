@@ -1,12 +1,6 @@
-import { type APIService } from "@/data/services";
-import { type APIProject } from "@/data/projects";
-import { type APIFormation } from "@/data/trainings";
-import { type APIArticle } from "@/data/articles";
-import { type APIFaq } from "@/data/faqs";
-import { type APIJobOffer } from "@/data/jobs";
-import { type APIResource } from "@/data/resources";
-import { type APIEcosystemSite } from "@/data/ecosystem";
 import { type SearchType, SEARCH_TYPE_LABELS } from "@/data/categories";
+import { resolveApiUrl } from "@/lib/api/resolve-url";
+import type { PublicSearchApiResult, PublicSearchParams, PublicSearchResponse } from "@/data/search";
 
 export type { SearchType };
 export const TYPE_LABELS = SEARCH_TYPE_LABELS;
@@ -35,170 +29,142 @@ export type SearchItem = {
   faqId?: string;
 };
 
-function norm(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+export type { PublicSearchApiResult, PublicSearchParams, PublicSearchResponse } from "@/data/search";
+
+const API_TYPE_BY_FRONTEND_TYPE: Partial<Record<SearchType, PublicSearchApiResult["type"]>> = {
+  article: "article",
+  service: "service",
+  project: "project",
+  formation: "training",
+  faq: "faq",
+  job: "job_offer",
+  resource: "resource",
+  site: "ecosystem_site",
+};
+
+function identifierFromHref(href: string): string {
+  const segments = href.split("/").filter(Boolean);
+  return decodeURIComponent(segments.at(-1) ?? "");
 }
 
-/**
- * Génère l'index de recherche dynamiquement en injectant les données
- */
-function buildSearchIndex(
-  apiServices: APIService[],
-  apiProjects: APIProject[],
-  apiFormations: APIFormation[],
-  apiArticles: APIArticle[],
-  apiFaqs: APIFaq[],
-  apiJobs: APIJobOffer[],
-  apiResources: APIResource[],
-  apiEcosystemSite: APIEcosystemSite[],
-): SearchItem[] {
-  const services = Array.isArray(apiServices) ? apiServices : [];
-  const projects = Array.isArray(apiProjects) ? apiProjects : [];
-  const formations = Array.isArray(apiFormations) ? apiFormations : [];
-  const articles = Array.isArray(apiArticles) ? apiArticles : [];
-  const faqs = Array.isArray(apiFaqs) ? apiFaqs : [];
-  const jobs = Array.isArray(apiJobs) ? apiJobs : [];
-  const resources = Array.isArray(apiResources) ? apiResources : [];
-  const ecosystemSite = Array.isArray(apiEcosystemSite) ? apiEcosystemSite : [];
+export function mapPublicSearchResult(result: PublicSearchApiResult): SearchItem | null {
+  const identifier = identifierFromHref(result.href);
 
-  return [
-    ...services.map<SearchItem>((s) => ({
-      id: `service-${s.slug}`,
-      type: "service",
-      title: s.title,
-      description: s.short,
-      category: s.category,
-      url: `/services/${s.slug}`,
-      params: { slug: s.slug },
-      routePattern: "/services/$slug",
-      keywords: norm(`${s.title} ${s.short} ${s.long}`),
-    })),
-    ...projects.map<SearchItem>((p) => ({
-      id: `project-${p.id}`,
-      type: "project",
-      title: p.title,
-      description: p.description,
-      category: p.category,
-      image: p.cover,
-      url: `/projects?open=${p.id}`,
-      routePattern: "/projects",
-      keywords: norm(`${p.title} ${p.description} ${p.client} ${p.category}`),
-      projectId: p.id,
-    })),
-    ...formations.map<SearchItem>((f) => ({
-      id: `formation-${f.id}`,
-      type: "formation",
-      title: f.title,
-      description: f.short,
-      category: f.theme,
-      url: `/trainings/${f.id}`,
-      params: { id: f.id },
-      routePattern: "/trainings/$id",
-      keywords: norm(`${f.title} ${f.short} ${f.theme} ${f.level} ${f.objectives.join(" ")}`),
-    })),
-    ...articles.map<SearchItem>((a) => ({
-      id: `article-${a.slug}`,
-      type: "article",
-      title: a.title,
-      description: a.excerpt,
-      category: a.category,
-      image: a.cover,
-      url: `/articles/${a.slug}`,
-      params: { slug: a.slug },
-      routePattern: "/articles/$slug",
-      keywords: norm(`${a.title} ${a.excerpt} ${a.category}`),
-    })),
-    ...faqs.map<SearchItem>((f) => ({
-      id: `faq-${f.id}`,
-      type: "faq",
-      title: f.question,
-      description: f.answer,
-      category: f.category,
-      url: `/faqs?open=${f.id}`,
-      routePattern: "/faqs",
-      keywords: norm(`${f.question} ${f.answer} ${f.category}`),
-      faqId: f.id,
-    })),
-    ...jobs.map<SearchItem>((j) => ({
-      id: `job-${j.slug}`,
-      type: "job",
-      title: j.title,
-      description: j.description,
-      category: j.contractType,
-      url: `/careers/${j.slug}`,
-      params: { slug: j.slug },
-      routePattern: "/careers/offers/$slug",
-      keywords: norm(`${j.title} ${j.department} ${j.location} ${j.contractType} ${j.description}`),
-    })),
-    ...resources.map<SearchItem>((r) => ({
-      id: `resources-${r.slug}`,
-      type: "resource",
-      title: r.title,
-      description: r.short,
-      category: r.category,
-      image: r.cover ?? undefined,
-      url: `/tools/ressources/${r.slug}`,
-      params: { slug: r.slug },
-      routePattern: "/tools/ressources/$slug",
-      keywords: norm(`${r.title} ${r.short} ${r.category}`),
-    })),
-    ...ecosystemSite.map<SearchItem>((e) => ({
-      id: `ecosystem-${e.id}`,
-      type: "site",
-      title: e.name,
-      description: e.description,
-      category: e.category,
-      image: e.logoUrl,
-      url: `/tools/ecosystem?query=${encodeURIComponent(e.name)}`,
-      routePattern: "/tools/ecosystem",
-      keywords: norm(`${e.name} ${e.description} ${e.category}`),
-    })),
-  ];
+  switch (result.type) {
+    case "service":
+      return {
+        id: `service-${identifier || result.id}`,
+        type: "service",
+        title: result.title,
+        description: result.description,
+        url: `/services/${identifier}`,
+        params: { slug: identifier },
+        routePattern: "/services/$slug",
+        keywords: `${result.title} ${result.description}`,
+      };
+    case "project":
+      return {
+        id: `project-${result.id}`,
+        type: "project",
+        title: result.title,
+        description: result.description,
+        url: `/projects?open=${result.id}`,
+        routePattern: "/projects",
+        keywords: `${result.title} ${result.description}`,
+        projectId: result.id,
+      };
+    case "training":
+      return {
+        id: `formation-${result.id}`,
+        type: "formation",
+        title: result.title,
+        description: result.description,
+        url: `/trainings/${result.id}`,
+        params: { id: result.id },
+        routePattern: "/trainings/$id",
+        keywords: `${result.title} ${result.description}`,
+      };
+    case "article":
+      return {
+        id: `article-${identifier || result.id}`,
+        type: "article",
+        title: result.title,
+        description: result.description,
+        url: `/articles/${identifier}`,
+        params: { slug: identifier },
+        routePattern: "/articles/$slug",
+        keywords: `${result.title} ${result.description}`,
+      };
+    case "faq":
+      return {
+        id: `faq-${result.id}`,
+        type: "faq",
+        title: result.title,
+        description: result.description,
+        url: `/faqs?open=${result.id}`,
+        routePattern: "/faqs",
+        keywords: `${result.title} ${result.description}`,
+        faqId: result.id,
+      };
+    case "job_offer":
+      return {
+        id: `job-${identifier || result.id}`,
+        type: "job",
+        title: result.title,
+        description: result.description,
+        url: `/careers/offers/${identifier}`,
+        params: { slug: identifier },
+        routePattern: "/careers/offers/$slug",
+        keywords: `${result.title} ${result.description}`,
+      };
+    case "resource":
+      return {
+        id: `resources-${identifier || result.id}`,
+        type: "resource",
+        title: result.title,
+        description: result.description,
+        url: `/tools/ressources/${identifier}`,
+        params: { slug: identifier },
+        routePattern: "/tools/ressources/$slug",
+        keywords: `${result.title} ${result.description}`,
+      };
+    case "ecosystem_site":
+      return {
+        id: `ecosystem-${result.id}`,
+        type: "site",
+        title: result.title,
+        description: result.description,
+        url: `/tools/ecosystem?query=${encodeURIComponent(result.title)}`,
+        routePattern: "/tools/ecosystem",
+        keywords: `${result.title} ${result.description}`,
+      };
+    default:
+      return null;
+  }
 }
 
-export function searchItems(
-  query: string,
-  apiServices: APIService[],
-  apiProjects: APIProject[],
-  apiFormations: APIFormation[],
-  apiArticles: APIArticle[],
-  apiFaqs: APIFaq[],
-  apiJobs: APIJobOffer[],
-  apiResources: APIResource[],
-  apiEcosystemSite: APIEcosystemSite[],
-  opts?: { type?: SearchType | "all"; category?: string; limit?: number }
-): SearchItem[] {
-  const q = norm(query.trim());
-  const type = opts?.type ?? "all";
-  const category = opts?.category;
-  const limit = opts?.limit;
+export async function fetchPublicSearch(params: PublicSearchParams, signal?: AbortSignal): Promise<SearchItem[]> {
+  const query = new URLSearchParams();
+  query.set("query", params.query.trim());
+  query.set("page", String(params.page ?? 1));
+  query.set("perPage", String(params.perPage ?? 20));
 
-  let items = buildSearchIndex(apiServices, apiProjects, apiFormations, apiArticles, apiFaqs, apiJobs, apiResources, apiEcosystemSite);
+  if (params.type && params.type !== "all") {
+    const apiType = API_TYPE_BY_FRONTEND_TYPE[params.type];
+    if (apiType) query.set("type", apiType);
+  }
 
-  if (type !== "all") items = items.filter((i) => i.type === type);
-  if (category && category !== "Toutes")
-    items = items.filter((i) => i.category === category);
+  const response = await fetch(resolveApiUrl(`/api/public/search?${query.toString()}`), {
+    signal,
+    headers: { Accept: "application/json" },
+  });
 
-  if (!q) return limit ? items.slice(0, limit) : items;
+  if (!response.ok) {
+    throw new Error(`Erreur de recherche (${response.status})`);
+  }
 
-  const tokens = q.split(/\s+/).filter(Boolean);
-  const scored = items
-    .map((i) => {
-      let score = 0;
-      for (const t of tokens) {
-        if (norm(i.title).includes(t)) score += 5;
-        if (i.keywords.includes(t)) score += 2;
-      }
-      return { i, score };
-    })
-    .filter((s) => s.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .map((s) => s.i);
-
-  return limit ? scored.slice(0, limit) : scored;
+  const json = await response.json() as PublicSearchResponse;
+  return (json.data ?? []).map(mapPublicSearchResult).filter((item): item is SearchItem => item !== null);
 }
 
 /**
@@ -206,18 +172,9 @@ export function searchItems(
  */
 export function categoriesForType(
   type: SearchType | "all",
-  apiServices: APIService[],
-  apiProjects: APIProject[],
-  apiFormations: APIFormation[],
-  apiArticles: APIArticle[],
-  apiFaqs: APIFaq[],
-  apiJobs: APIJobOffer[],
-  apiResources: APIResource[],
-  apiEcosystemSite: APIEcosystemSite[],
+  items: SearchItem[],
 ): string[] {
   const set = new Set<string>();
-  const items = buildSearchIndex(apiServices, apiProjects, apiFormations, apiArticles, apiFaqs, apiJobs, apiResources, apiEcosystemSite);
-
   for (const i of items) {
     if (type !== "all" && i.type !== type) continue;
     if (i.category) set.add(i.category);
