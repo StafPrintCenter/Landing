@@ -212,7 +212,7 @@ export function SearchDialog({ open, onOpenChange }: Props) {
                   Voir plus
                 </button>
               )}
-              <button onClick={() => goToSearchPage()} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+              <button onClick={() => goToSearchPage()} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline cursor-pointer">
                 Tous les résultats <ArrowRight size={12} />
               </button>
             </span>
