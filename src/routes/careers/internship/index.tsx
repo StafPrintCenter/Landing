@@ -9,6 +9,8 @@ export const Route = createFileRoute("/careers/internship/")({
     meta: [
       { title: `Demande de stage | ${SITE.name}` },
       { name: "description", content: `Déposez votre demande de stage chez ${SITE.name} en quelques minutes.` },
+      { property: "og:title", content: `Demande de stage| ${SITE.name}` },
+      { property: "og:url", content: buildShareUrl("/careers/internship") },
     ],
     links: [{ rel: "canonical", href: buildShareUrl("/careers/internship") }],
   }),
