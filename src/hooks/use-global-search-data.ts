@@ -1,34 +1,47 @@
-import {
-  useServicesStore,
-  useProjectsStore,
-  useFormationsStore,
-  useArticlesStore,
-  useFaqsStore,
-  useJobOffersStore,
-  useResourcesStore,
-  useEcosystemSitesStore,
-} from "@/stores";
+import { useEffect, useState } from "react";
+import { type SearchType } from "@/data/categories";
+import { fetchPublicSearch, type SearchItem } from "@/lib/search";
 
-export function useGlobalSearchData() {
-  const { services, isLoading: l1 } = useServicesStore({ perPage: 100 });
-  const { projects, isLoading: l2 } = useProjectsStore({ perPage: 100 });
-  const { formations, isLoading: l3 } = useFormationsStore({ perPage: 100 });
-  const { articles, isLoading: l4 } = useArticlesStore({ perPage: 100 });
-  const { faqs, isLoading: l5 } = useFaqsStore({ perPage: 100 });
-  const { offers: jobs, isLoading: l6 } = useJobOffersStore({ perPage: 100 });
-  const { resources, isLoading: l7 } = useResourcesStore({ perPage: 100 });
-  const { sites: ecosystemSites, isLoading: l8 } = useEcosystemSitesStore({ perPage: 100 });
+export function useGlobalSearchData(
+  query: string,
+  opts?: { type?: SearchType | "all"; limit?: number; debounceMs?: number },
+) {
+  const [items, setItems] = useState<SearchItem[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+  const type = opts?.type ?? "all";
+  const limit = opts?.limit ?? 40;
+  const debounceMs = opts?.debounceMs ?? 200;
 
-  return {
-    services,
-    projects,
-    formations,
-    articles,
-    faqs,
-    jobs,
-    resources,
-    ecosystemSites,
+  useEffect(() => {
+    const term = query.trim();
+    if (term.length < 2) {
+      setItems([]);
+      setIsLoading(false);
+      setError(null);
+      return;
+    }
 
-    isLoading: l1 || l2 || l3 || l4 || l5 || l6 || l7 || l8,
-  };
+    const controller = new AbortController();
+    setIsLoading(true);
+    setError(null);
+
+    const timer = window.setTimeout(() => {
+      void fetchPublicSearch({ query: term, type, limit }, controller.signal)
+        .then(setItems)
+        .catch((caught) => {
+          if (caught instanceof DOMException && caught.name === "AbortError") return;
+          setError(caught instanceof Error ? caught : new Error("Erreur de recherche"));
+          setItems([]);
+        })
+        .finally(() => setIsLoading(false));
+    }, debounceMs);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, type, limit, debounceMs]);
+
+  return { items, isLoading, error };
 }

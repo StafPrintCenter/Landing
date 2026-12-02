@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search, X, Clock, History, Trash2, ArrowRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { searchItems, TYPE_LABELS, type SearchItem } from "@/lib/search";
+import { TYPE_LABELS, type SearchItem } from "@/lib/search";
 import { useSearchHistory } from "@/hooks/use-search-history";
 import { useGlobalSearchData } from "@/hooks/use-global-search-data";
 import logos from "@/assets/logos.json";
@@ -14,17 +14,13 @@ export function SearchDialog({ open, onOpenChange }: Props) {
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
   const { queries, pages, pushPage, pushQuery, clearAll } = useSearchHistory();
-  const { services, projects, formations, articles, faqs, jobs, resources, ecosystemSites, } = useGlobalSearchData();
+  const { items: results } = useGlobalSearchData(q, { limit: 8, debounceMs: 150 });
 
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 50);
     else setQ("");
   }, [open]);
 
-  const results = useMemo(
-    () => searchItems(q, services, projects, formations, articles, faqs, jobs, resources, ecosystemSites, { limit: 8 }),
-    [q, services, projects, formations, articles, faqs, jobs, resources, ecosystemSites]
-  );
 
   const goToItem = (item: SearchItem) => {
     pushPage({ id: item.id, title: item.title, url: item.url, type: item.type });
