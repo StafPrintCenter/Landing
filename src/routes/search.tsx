@@ -114,6 +114,7 @@ function SearchPage() {
 
   const activeFilterCount =
     (type !== "all" ? 1 : 0) + (category !== "Toutes" ? 1 : 0) + (sortBy !== "relevance" ? 1 : 0);
+  const totalResults = meta?.total ?? results.length;
 
   // Inclut l'état actuel des filtres dans le lien partagé
   const shareUrl = buildShareUrl(
@@ -157,7 +158,7 @@ function SearchPage() {
 
           {/* Résultats */}
           <div>
-            <SearchResultsCount query={q} type={type} category={category} count={results.length} />
+            <SearchResultsCount query={q} type={type} category={category} count={totalResults} />
             <SearchGrid
               items={results}
               isLoading={searchLoading}
@@ -176,7 +177,7 @@ function SearchPage() {
       </section>
 
       {/* Tiroir de filtres mobile - pas de recherche ici, déjà visible en haut de page */}
-      <FilterMobileSheet isOpen={filtersOpen} onClose={() => setFiltersOpen(false)} resultCount={results.length} unitLabel="résultat">
+      <FilterMobileSheet isOpen={filtersOpen} onClose={() => setFiltersOpen(false)} resultCount={totalResults} unitLabel="résultat">
         {filtersPanel}
       </FilterMobileSheet>
     </SiteShell>
