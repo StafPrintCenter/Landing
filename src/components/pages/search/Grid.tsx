@@ -5,9 +5,19 @@ import type { SearchItem } from "@/lib/search";
 interface SearchGridProps {
   items: SearchItem[];
   onNavigate: (item: SearchItem) => void;
+  isLoading?: boolean;
 }
 
-export function SearchGrid({ items, onNavigate }: SearchGridProps) {
+export function SearchGrid({ items, onNavigate, isLoading = false }: SearchGridProps) {
+  if (isLoading) {
+    return (
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <div key={index} className="h-40 animate-pulse rounded-2xl border border-border bg-muted/50" />
+        ))}
+      </div>
+    );
+  }
   if (items.length === 0) {
     return (
       <div className="mt-10 flex flex-col items-center gap-4 rounded-2xl border border-dashed border-border p-10 text-center">
