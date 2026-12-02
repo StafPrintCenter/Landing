@@ -172,7 +172,7 @@ export function SearchDialog({ open, onOpenChange }: Props) {
                 <li key={item.id}>
                   <button
                     onClick={() => goToItem(item)}
-                    className="flex w-full items-start gap-3 rounded-md p-3 text-left hover:bg-muted"
+                    className="flex w-full items-start gap-3 rounded-md p-3 text-left hover:bg-muted cursor-pointer"
                   >
                     {item.image ? (
                       <img src={item.image} alt={item.title} className="h-12 w-12 shrink-0 rounded object-cover" loading="lazy" />
@@ -201,9 +201,21 @@ export function SearchDialog({ open, onOpenChange }: Props) {
         {q.trim() !== "" && (
           <div className="flex items-center justify-between border-t border-border bg-muted/30 px-4 py-2 text-xs">
             <span className="text-muted-foreground">Entrée pour ouvrir le premier résultat</span>
-            <button onClick={() => goToSearchPage()} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
-              Voir tous les résultats <ArrowRight size={12} />
-            </button>
+            <span className="flex items-center gap-3">
+              {meta && meta.total > results.length && (
+                <button
+                  type="button"
+                  onClick={() => setModalPerPage((current) => current + 8)}
+                  disabled={searchLoading}
+                  className="font-semibold text-primary hover:underline disabled:opacity-50"
+                >
+                  Voir plus
+                </button>
+              )}
+              <button onClick={() => goToSearchPage()} className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+                Tous les résultats <ArrowRight size={12} />
+              </button>
+            </span>
           </div>
         )}
       </DialogContent>
