@@ -207,7 +207,7 @@ export function SearchDialog({ open, onOpenChange }: Props) {
                   type="button"
                   onClick={() => setModalPerPage((current) => current + 8)}
                   disabled={searchLoading}
-                  className="font-semibold text-primary hover:underline disabled:opacity-50"
+                  className="font-semibold text-primary hover:underline disabled:opacity-50 cursor-pointer"
                 >
                   Voir plus
                 </button>
