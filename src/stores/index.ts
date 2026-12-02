@@ -18,3 +18,4 @@ export { resolveShortlink, createShortlink } from "./useShortlinksStore";
 export { fetchPublicStats, useStatsStore } from "./useStatsStore";
 export { fetchPublicTestimonials, useTestimonialsStore } from "./useTestimonialsStore";
 export { fetchPublicFormations, useFormationsStore, createTrainingRegistration } from "./useTrainingsStore";
+export { fetchGlobalSearch, useGlobalSearchStore } from "./useGlobalSearchStore";
