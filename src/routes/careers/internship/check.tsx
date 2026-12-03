@@ -104,7 +104,10 @@ function CheckInternshipPage() {
       {!isLoading && !error && request && (
         <>
           {updateSubmitted && (
-            <p className="mb-5 rounded-xl border border-success/20 bg-success/10 p-4 text-sm text-success" role="status">
+            <p
+              className="mb-5 rounded-xl border border-success/20 bg-success/10 p-4 text-sm text-success"
+              role="status"
+            >
               Votre candidature mise à jour a bien été transmise à notre équipe.
             </p>
           )}
