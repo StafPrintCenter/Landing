@@ -7,7 +7,7 @@ interface InternshipResultProps {
   request: APIInternshipRequest;
 }
 
-export function InternshipResult({ request }: InternshipResultProps) {
+export function InternshipResult({ html, request }: InternshipResultProps) {
   const [preview, setPreview] = useState<{ url: string; title: string } | null>(null);
   const status = INTERNSHIP_STATUS_CONFIG[request.status];
   const StatusIcon = status.icon;
@@ -111,6 +111,11 @@ export function InternshipResult({ request }: InternshipResultProps) {
             <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-purple-700/90">
               {request.infoRequestedMessage}
             </p>
+
+            <div
+              className="rich-text-content mt-2 text-sm text-muted-foreground"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
           </div>
         )}
 
