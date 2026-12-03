@@ -1,6 +1,6 @@
 import { resolveApiUrl } from "@/lib/api/resolve-url";
 import { parseApiError } from "@/lib/api/error";
-import type { APIInternshipRequest } from "@/data/internships";
+import type { APIInternshipRequest, InternshipEditableField } from "@/data/internships";
 
 type InternshipResponse = { data: APIInternshipRequest };
 
@@ -69,6 +69,32 @@ export async function checkInternshipRequest(email: string, token: string): Prom
   const response = await fetch(url, { method: "POST", body: formData });
   if (response.status === 404) return null;
   if (!response.ok) throw await parseApiError(response, "Erreur lors de la vérification de votre demande.");
+  const json: InternshipResponse = await response.json();
+  return json.data;
+}
+
+export type InternshipRequestUpdatePayload = Partial<
+  Record<Exclude<InternshipEditableField, "cv">, string>
+> & { cv?: File };
+
+export async function submitInternshipRequestUpdate(
+  email: string,
+  token: string,
+  payload: InternshipRequestUpdatePayload,
+): Promise<APIInternshipRequest> {
+  const formData = new FormData();
+  formData.append("email", email);
+  formData.append("token", token);
+  for (const [field, value] of Object.entries(payload)) {
+    if (value !== undefined) formData.append(field, value);
+  }
+
+  const url = resolveApiUrl("/api/public/internships/requests/update");
+  const response = await fetch(url, { method: "POST", body: formData });
+  if (!response.ok) {
+    const error = await parseApiError(response, "Erreur lors de la mise à jour de votre demande.");
+    throw new InternshipApiError(error.message, response.status, error.fieldErrors);
+  }
   const json: InternshipResponse = await response.json();
   return json.data;
 }
