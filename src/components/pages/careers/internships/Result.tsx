@@ -7,7 +7,7 @@ interface InternshipResultProps {
   request: APIInternshipRequest;
 }
 
-export function InternshipResult({ html, request }: InternshipResultProps) {
+export function InternshipResult({ request }: InternshipResultProps) {
   const [preview, setPreview] = useState<{ url: string; title: string } | null>(null);
   const status = INTERNSHIP_STATUS_CONFIG[request.status];
   const StatusIcon = status.icon;
