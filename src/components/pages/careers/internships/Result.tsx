@@ -108,13 +108,9 @@ export function InternshipResult({ request }: InternshipResultProps) {
             <p className="text-xs font-semibold uppercase tracking-wider text-purple-600">
               Informations demandées
             </p>
-            <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-purple-700/90">
-              {request.infoRequestedMessage}
-            </p>
-
             <div
-              className="rich-text-content mt-2 text-sm text-muted-foreground"
-              dangerouslySetInnerHTML={{ __html: html }}
+              className="rich-text-content mt-2 text-xs leading-relaxed text-purple-700/90"
+              dangerouslySetInnerHTML={{ __html: request.infoRequestedMessage }}
             />
           </div>
         )}
