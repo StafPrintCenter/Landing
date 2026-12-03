@@ -102,7 +102,7 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
             <p className="mt-3 text-sm leading-relaxed text-secondary-foreground/60">
               {isFree
                 ? "Préparez un lien sécurisé pour télécharger le fichier."
-                : "Le paiement est sécurisé par FedaPay. Le lien de téléchargement sera disponible après vérification."}
+                : "Le paiement est sécurisé par FedaPay."}
             </p>
             {isFree ? (
               <ResourceDownloadAction slug={resource.slug} />
