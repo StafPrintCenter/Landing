@@ -121,7 +121,7 @@ function CheckInternshipPage() {
               }}
             />
           ) : (
-            <InternshipResult request={request} onReset={handleReset} />
+            <InternshipResult request={request} />
           )}
         </>
       )}
@@ -136,6 +136,8 @@ function CheckInternshipPage() {
           isLoading={isLoading}
         />
       )}
+
+      <CheckNavigation onReset={handleReset} />
     </div>
   );
 }
