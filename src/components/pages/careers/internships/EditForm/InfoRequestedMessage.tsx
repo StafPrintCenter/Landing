@@ -4,7 +4,7 @@ interface InfoRequestedMessageProps {
 
 export function InfoRequestedMessage({ html }: InfoRequestedMessageProps) {
   return (
-    <section className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-xs md:p-8">
+    <section className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-xs md:p-8 lg:sticky lg:top-24 lg:self-start">
       <div>
         <h2 className="font-display text-2xl font-bold text-foreground">Informations demandées</h2>
         <div
