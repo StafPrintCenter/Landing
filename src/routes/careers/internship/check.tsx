@@ -2,11 +2,7 @@ import { useState, useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { CheckForm, CheckErrorState } from "@/components/pages/careers/offers/check";
-import {
-  CheckNavigation,
-  InternshipResult,
-  InternshipEditForm,
-} from "@/components/pages/careers/internships";
+import { CheckNavigation, InternshipResult, InternshipEditForm } from "@/components/pages/careers/internships";
 import { checkInternshipRequest } from "@/stores/useInternshipsStore";
 import type { APIInternshipRequest } from "@/data/internships";
 import { resolveStorageUrl } from "@/lib/api/file";
