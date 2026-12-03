@@ -72,7 +72,7 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                 <span className="inline-flex items-center gap-2"><FileCheck2 size={16} className="text-accent" />{resource.format}</span>
                 <span className="inline-flex items-center gap-2"><Layers3 size={16} className="text-accent" />{resource.meta}</span>
                 <span className="inline-flex items-center gap-2"><BadgeCheck size={16} className="text-accent" />{resource.status}</span>
-                <span className="inline-flex items-center gap-2"><Eye size={16} className="text-accent" />{resource.viewsCount} vues</span>
+                {/* <span className="inline-flex items-center gap-2"><Eye size={16} className="text-accent" />{resource.viewsCount} vues</span> */}
               </div>
             </div>
           </div>
@@ -125,7 +125,7 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               <p className="flex items-center gap-2"><MessageCircle size={14} className="text-accent" />Réponse de l'équipe STAF PRINT CENTER</p>
               <p className="flex items-center gap-2"><ShieldCheck size={14} className="text-accent" />Licence d'utilisation incluse</p>
               <p className="flex items-center gap-2"><MonitorCheck size={14} className="text-accent" />Fichier numérique, aucun envoi physique</p>
-              <p className="flex items-center gap-2"><Download size={14} className="text-accent" />{resource.downloadsCount} téléchargements</p>
+              {/* <p className="flex items-center gap-2"><Download size={14} className="text-accent" />{resource.downloadsCount} téléchargements</p> */}
             </div>
           </aside>
         </div>
