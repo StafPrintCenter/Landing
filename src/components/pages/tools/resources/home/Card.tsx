@@ -49,10 +49,10 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
           <div className="flex flex-col gap-1 text-xs text-muted-foreground">
             <span>{resource.format}</span>
-            <span className="inline-flex items-center gap-3">
+            {/* <span className="inline-flex items-center gap-3">
               <span className="inline-flex items-center gap-1"><Eye size={12} />{resource.viewsCount}</span>
               <span className="inline-flex items-center gap-1"><Download size={12} />{resource.downloadsCount}</span>
-            </span>
+            </span> */}
             {discount !== null && resource.originalPrice !== null && (
               <span><s>{formatResourcePrice(resource.originalPrice)}</s> <strong className="text-primary">{formatResourcePrice(resource.price)}</strong></span>
             )}
