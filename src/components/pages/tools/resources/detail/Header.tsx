@@ -27,7 +27,6 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-secondary text-secondary-foreground">
-
       <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
       <div className="container-x relative py-10">
