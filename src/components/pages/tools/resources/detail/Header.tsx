@@ -59,32 +59,32 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10">
           <div>
             <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-secondary-foreground/15 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent">
-                {resource.category}
-              </span>
-              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${isFree ? "bg-leaf/20 text-secondary-foreground" : "bg-accent text-accent-foreground"}`}>
-                {isFree ? <Download size={13} /> : <Sparkles size={13} />}
-                {isFree ? "Ressource gratuite" : "Ressource premium"}
-              </span>
-            </div>
-            <div className="mt-6 flex items-center gap-4">
-              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground shadow-xl">
-                <Icon size={28} />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-accent">{resource.category} · {resource.format}</p>
-                <p className="mt-1 text-sm text-secondary-foreground/65">{resource.meta}</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="rounded-full border border-secondary-foreground/15 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent">
+                  {resource.category}
+                </span>
+                <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${isFree ? "bg-leaf/20 text-secondary-foreground" : "bg-accent text-accent-foreground"}`}>
+                  {isFree ? <Download size={13} /> : <Sparkles size={13} />}
+                  {isFree ? "Ressource gratuite" : "Ressource premium"}
+                </span>
               </div>
-            </div>
-            <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">{resource.title}</h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary-foreground/75">{resource.description ?? resource.short}</p>
-            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-secondary-foreground/65">
-              <span className="inline-flex items-center gap-2"><FileCheck2 size={16} className="text-accent" />{resource.format}</span>
-              <span className="inline-flex items-center gap-2"><Layers3 size={16} className="text-accent" />{resource.meta}</span>
-              <span className="inline-flex items-center gap-2"><BadgeCheck size={16} className="text-accent" />{resource.status}</span>
-              <span className="inline-flex items-center gap-2"><Eye size={16} className="text-accent" />{resource.viewsCount} vues</span>
-            </div>
+              <div className="mt-6 flex items-center gap-4">
+                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground shadow-xl">
+                  <Icon size={28} />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-accent">{resource.category} · {resource.format}</p>
+                  <p className="mt-1 text-sm text-secondary-foreground/65">{resource.meta}</p>
+                </div>
+              </div>
+              <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">{resource.title}</h1>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary-foreground/75">{resource.description ?? resource.short}</p>
+              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-secondary-foreground/65">
+                <span className="inline-flex items-center gap-2"><FileCheck2 size={16} className="text-accent" />{resource.format}</span>
+                <span className="inline-flex items-center gap-2"><Layers3 size={16} className="text-accent" />{resource.meta}</span>
+                <span className="inline-flex items-center gap-2"><BadgeCheck size={16} className="text-accent" />{resource.status}</span>
+                <span className="inline-flex items-center gap-2"><Eye size={16} className="text-accent" />{resource.viewsCount} vues</span>
+              </div>
             </div>
           </div>
 
