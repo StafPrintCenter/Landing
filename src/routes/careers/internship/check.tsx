@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { CheckForm, CheckErrorState } from "@/components/pages/careers/offers/check";
 import { InternshipResult } from "@/components/pages/careers/internships";
+import { InternshipEditForm } from "@/components/pages/careers/internships/InternshipEditForm";
 import { checkInternshipRequest } from "@/stores/useInternshipsStore";
 import type { APIInternshipRequest } from "@/data/internships";
 import { resolveStorageUrl } from "@/lib/api/file";
@@ -31,10 +32,12 @@ function CheckInternshipPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [request, setRequest] = useState<APIInternshipRequest | null>(null);
+  const [updateSubmitted, setUpdateSubmitted] = useState(false);
 
   const performCheck = async (searchEmail: string, searchToken: string) => {
     setIsLoading(true);
     setError(null);
+    setUpdateSubmitted(false);
     try {
       const found = await checkInternshipRequest(searchEmail, searchToken);
       if (!found) {
@@ -67,6 +70,7 @@ function CheckInternshipPage() {
   const handleReset = () => {
     setRequest(null);
     setError(null);
+    setUpdateSubmitted(false);
   };
 
   const handleRetry = () => setError(null);
@@ -94,7 +98,26 @@ function CheckInternshipPage() {
       {!isLoading && error && <CheckErrorState message={error} onRetry={handleRetry} />}
 
       {!isLoading && !error && request && (
-        <InternshipResult request={request} onReset={handleReset} />
+        <>
+          {updateSubmitted && (
+            <p className="mb-5 rounded-xl border border-success/20 bg-success/10 p-4 text-sm text-success" role="status">
+              Votre candidature mise à jour a bien été transmise à notre équipe.
+            </p>
+          )}
+          {request.status === "additional_info_requested" && request.editableFields.length > 0 ? (
+            <InternshipEditForm
+              request={request}
+              email={email}
+              token={token}
+              onUpdated={(updatedRequest) => {
+                setRequest(updatedRequest);
+                setUpdateSubmitted(true);
+              }}
+            />
+          ) : (
+            <InternshipResult request={request} onReset={handleReset} />
+          )}
+        </>
       )}
 
       {!isLoading && !error && !request && (
