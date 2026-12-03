@@ -74,9 +74,13 @@ function CheckInternshipPage() {
   };
 
   const handleRetry = () => setError(null);
+  const isEditingRequest =
+    request?.status === "additional_info_requested" && request.editableFields.length > 0;
 
   return (
-    <div className="container max-w-2xl mx-auto px-4 py-12 md:py-16">
+    <div
+      className={`container mx-auto px-4 py-12 md:py-16 ${isEditingRequest ? "max-w-6xl" : "max-w-2xl"}`}
+    >
       <div className="text-center mb-8 space-y-2">
         <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground">
           Suivi de demande de stage
