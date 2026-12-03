@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { FileUploadField } from "@/components/pages/careers/FileUploadField";
 import type { APIInternshipRequest, InternshipEditableField } from "@/data/internships";
 import {
   InternshipApiError,
@@ -7,9 +6,7 @@ import {
   type InternshipRequestUpdatePayload,
 } from "@/stores/useInternshipsStore";
 import { resolveStorageUrl } from "@/lib/api/file";
-import { EditableFields, type InternshipEditValues } from "./InternshipEditForm/EditableFields";
-import { FormFeedback } from "./InternshipEditForm/FormFeedback";
-import { InfoRequestedMessage } from "./InternshipEditForm/InfoRequestedMessage";
+import { FormFeedback, InfoRequestedMessage, EditableFields, type InternshipEditValues } from "./EditForm";
 
 type Props = {
   request: APIInternshipRequest;
