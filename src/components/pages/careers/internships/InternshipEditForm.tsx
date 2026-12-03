@@ -84,7 +84,7 @@ export function InternshipEditForm({ request, email, token, onUpdated }: Props) 
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
-      <InfoRequestedMessage html={request.infoRequestedMessage} />
+      <InfoRequestedMessage html={request.infoRequestedMessage ?? ""} />
 
       <div className="w-full space-y-6 rounded-2xl border border-border bg-card p-6 shadow-xs md:p-8">
         <div>
