@@ -7,6 +7,17 @@ export type InternshipRequestStatus =
   | "accepted"
   | "rejected";
 
+export type InternshipEditableField =
+  | "first_name"
+  | "last_name"
+  | "phone"
+  | "institution"
+  | "field_of_study"
+  | "desired_start_date"
+  | "duration"
+  | "message"
+  | "cv";
+
 export const INTERNSHIP_STATUS_CONFIG: Record<InternshipRequestStatus, { label: string; className: string; icon: LucideIcon }> = {
   pending: { label: "En attente", className: "bg-blue-500/10 text-blue-600 border-blue-500/20", icon: Clock },
   under_review: { label: "En cours d'examen", className: "bg-amber-500/10 text-amber-600 border-amber-500/20", icon: Eye },
@@ -33,6 +44,7 @@ export type APIInternshipRequest = {
   cvUrl: string | null;
   status: InternshipRequestStatus;
   infoRequestedMessage: string | null;
+  editableFields: InternshipEditableField[];
   reviewedAt: string | null;
   createdAt: string;
 };
