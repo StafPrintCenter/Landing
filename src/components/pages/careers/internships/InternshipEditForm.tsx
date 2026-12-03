@@ -1,10 +1,6 @@
 import { useState } from "react";
 import type { APIInternshipRequest, InternshipEditableField } from "@/data/internships";
-import {
-  InternshipApiError,
-  submitInternshipRequestUpdate,
-  type InternshipRequestUpdatePayload,
-} from "@/stores/useInternshipsStore";
+import { InternshipApiError, submitInternshipRequestUpdate, type InternshipRequestUpdatePayload } from "@/stores/useInternshipsStore";
 import { resolveStorageUrl } from "@/lib/api/file";
 import { FormFeedback, InfoRequestedMessage, EditableFields, type InternshipEditValues } from "./EditForm";
 
