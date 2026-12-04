@@ -5,6 +5,7 @@ import { SiteShell } from "@/components/site/SiteShell";
 import type { APIResource } from "@/data/resources";
 import { getResourceIcon } from "@/data/resources";
 import { fetchResourcePayment, getResourceCheckoutId, storeResourceCheckoutId, type ResourcePayment } from "@/stores/useResourcesStore";
+import { purchase } from "@/lib/pixel";
 import { PaymentDetails } from "./PaymentDetails";
 import { TransactionLookupForm } from "./TransactionLookupForm";
 
@@ -94,6 +95,11 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
 
   const Icon = getResourceIcon(resource);
   const isApproved = payment?.status.toLowerCase() === "approved" && payment.payableType === "resource";
+
+  useEffect(() => {
+    if (!isApproved || !payment || !resource.id || payment.payableId !== resource.id) return;
+    purchase(resource.slug, payment.amount, payment.id);
+  }, [isApproved, payment, resource.id, resource.slug]);
 
   return (
     <SiteShell>
