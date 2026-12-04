@@ -196,6 +196,21 @@ function getSections(): LegalSection[] {
             </li>
 
             <li>
+              <span className="font-bold">Mesure publicitaire (Meta Pixel) :</span>{" "}
+              Le pixel mesure les pages vues, la consultation et l'achat de ressources afin
+              d'évaluer les publicités Facebook et Instagram. Ces données peuvent être transmises à Meta Platforms Ireland. Consultez la{" "}
+              <a
+                href="https://www.facebook.com/privacy/policy/"
+                target="_blank"
+                rel="noreferrer"
+                className="text-primary underline underline-offset-4"
+              >
+                politique de confidentialité de Meta
+              </a>
+              .
+            </li>
+
+            <li>
               <span className="font-bold">Configuration :</span>{" "}
               Vous pouvez configurer votre navigateur afin de bloquer les cookies ou d'être informé lorsqu'un cookie est enregistré sur votre appareil. Le refus de certains cookies techniques peut toutefois affecter le bon fonctionnement de certaines fonctionnalités du site.
             </li>
