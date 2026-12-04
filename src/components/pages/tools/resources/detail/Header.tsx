@@ -4,6 +4,7 @@ import { ArrowLeft, BadgeCheck, CreditCard, Download, Eye, FileCheck2, Layers3, 
 import { formatResourcePrice, getResourceIcon, type APIResource } from "@/data/resources";
 import { ShareModal } from "@/components/modal";
 import { buildShareUrl } from "@/lib/share/build-share-url";
+import { initiateCheckout } from "@/lib/pixel";
 import { storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import type { ResourcePayment } from "@/stores/useResourcesStore";
 import { ResourceCheckoutModal } from "./CheckoutModal";
@@ -107,7 +108,10 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               <div className="mt-6">
                 <button
                   type="button"
-                  onClick={() => setIsCheckoutOpen(true)}
+                  onClick={() => {
+                    initiateCheckout(resource.slug, resource.price);
+                    setIsCheckoutOpen(true);
+                  }}
                   className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
                 >
                   <CreditCard size={18} /> Payer avec FedaPay
