@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import { SiteShell } from "@/components/site/SiteShell";
 import {
   ResourceDetailError,
@@ -11,6 +12,7 @@ import {
 import { fetchResourceBySlug } from "@/stores/useResourcesStore";
 import { SITE } from "@/data/site";
 import { buildShareUrl } from "@/lib/share/build-share-url";
+import { viewContent } from "@/lib/pixel";
 
 export const Route = createFileRoute("/tools/ressources/$slug/")({
   pendingMs: 0,
@@ -56,6 +58,13 @@ export const Route = createFileRoute("/tools/ressources/$slug/")({
 
 function ResourceDetailPage() {
   const { resource } = Route.useLoaderData();
+  const trackedSlug = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (trackedSlug.current === resource.slug) return;
+    trackedSlug.current = resource.slug;
+    viewContent(resource.slug, resource.price);
+  }, [resource.price, resource.slug]);
 
   return (
     <SiteShell>
