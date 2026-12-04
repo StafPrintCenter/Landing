@@ -1,17 +1,8 @@
 import { reportError } from "@/lib/error/reporting";
 
-type PixelFunction = ((...args: unknown[]) => void) & {
-  callMethod?: (...args: unknown[]) => void;
-  queue: unknown[][];
-  push: (...args: unknown[]) => void;
-  loaded: boolean;
-  version: string;
-};
-
 declare global {
   interface Window {
-    fbq?: PixelFunction;
-    _fbq?: PixelFunction;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -27,50 +18,8 @@ function isPixelAvailable() {
   return typeof window !== "undefined" && typeof window.fbq === "function";
 }
 
-export function initializePixel() {
-  const pixelId = import.meta.env.VITE_META_PIXEL_ID?.trim();
-  if (!pixelId || typeof window === "undefined" || typeof document === "undefined" || window.fbq) return;
-
-  try {
-    const queue: unknown[][] = [];
-    const enqueue = (...args: unknown[]) => {
-      if (window.fbq?.callMethod) {
-        window.fbq.callMethod(...args);
-      } else {
-        queue.push(args);
-      }
-    };
-
-    const pixel: PixelFunction = Object.assign(enqueue, {
-      queue,
-      push: enqueue,
-      loaded: true,
-      version: "2.0",
-    });
-    window.fbq = pixel;
-    if (!window._fbq) window._fbq = pixel;
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://connect.facebook.net/en_US/fbevents.js";
-
-    const firstScript = document.getElementsByTagName("script")[0];
-    if (firstScript?.parentNode) {
-      firstScript.parentNode.insertBefore(script, firstScript);
-    } else {
-      document.head.appendChild(script);
-    }
-
-    pixel("init", pixelId);
-  } catch (error) {
-    window.fbq = undefined;
-    window._fbq = undefined;
-    reportPixelError(error);
-  }
-}
-
 function track(event: string, parameters?: Record<string, unknown>, eventID?: string) {
-  if (!isPixelAvailable()) return false;
+  if (typeof window === "undefined" || typeof window.fbq !== "function") return false;
 
   try {
     if (eventID) {
