@@ -400,6 +400,21 @@ function getSections(): LegalSection[] {
                 .
               </li>
               <li>
+                <strong>Mesure publicitaire (Meta Pixel) :</strong> Meta Pixel collecte des données
+                relatives aux pages vues, à la consultation et à l'achat de ressources afin de
+                mesurer les publicités diffusées sur Facebook et Instagram. Ces données sont
+                transmises à Meta Platforms Ireland. Consultez la{" "}
+                <a
+                  href="https://www.facebook.com/privacy/policy/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary underline underline-offset-4"
+                >
+                  politique de confidentialité de Meta
+                </a>
+                .
+              </li>
+              <li>
                 <strong>Mesure d'audience interne :</strong> Les statistiques d'interaction sur{" "}
                 <code className="rounded bg-muted px-1.5 py-0.5 text-[13px]">
                   {SITE_LINK.shortUrl}
