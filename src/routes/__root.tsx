@@ -44,6 +44,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         /* Google */
         { name: "google-site-verification", content: "OdKxHpVkBSxk0mj4vD4OTmZPdVi5pWzyCu4QPIMHy9A" },
         { name: "google-adsense-account", content: "ca-pub-9682293308540812" },
+
+        /* Facebook */
+        { name: "facebook-domain-verification", content: "v3wj2jw2n8j01e89fq4ezu39kcho2w" },
       ],
       links: [
         { rel: "stylesheet", href: appCss },
