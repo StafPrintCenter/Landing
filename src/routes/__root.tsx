@@ -57,6 +57,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
       ],
       scripts: [
+        { src: "/meta-pixel.js" },
         {
           type: "text/javascript",
           children:
