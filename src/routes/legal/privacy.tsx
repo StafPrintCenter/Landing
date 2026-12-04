@@ -184,7 +184,7 @@ function getSections(): LegalSection[] {
                 {SITE_LINK.shortUrl}
               </code>{" "}
               Google Analytics (mesure d'audience) et Google AdSense (diffusion et mesure des
-              annonces), selon les choix de consentement applicables.
+              annonces), selon les choix de consentement applicables. Meta Pixel mesure également l'efficacité des publicités Facebook et Instagram liées à la consultation et à l'achat de ressources (voir la section « Cookies, stockage local et technologies de suivi »).
             </li>
           </ol>
         </div>
