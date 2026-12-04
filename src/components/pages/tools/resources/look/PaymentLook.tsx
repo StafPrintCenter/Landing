@@ -118,7 +118,7 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
                   />
                 </div>
               ) : (
-                <div className="flex aspect-video items-center justify-center bg-background/5 md:aspect-[4/3]">
+                <div className="flex aspect-video items-center justify-center bg-background/5 md:aspect-4/3">
                   <Icon size={64} strokeWidth={1.1} className="text-accent" />
                 </div>
               )}
