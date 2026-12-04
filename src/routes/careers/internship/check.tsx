@@ -18,7 +18,10 @@ export const Route = createFileRoute("/careers/internship/check")({
     token: typeof search.token === "string" ? search.token : undefined,
   }),
   head: () => ({
-    meta: [{ title: "Suivre ma demande de stage" }, { name: "robots", content: "noindex" }],
+    meta: [
+      { title: "Suivre ma demande de stage" },
+      { name: "robots", content: "noindex, nofollow" }
+    ],
   }),
   component: CheckInternshipPage,
 });

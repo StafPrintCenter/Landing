@@ -17,6 +17,12 @@ export const Route = createFileRoute("/careers/check-offer")({
       token: typeof search.token === "string" ? search.token : undefined,
     };
   },
+  head: () => ({
+    meta: [
+      { title: "Suivre ma candidateure" },
+      { name: "robots", content: "noindex, nofollow" }
+    ],
+  }),
   component: CheckOfferPage,
 });
 
