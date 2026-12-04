@@ -247,10 +247,7 @@ function getSections(): LegalSection[] {
               réservés au référent et aux personnes autorisées à les traiter.
             </li>
             <li>
-              <span className="font-bold">Sous-traitants techniques :</span> Vos données peuvent
-              être hébergées ou traitées par nos prestataires de confiance : LWS (infrastructure
-              cloud sécurisée) et Google Ireland Ltd. (Google Analytics pour la mesure d'audience
-              et Google AdSense pour la diffusion et la mesure des annonces).
+              <span className="font-bold">Sous-traitants techniques :</span> Vos données peuvent être hébergées ou traitées par nos prestataires de confiance : LWS (infrastructure cloud sécurisée) et Google Ireland Ltd. (Google Analytics pour la mesure d'audience et Google AdSense pour la diffusion et la mesure des annonces), ainsi que Meta Platforms Ireland (Meta Pixel pour la mesure des publicités Facebook et Instagram).
             </li>
           </ul>
         </div>
