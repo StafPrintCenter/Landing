@@ -92,19 +92,33 @@ export function CookieConsent() {
   return (
     <div className="fixed inset-x-3 bottom-3 z-60 md:inset-x-auto md:right-6 md:bottom-6 md:max-w-md">
       <div className="rounded-2xl border border-border bg-background/95 p-5 shadow-2xl backdrop-blur-xl">
-        <div className="flex items-start gap-3">
-          <div className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <Cookie size={18} />
-          </div>
-          <div className="text-sm text-foreground/85">
-            <p className="font-display font-semibold text-foreground">Nous utilisons des cookies</p>
-            <p className="mt-1 text-foreground/70">
-              <strong>Google Analytics</strong>  mesure l'audience, <strong>Google AdSense</strong> affiche des annonces et <strong>Meta Pixel</strong>  mesure les pages vues, les consultations et les achats de ressources pour évaluer les publicités Facebook et Instagram.
-              <br /> Ces services peuvent utiliser des cookies ou identifiants selon votre choix les données peuvent être transmises à leur concepeteur confomrmenet à leur politique.{" "}
-              <br />  Vous pouvez accepter ou refuser. Voir nos{" "}
-              <Link to="/legal/mentions" hash="cookies" className="underline hover:text-primary">mentions légales</Link>.
-            </p>
-          </div>
+
+        <div className="text-sm text-foreground/85">
+          <p className="font-display font-semibold text-foreground">
+            Nous utilisons des cookies
+          </p>
+          <p className="mt-1 text-foreground/70">
+            <strong>Google Analytics</strong> mesure l'audience,
+            <strong> Google AdSense</strong> affiche des annonces et
+            <strong> Meta Pixel</strong> mesure les pages consultées ainsi que
+            les achats de ressources afin d'évaluer l'efficacité de nos
+            publicités sur Facebook et Instagram.
+            <br />
+            Ces services peuvent utiliser des cookies ou d'autres
+            identifiants selon vos préférences. Certaines données peuvent
+            être transmises à leurs fournisseurs, conformément à leurs
+            politiques de confidentialité.
+            <br /> <br />
+            Vous pouvez accepter ou refuser l'utilisation de ces cookies.
+            Consultez nos{" "}
+            <Link
+              to="/legal/mentions"
+              hash="cookies"
+              className="underline hover:text-primary"
+            >
+              mentions légales
+            </Link>.
+          </p>
         </div>
         <div className="mt-4 flex flex-wrap justify-end gap-2">
           <button
