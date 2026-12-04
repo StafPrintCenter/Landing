@@ -99,7 +99,9 @@ export function CookieConsent() {
           <div className="text-sm text-foreground/85">
             <p className="font-display font-semibold text-foreground">Nous utilisons des cookies</p>
             <p className="mt-1 text-foreground/70">
-              Google Analytics mesure l'audience et Google AdSense affiche des annonces. Ces services peuvent utiliser des cookies ou identifiants selon votre choix. Vous pouvez accepter ou refuser. Voir nos{" "}
+              <strong>Google Analytics</strong>  mesure l'audience, <strong>Google AdSense</strong> affiche des annonces et <strong>Meta Pixel</strong>  mesure les pages vues, les consultations et les achats de ressources pour évaluer les publicités Facebook et Instagram.
+              <br /> Ces services peuvent utiliser des cookies ou identifiants selon votre choix les données peuvent être transmises à leur concepeteur confomrmenet à leur politique.{" "}
+              <br />  Vous pouvez accepter ou refuser. Voir nos{" "}
               <Link to="/legal/mentions" hash="cookies" className="underline hover:text-primary">mentions légales</Link>.
             </p>
           </div>
