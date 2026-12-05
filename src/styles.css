@@ -46,15 +46,10 @@
 
   /* Brand palette - bold African contemporary */
   --ink: oklch(0.18 0.02 60);
-  /* near-black warm */
   --cream: oklch(0.97 0.02 85);
-  /* warm off-white */
   --clay: oklch(0.62 0.18 38);
-  /* terracotta */
   --sun: oklch(0.78 0.17 70);
-  /* amber-gold */
   --leaf: oklch(0.55 0.12 165);
-  /* deep green accent */
 
   --background: var(--cream);
   --foreground: var(--ink);
