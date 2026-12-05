@@ -18,6 +18,8 @@
     s.parentNode.insertBefore(t, s);
   }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
 
+  fbq.disablePushState = true;
+  fbq("set", "autoConfig", false, "1138576258815785");
   fbq("init", "1138576258815785");
   fbq("track", "PageView");
 })();
