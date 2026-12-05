@@ -50,8 +50,6 @@ La mise en place d’un consentement granulaire pour Meta et la vérification d�
 
 ## 7. Déploiement Meta Pixel
 
-Les variables `VITE_META_PIXEL_ID` et `VITE_META_DOMAIN_VERIFICATION` sont renseignées dans les fichiers locaux, mais `.env` et `BD/` sont ignorés par Git. Le HTML actuellement servi en production ne contient pas la balise `facebook-domain-verification`; le bundle servi n’inclut pas encore l’intégration Pixel vérifiée dans le dépôt. Il faut configurer ces variables dans l’environnement de build de production, puis déployer.
-
-La valeur de vérification de domaine n’est pas un secret. Elle est conservée dans une variable uniquement pour respecter le comportement demandé : n’ajouter la balise `<meta>` que si la valeur est renseignée. Le préfixe `VITE_` signifie qu’elle est publique dans le HTML généré.
+L’ID Pixel public est défini dans `public/meta-pixel.js` et ne nécessite pas de variable d’environnement; l’ancienne variable dédiée a été retirée des fichiers locaux. Le bootstrap est livré comme fichier JavaScript statique. La balise `facebook-domain-verification` est définie directement dans `src/routes/__root.tsx`, sans variable d’environnement; elle est visible sur la page d’accueil en production. À la vérification, `/meta-pixel.js` renvoie encore 404 en production : déployer le build pour publier ce nouveau fichier.
 
 Après déploiement, vérifier dans le code source de la page d’accueil la balise de vérification et confirmer les événements Meta avec Pixel Helper, puis dans « Tester les événements » du Gestionnaire d’événements.
