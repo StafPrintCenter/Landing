@@ -12,9 +12,8 @@ export function InfoRequestedMessage({ html }: InfoRequestedMessageProps) {
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </div>
-      <p className="text-xs text-muted-foreground">
-        Seuls les champs sélectionnés par l’équipe peuvent être modifiés. Après l’envoi, la demande
-        repassera en cours d’examen.
+      <p className="text-xs text-muted-foreground border-t pt-2">
+        Seuls les champs sélectionnés par l’équipe peuvent être modifiés. Après l’envoi, la demande repassera en cours d’examen.
       </p>
     </section>
   );
