@@ -149,10 +149,12 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                 }
               }}
               aria-label={verifiedPayment ? "Voir le téléchargement" : "Payer avec FedaPay"}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:opacity-90"
+              className="inline-flex max-w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90"
             >
               {verifiedPayment ? <Download size={18} /> : <CreditCard size={18} />}
-              {!isCollapsed && (verifiedPayment ? "Voir le téléchargement" : "Payer avec FedaPay")}
+              <span className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}>
+                {verifiedPayment ? "Voir le téléchargement" : "Payer avec FedaPay"}
+              </span>
             </button>
           )}
         </MobileStickyAction>
