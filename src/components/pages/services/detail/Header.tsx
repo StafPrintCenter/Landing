@@ -8,6 +8,7 @@ import { SERVICE_CATEGORIES, type APIService, getServiceIcon } from "@/data/serv
 import { getShortlinkCategory } from "@/data/shortlinks";
 import { ShareModal } from "@/components/modal";
 import { buildShareUrl } from "@/lib/share/build-share-url";
+import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 
 interface ServiceDetailHeaderProps {
   service: APIService;
@@ -120,6 +121,20 @@ export function ServiceDetailHeader({ service }: ServiceDetailHeaderProps) {
           )}
         </div>
       </div>
+
+      <MobileStickyAction>
+        {(isCollapsed) => (
+          <Link
+            to="/"
+            hash="contact"
+            search={{ quote: service.slug }}
+            aria-label="Demander un devis"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-secondary transition-transform hover:scale-[1.02]"
+          >
+            {!isCollapsed && "Demander un devis"} <ArrowRight size={16} />
+          </Link>
+        )}
+      </MobileStickyAction>
 
       <ShareModal
         isOpen={isShareOpen}
