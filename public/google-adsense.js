@@ -5,16 +5,23 @@
       try {
         localStorage.setItem("spc:internal", "1");
       } catch {}
+      try {
+        sessionStorage.setItem("spc:internal", "1");
+      } catch {}
       return true;
     }
     if (internalParam === "0") {
       try {
         localStorage.removeItem("spc:internal");
       } catch {}
+      try {
+        sessionStorage.removeItem("spc:internal");
+      } catch {}
       return false;
     }
     try {
-      return localStorage.getItem("spc:internal") === "1";
+      return localStorage.getItem("spc:internal") === "1" ||
+        sessionStorage.getItem("spc:internal") === "1";
     } catch {
       return true;
     }
