@@ -135,7 +135,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
                     {continueButton}
                   </span>
                 </TooltipTrigger>
-                <TooltipContent>
+                <TooltipContent className="z-[110]">
                   Veuillez remplir au moins l'adresse e-mail.
                 </TooltipContent>
               </Tooltip>
