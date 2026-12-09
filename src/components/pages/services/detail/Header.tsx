@@ -140,9 +140,7 @@ export function ServiceDetailHeader({ service }: ServiceDetailHeaderProps) {
             search={{ quote: service.slug }}
             aria-label="Demander un devis"
             className={`inline-flex max-w-[calc(100vw-5rem)] items-center justify-center rounded-full bg-accent text-sm font-semibold text-secondary transition-all duration-300 hover:scale-[1.02] ${
-              isCollapsed
-                ? "h-14 w-14 shrink-0 p-0"
-                : "gap-2 px-6 py-3"
+              isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-6 py-3"
             }`}
           >
             <span
