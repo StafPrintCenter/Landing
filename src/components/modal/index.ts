@@ -1,6 +1,6 @@
 export { BaseModal } from "./BaseModal";
 export { ModalHeader } from "./ModalHeader";
-export { CookiePreferencesModal } from "./CookieModal";
+export { CookiePreferencesModal, type CookiePreferences } from "./CookieModal";
 export { TrainningRegistration } from "./TrainningRegistration";
 export { SearchDialog } from "./SearchDialog";
 export { ShareModal } from "./ShareModal";
