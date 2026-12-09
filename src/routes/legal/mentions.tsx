@@ -218,7 +218,7 @@ function getSections(): LegalSection[] {
 
             <li>
               <span className="font-bold">Configuration :</span>{" "}
-              Vous pouvez configurer votre navigateur afin de bloquer les cookies ou d'être informé lorsqu'un cookie est enregistré sur votre appareil. Le refus de certains cookies techniques peut toutefois affecter le bon fonctionnement de certaines fonctionnalités du site.
+              Vous pouvez autoriser ou refuser séparément Google Analytics, Microsoft Clarity, Google AdSense et Meta Pixel dans « Préférences cookies », accessible depuis le pied de page. Les cookies strictement nécessaires restent actifs. Vous pouvez également configurer votre navigateur afin de bloquer les cookies ou d'être informé lorsqu'un cookie est enregistré sur votre appareil.
             </li>
           </ul>
         </div>
