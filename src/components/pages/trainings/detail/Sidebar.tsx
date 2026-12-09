@@ -40,7 +40,9 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
     `- Les modalités de paiement`,
     "",
     "Merci d'avance pour votre retour.",
-  ].filter(Boolean).join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const richWhatsappLink = withWhatsAppMessage(SITE.whatsappLink, whatsappText);
 
@@ -115,10 +117,7 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
             {seatsFormatted && (
               <li className="flex justify-between">
                 <span className="text-muted-foreground">Places disponibles</span>
-                <span
-                  className={`font-medium ${isFull ? "text-destructive" : "text-foreground"
-                    }`}
-                >
+                <span className={`font-medium ${isFull ? "text-destructive" : "text-foreground"}`}>
                   {seatsFormatted}
                 </span>
               </li>
@@ -138,12 +137,17 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
             <button
               onClick={() => setIsModalOpen(true)}
               disabled={isFull || !isOpen}
-              className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${isFull || !isOpen
-                ? "bg-muted text-muted-foreground cursor-not-allowed"
-                : "bg-primary text-primary-foreground hover:opacity-90 cursor-pointer"
-                }`}
+              className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${
+                isFull || !isOpen
+                  ? "bg-muted text-muted-foreground cursor-not-allowed"
+                  : "bg-primary text-primary-foreground hover:opacity-90 cursor-pointer"
+              }`}
             >
-              {isFull ? "Session complète" : !isOpen ? "Inscriptions closes" : "S'inscrire maintenant"}{" "}
+              {isFull
+                ? "Session complète"
+                : !isOpen
+                  ? "Inscriptions closes"
+                  : "S'inscrire maintenant"}{" "}
               <ArrowRight size={14} />
             </button>
 
@@ -174,7 +178,11 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
             onClick={() => setIsModalOpen(true)}
             disabled={isFull || !isOpen}
             aria-label={
-              isFull ? "Session complète" : !isOpen ? "Inscriptions closes" : "S'inscrire maintenant"
+              isFull
+                ? "Session complète"
+                : !isOpen
+                  ? "Inscriptions closes"
+                  : "S'inscrire maintenant"
             }
             className={`inline-flex max-w-[calc(100vw-5rem)] items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 ${
               isFull || !isOpen
@@ -182,8 +190,14 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
                 : "cursor-pointer bg-primary text-primary-foreground hover:opacity-90"
             } ${isCollapsed ? "h-14 w-14 shrink-0 gap-0 p-0" : ""}`}
           >
-            <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}>
-              {isFull ? "Session complète" : !isOpen ? "Inscriptions closes" : "S'inscrire maintenant"}
+            <span
+              className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}
+            >
+              {isFull
+                ? "Session complète"
+                : !isOpen
+                  ? "Inscriptions closes"
+                  : "S'inscrire maintenant"}
             </span>
             <ArrowRight size={14} />
           </button>
