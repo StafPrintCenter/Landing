@@ -58,14 +58,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       scripts: [
         { src: "/ad-session.js" },
-        { src: "/meta-pixel.js" },
         { src: "/google-consent.js" },
+        { src: "/meta-pixel.js" },
         { src: "/clarity.js" },
-        {
-          src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9682293308540812",
-          async: true,
-          crossOrigin: "anonymous",
-        },
+        { src: "/google-adsense.js" },
         /* 1. Schéma LocalBusiness */
         {
           type: "application/ld+json",
