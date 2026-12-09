@@ -376,8 +376,8 @@ function getSections(): LegalSection[] {
 
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
               <li>
-                <strong>Google Analytics (gtag.js) :</strong> Utilisé uniquement si vous acceptez
-                les cookies d'analyse via le bandeau. L'anonymisation de l'adresse IP est activée
+                <strong>Google Analytics (gtag.js) :</strong> Utilisé uniquement si vous activez
+                cette option dans les préférences cookies. L'anonymisation de l'adresse IP est activée
                 par défaut.
               </li>
               <li>
