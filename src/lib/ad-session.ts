@@ -23,7 +23,11 @@ function readLastActivity(isInitialRead: boolean) {
 
   try {
     const value = window.sessionStorage.getItem(AD_SESSION_STORAGE_KEY);
-    if (value === "1") return Date.now();
+    if (value === "1") {
+      const now = Date.now();
+      window.sessionStorage.setItem(AD_SESSION_STORAGE_KEY, String(now));
+      return now;
+    }
     const timestamp = Number(value);
     if (!Number.isFinite(timestamp) || timestamp <= 0) return null;
     if (Date.now() - timestamp >= AD_SESSION_IDLE_TIMEOUT_MS) {
