@@ -1,9 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { HelpCircle, CircleX } from "lucide-react";
+import { useRouterState } from "@tanstack/react-router";
 import { SiteReportModal } from "@/components/modal";
 import { HelpMenuHeader, WhatsAppSection, LinkCheckerSection, ReportSection, ToolsSection, IntelligenceSection } from ".";
+import { useIsAdSession } from "@/lib/ad-session";
 
 export function FloatingHelpMenu() {
+  const isAdSession = useIsAdSession();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [open, setOpen] = useState(false);
   const [isReportOpen, setIsReportOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -26,6 +30,9 @@ export function FloatingHelpMenu() {
     setOpen(false);
     setIsReportOpen(true);
   };
+
+  const isResourceDetail = /^\/tools\/ressources\/[^/]+\/?$/.test(pathname);
+  if (isAdSession === null || (isAdSession && isResourceDetail)) return null;
 
   return (
     <div ref={containerRef} className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
