@@ -4,7 +4,6 @@ import { ArrowLeft, BadgeCheck, CreditCard, Download, Eye, FileCheck2, Layers3, 
 import { formatResourcePrice, getResourceIcon, type APIResource } from "@/data/resources";
 import { ShareModal } from "@/components/modal";
 import { buildShareUrl } from "@/lib/share/build-share-url";
-import { initiateCheckout } from "@/lib/pixel";
 import { storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import type { ResourcePayment } from "@/stores/useResourcesStore";
 import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
