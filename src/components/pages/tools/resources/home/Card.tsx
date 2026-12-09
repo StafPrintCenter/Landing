@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Download, Eye, Sparkles } from "lucide-react";
+import { ArrowRight, Download, Eye, LoaderCircle, Sparkles } from "lucide-react";
 import { getResourceIcon, formatResourcePrice, type APIResource } from "@/data/resources";
 
 export function ResourceHomeCard({ resource }: { resource: APIResource }) {
@@ -8,7 +8,15 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
   const discount = resource.discountPercentage > 0 ? resource.discountPercentage : null;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+    <Link
+      to="/tools/ressources/$slug"
+      params={{ slug: resource.slug }}
+      preload="intent"
+      className="group block rounded-2xl transition duration-200 active:scale-[0.99] active:opacity-80 data-[transitioning]:pointer-events-none data-[transitioning]:opacity-70"
+      aria-label={`Découvrir ${resource.title}`}
+    >
+      {({ isTransitioning }) => (
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 group-hover:-translate-y-1 group-hover:border-primary/40 group-hover:shadow-xl">
       <div className="relative flex h-36 items-center justify-center overflow-hidden bg-secondary text-secondary-foreground">
         {resource.cover ? (
           <>
@@ -57,16 +65,25 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
               <span><s>{formatResourcePrice(resource.originalPrice)}</s> <strong className="text-primary">{formatResourcePrice(resource.price)}</strong></span>
             )}
           </div>
-          <Link
-            to="/tools/ressources/$slug"
-            params={{ slug: resource.slug }}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition hover:gap-2.5 hover:opacity-90"
-            aria-label={`Découvrir ${resource.title}`}
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition ${
+              isTransitioning ? "opacity-80" : "group-hover:gap-2.5 group-hover:opacity-90"
+            }`}
           >
-            Découvrir <ArrowRight size={14} />
-          </Link>
+            {isTransitioning ? (
+              <>
+                Chargement <LoaderCircle size={14} className="animate-spin" />
+              </>
+            ) : (
+              <>
+                Découvrir <ArrowRight size={14} />
+              </>
+            )}
+          </span>
         </div>
       </div>
     </article>
+      )}
+    </Link>
   );
 }
