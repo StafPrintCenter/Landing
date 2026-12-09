@@ -29,6 +29,9 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
     discount !== null && resource.originalPrice !== null
       ? formatResourcePrice(resource.originalPrice)
       : null;
+  const formattedPrice = formatResourcePrice(resource.price);
+  const purchaseLabel = `Acheter · ${formattedPrice}`;
+  const purchaseAriaLabel = `Acheter cette ressource · ${formattedPrice}`;
   const shareUrl = buildShareUrl(`/tools/ressources/${resource.slug}`);
 
   return (
