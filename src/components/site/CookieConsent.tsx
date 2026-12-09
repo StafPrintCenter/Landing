@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Cookie } from "lucide-react";
 
-const STORAGE_KEY = "spc_cookie_consent_v2";
+const STORAGE_KEY = "spc_cookie_consent_v3";
 const GA_ID = "G-45B9T7DTV7";
 
 type Consent = "accepted" | "declined";
@@ -55,6 +55,11 @@ function setupConsentDefaults() {
   });
 }
 
+function grantAnalyticsConsent() {
+  loadGA();
+  window.dispatchEvent(new Event("spc:cookie-consent-accepted"));
+}
+
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
@@ -62,7 +67,7 @@ export function CookieConsent() {
     setupConsentDefaults();
     const saved = localStorage.getItem(STORAGE_KEY) as Consent | null;
     if (saved === "accepted") {
-      loadGA();
+      grantAnalyticsConsent();
     } else if (!saved) {
       setVisible(true);
     }
@@ -70,7 +75,7 @@ export function CookieConsent() {
 
   const accept = () => {
     localStorage.setItem(STORAGE_KEY, "accepted");
-    loadGA();
+    grantAnalyticsConsent();
     setVisible(false);
   };
 
@@ -99,6 +104,7 @@ export function CookieConsent() {
           </p>
           <p className="mt-1 text-foreground/70">
             <strong>Google Analytics</strong> mesure l'audience,
+            <strong> Microsoft Clarity</strong> analyse les interactions avec les pages,
             <strong> Google AdSense</strong> affiche des annonces et
             <strong> Meta Pixel</strong> mesure les pages consultées ainsi que
             les achats de ressources afin d'évaluer l'efficacité de nos
