@@ -35,10 +35,8 @@ export function MobileStickyAction({ children }: MobileStickyActionProps) {
   if (!isMobile) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,0.12)] backdrop-blur md:hidden">
-      <div className="mx-auto flex max-w-lg justify-center pr-14">
-        {children(isCollapsed)}
-      </div>
+    <div className="fixed bottom-20 right-20 z-50 flex w-fit max-w-[calc(100vw-6rem)] justify-end md:hidden">
+      {children(isCollapsed)}
     </div>
   );
 }
