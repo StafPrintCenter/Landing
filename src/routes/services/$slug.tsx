@@ -60,7 +60,6 @@ function ServiceDetailPage() {
       <ServiceDetailRelated projectCategory={s.projectCategory} />
       <ServiceDetailOthers currentSlug={s.slug} />
       <ServiceDetailCta serviceSlug={s.slug} />
-      <div aria-hidden className="h-24 md:hidden" />
     </SiteShell>
   );
 }
