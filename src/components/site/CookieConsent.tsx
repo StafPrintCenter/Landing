@@ -1,18 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Cookie } from "lucide-react";
-import { BaseModal } from "@/components/modal/BaseModal";
+import {
+  CookiePreferencesModal,
+  type CookiePreferences,
+} from "./CookiePreferencesModal";
 
 const STORAGE_KEY = "spc_cookie_consent_v4";
 const LEGACY_STORAGE_KEY = "spc_cookie_consent_v3";
 const GA_ID = "G-45B9T7DTV7";
-
-type CookiePreferences = {
-  googleAnalytics: boolean;
-  microsoftClarity: boolean;
-  googleAdsense: boolean;
-  metaPixel: boolean;
-};
 
 declare global {
   interface Window {
@@ -125,60 +120,10 @@ function applyPreferences(preferences: CookiePreferences) {
   window.dispatchEvent(new Event("spc:cookie-preferences-updated"));
 }
 
-function PreferenceToggle({
-  id,
-  label,
-  description,
-  checked,
-  disabled = false,
-  onChange,
-}: {
-  id: string;
-  label: string;
-  description: string;
-  checked: boolean;
-  disabled?: boolean;
-  onChange?: (checked: boolean) => void;
-}) {
-  return (
-    <div className="flex items-center justify-between gap-4 border-b border-border py-4 last:border-b-0">
-      <div className="min-w-0">
-        <p id={`${id}-label`} className="font-medium text-foreground">
-          {label}
-        </p>
-        <p id={`${id}-description`} className="mt-1 text-sm text-foreground/65">
-          {description}
-        </p>
-      </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-labelledby={`${id}-label`}
-        aria-describedby={`${id}-description`}
-        disabled={disabled}
-        onClick={() => onChange?.(!checked)}
-        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:cursor-not-allowed ${disabled
-          ? "bg-muted opacity-70"
-          : checked
-            ? "bg-primary"
-            : "bg-muted-foreground/40"
-          }`}
-      >
-        <span
-          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${checked ? "translate-x-5" : "translate-x-0.5"
-            }`}
-        />
-      </button>
-    </div>
-  );
-}
-
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
-  const [draft, setDraft] = useState(DEFAULT_PREFERENCES);
   const [storageError, setStorageError] = useState(false);
 
   useEffect(() => {
@@ -201,7 +146,8 @@ export function CookieConsent() {
 
   useEffect(() => {
     const openPreferences = () => {
-      setDraft(getStoredPreferences() ?? preferences);
+      const saved = getStoredPreferences();
+      if (saved) setPreferences(saved);
       setCustomizeOpen(true);
     };
     window.addEventListener("spc:open-cookie-preferences", openPreferences);
@@ -234,7 +180,8 @@ export function CookieConsent() {
   const refuseAll = () => save(DEFAULT_PREFERENCES);
 
   const openCustomizer = () => {
-    setDraft(getStoredPreferences() ?? preferences);
+    const saved = getStoredPreferences();
+    if (saved) setPreferences(saved);
     setCustomizeOpen(true);
   };
 
@@ -290,85 +237,13 @@ export function CookieConsent() {
         </div>
       )}
 
-      <BaseModal
+      <CookiePreferencesModal
         isOpen={customizeOpen}
         onClose={() => setCustomizeOpen(false)}
-        panelClassName="max-h-[90dvh] overflow-y-auto p-5 sm:p-6"
-      >
-        <div>
-          <div className="flex items-start gap-3">
-            <Cookie aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
-            <div>
-              <h2 className="font-display text-lg font-semibold text-foreground">
-                Personnaliser les cookies
-              </h2>
-              <p className="mt-1 text-sm text-foreground/70">
-                Choisissez les services que vous autorisez. Vous pourrez modifier ces choix à tout moment.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-4">
-            <PreferenceToggle
-              id="essential-cookies"
-              label="Cookies strictement nécessaires"
-              description="Indispensables au fonctionnement du site."
-              checked
-              disabled
-            />
-            <PreferenceToggle
-              id="google-analytics"
-              label="Google Analytics"
-              description="Mesure d'audience du site."
-              checked={draft.googleAnalytics}
-              onChange={(checked) => setDraft({ ...draft, googleAnalytics: checked })}
-            />
-            <PreferenceToggle
-              id="microsoft-clarity"
-              label="Microsoft Clarity"
-              description="Analyse des interactions et de l'expérience sur les pages."
-              checked={draft.microsoftClarity}
-              onChange={(checked) => setDraft({ ...draft, microsoftClarity: checked })}
-            />
-            <PreferenceToggle
-              id="google-adsense"
-              label="Google AdSense"
-              description="Diffusion et mesure des annonces."
-              checked={draft.googleAdsense}
-              onChange={(checked) => setDraft({ ...draft, googleAdsense: checked })}
-            />
-            <PreferenceToggle
-              id="meta-pixel"
-              label="Meta Pixel"
-              description="Mesure des publicités Facebook et Instagram."
-              checked={draft.metaPixel}
-              onChange={(checked) => setDraft({ ...draft, metaPixel: checked })}
-            />
-          </div>
-
-          {storageError && (
-            <p role="alert" className="mt-3 text-sm text-destructive">
-              Impossible d'enregistrer votre choix. Vérifiez les paramètres de stockage de votre navigateur puis réessayez.
-            </p>
-          )}
-          <div className="mt-5 flex flex-wrap justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setCustomizeOpen(false)}
-              className="cursor-pointer rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground/80 transition hover:bg-muted"
-            >
-              Annuler
-            </button>
-            <button
-              type="button"
-              onClick={() => save(draft)}
-              className="cursor-pointer rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-md transition hover:opacity-90"
-            >
-              Enregistrer mes choix
-            </button>
-          </div>
-        </div>
-      </BaseModal>
+        preferences={preferences}
+        onSave={save}
+        storageError={storageError}
+      />
     </>
   );
 }
