@@ -38,13 +38,20 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
       <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
       <div className="container-x relative py-10">
         <div className="mb-8 flex items-center justify-between gap-4">
-          {isAdSession === false && (
+          {isAdSession === false ? (
             <Link
               to="/tools/ressources"
               className="inline-flex items-center gap-2 text-sm font-medium text-secondary-foreground/70 transition hover:text-accent"
             >
               <ArrowLeft size={14} /> Toutes les ressources
             </Link>
+          ) : (
+            <span
+              aria-hidden="true"
+              className="invisible inline-flex items-center gap-2 text-sm font-medium"
+            >
+              <ArrowLeft size={14} /> Toutes les ressources
+            </span>
           )}
           <button
             type="button"
