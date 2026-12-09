@@ -7,6 +7,7 @@ import { buildShareUrl } from "@/lib/share/build-share-url";
 import { initiateCheckout } from "@/lib/pixel";
 import { storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import type { ResourcePayment } from "@/stores/useResourcesStore";
+import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 import { ResourceCheckoutModal } from "./CheckoutModal";
 import { ResourceDownloadAction } from "./DownloadAction";
 import { VerifyPaymentModal } from "./VerifyPaymentModal";
@@ -134,6 +135,28 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
           </aside>
         </div>
       </div>
+      {!isFree && (
+        <MobileStickyAction>
+          {(isCollapsed) => (
+            <button
+              type="button"
+              onClick={() => {
+                if (verifiedPayment) {
+                  setIsVerifyOpen(true);
+                } else {
+                  initiateCheckout(resource.slug, resource.price);
+                  setIsCheckoutOpen(true);
+                }
+              }}
+              aria-label={verifiedPayment ? "Voir le téléchargement" : "Payer avec FedaPay"}
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:opacity-90"
+            >
+              {verifiedPayment ? <Download size={18} /> : <CreditCard size={18} />}
+              {!isCollapsed && (verifiedPayment ? "Voir le téléchargement" : "Payer avec FedaPay")}
+            </button>
+          )}
+        </MobileStickyAction>
+      )}
       <ShareModal
         isOpen={isShareOpen}
         onClose={() => setIsShareOpen(false)}
