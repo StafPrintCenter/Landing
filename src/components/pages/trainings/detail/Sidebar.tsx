@@ -182,8 +182,9 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
                 : "cursor-pointer bg-primary text-primary-foreground hover:opacity-90"
             }`}
           >
-            {!isCollapsed &&
-              (isFull ? "Session complète" : !isOpen ? "Inscriptions closes" : "S'inscrire maintenant")}
+            <span className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}>
+              {isFull ? "Session complète" : !isOpen ? "Inscriptions closes" : "S'inscrire maintenant"}
+            </span>
             <ArrowRight size={14} />
           </button>
         )}
