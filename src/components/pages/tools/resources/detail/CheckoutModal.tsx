@@ -92,7 +92,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
       panelClassName="max-h-[100dvh] overflow-hidden"
       backdropClassName="bg-background/80 backdrop-blur-sm"
     >
-      <form onSubmit={handleSubmit} className="flex max-h-[100dvh] flex-col overflow-hidden">
+      <form onSubmit={handleSubmit} className="flex max-h-dvh flex-col overflow-hidden">
         <div className="shrink-0 px-5 pt-5 sm:px-6 sm:pt-6">
           <h2 className="font-display text-xl font-bold">Acheter cette ressource</h2>
           <p className="mt-1 text-sm font-medium text-foreground">
