@@ -97,6 +97,7 @@ function FormationDetail() {
       </section>
 
       <FormationDetailRelated related={related} />
+      <div aria-hidden className="h-24 md:hidden" />
     </SiteShell>
   );
 }
