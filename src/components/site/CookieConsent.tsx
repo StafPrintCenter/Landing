@@ -303,8 +303,7 @@ export function CookieConsent() {
                 Personnaliser les cookies
               </h2>
               <p className="mt-1 text-sm text-foreground/70">
-                Choisissez les services que vous autorisez. Vous pourrez modifier ces choix à tout
-                moment depuis le pied de page.
+                Choisissez les services que vous autorisez. Vous pourrez modifier ces choix à tout moment.
               </p>
             </div>
           </div>
@@ -349,8 +348,7 @@ export function CookieConsent() {
 
           {storageError && (
             <p role="alert" className="mt-3 text-sm text-destructive">
-              Impossible d'enregistrer votre choix. Vérifiez les paramètres de stockage de votre
-              navigateur puis réessayez.
+              Impossible d'enregistrer votre choix. Vérifiez les paramètres de stockage de votre navigateur puis réessayez.
             </p>
           )}
           <div className="mt-5 flex flex-wrap justify-end gap-2">
