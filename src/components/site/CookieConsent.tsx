@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import {
   CookiePreferencesModal,
   type CookiePreferences,
-} from "./CookiePreferencesModal";
+} from "../modal/CookiePreferencesModal";
 
 const STORAGE_KEY = "spc_cookie_consent_v4";
 const LEGACY_STORAGE_KEY = "spc_cookie_consent_v3";
