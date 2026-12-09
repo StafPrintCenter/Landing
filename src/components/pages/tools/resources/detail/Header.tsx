@@ -152,10 +152,8 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               <div className="mt-6">
                 <button
                   type="button"
-                  onClick={() => {
-                    initiateCheckout(resource.slug, resource.price);
-                    setIsCheckoutOpen(true);
-                  }}
+                  onClick={() => setIsCheckoutOpen(true)}
+                  aria-label={purchaseAriaLabel}
                   className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
                 >
                   <CreditCard size={18} /> Payer avec FedaPay
