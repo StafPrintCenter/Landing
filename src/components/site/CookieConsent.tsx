@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  CookiePreferencesModal,
-  type CookiePreferences,
-} from "../modal/CookiePreferencesModal";
+import { CookiePreferencesModal, type CookiePreferences } from "../modal/CookieModal";
 
 const STORAGE_KEY = "spc_cookie_consent_v4";
 const LEGACY_STORAGE_KEY = "spc_cookie_consent_v3";
