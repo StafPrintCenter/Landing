@@ -100,7 +100,7 @@ export function CookiePreferencesModal({
           type="button"
           onClick={onClose}
           aria-label="Fermer les préférences cookies"
-          className="rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
         >
           <X size={18} />
         </button>
