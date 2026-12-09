@@ -486,7 +486,7 @@ function ConfidentialitePage() {
       badge="Protection des données"
       title="Politique de confidentialité"
       description={`Chez ${SITE.name}, nous attachons une importance capitale à la protection de vos données personnelles et à la confidentialité de vos projets créatifs. Cette politique détaille comment nous collectons, utilisons, stockons et protégeons vos informations.`}
-      lastUpdated="18 novembre 2026"
+      lastUpdated="09 décembre 2026"
       sections={getSections()}
       contactQuestion="Une question sur la gestion de vos données personnelles ?"
     />
