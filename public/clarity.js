@@ -29,8 +29,24 @@
 
   if (isInternalVisit()) return;
 
+  function getPreferences() {
+    try {
+      var saved = c.localStorage.getItem("spc_cookie_consent_v4");
+      if (saved) return JSON.parse(saved);
+      var legacy = c.localStorage.getItem("spc_cookie_consent_v3");
+      if (legacy === "accepted") return { microsoftClarity: true };
+    } catch {}
+    return null;
+  }
+
   function loadClarity() {
-    if (c[a]) return;
+    if (c[a]) {
+      c[a]("consentv2", {
+        analytics_Storage: "granted",
+        ad_Storage: "denied",
+      });
+      return;
+    }
     c[a] = function () {
       (c[a].q = c[a].q || []).push(arguments);
     };
@@ -41,14 +57,18 @@
     y.parentNode.insertBefore(t, y);
   }
 
-  var hasAnalyticsConsent = false;
-  try {
-    hasAnalyticsConsent = c.localStorage.getItem("spc_cookie_consent_v3") === "accepted";
-  } catch {}
-
-  if (hasAnalyticsConsent) {
-    loadClarity();
-  } else {
-    c.addEventListener("spc:cookie-consent-accepted", loadClarity, { once: true });
+  function updateClarityConsent() {
+    var preferences = getPreferences();
+    if (preferences && preferences.microsoftClarity === true) {
+      loadClarity();
+    } else if (c[a]) {
+      c[a]("consentv2", {
+        analytics_Storage: "denied",
+        ad_Storage: "denied",
+      });
+    }
   }
+
+  updateClarityConsent();
+  c.addEventListener("spc:cookie-preferences-updated", updateClarityConsent);
 })(window, document, "clarity", "script", "zqes5ja1fj");
