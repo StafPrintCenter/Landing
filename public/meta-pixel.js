@@ -1,4 +1,33 @@
 (function () {
+  function isInternalVisit() {
+    var internalParam = new URLSearchParams(location.search).get("interne");
+    if (internalParam === "1") {
+      try {
+        localStorage.setItem("spc:internal", "1");
+      } catch {}
+      try {
+        sessionStorage.setItem("spc:internal", "1");
+      } catch {}
+      return true;
+    }
+    if (internalParam === "0") {
+      try {
+        localStorage.removeItem("spc:internal");
+      } catch {}
+      try {
+        sessionStorage.removeItem("spc:internal");
+      } catch {}
+      return false;
+    }
+    try {
+      return localStorage.getItem("spc:internal") === "1" ||
+        sessionStorage.getItem("spc:internal") === "1";
+    } catch {
+      return true;
+    }
+  }
+
+  if (isInternalVisit()) return;
   if (location.hostname !== "stafprint.com" && location.hostname !== "www.stafprint.com") return;
 
   !function (f, b, e, v, n, t, s) {
