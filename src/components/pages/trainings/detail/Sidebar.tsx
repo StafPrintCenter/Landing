@@ -184,11 +184,15 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
                   ? "Inscriptions closes"
                   : "S'inscrire maintenant"
             }
-            className={`inline-flex max-w-[calc(100vw-5rem)] items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 ${
+            className={`inline-flex max-w-[calc(100vw-5rem)] items-center justify-center rounded-full text-sm font-semibold transition-all duration-300 ${
               isFull || !isOpen
                 ? "cursor-not-allowed bg-muted text-muted-foreground"
                 : "cursor-pointer bg-primary text-primary-foreground hover:opacity-90"
-            } ${isCollapsed ? "h-14 w-14 shrink-0 gap-0 p-0" : ""}`}
+            } ${
+              isCollapsed
+                ? "h-14 w-14 shrink-0 p-0"
+                : "gap-2 px-5 py-3"
+            }`}
           >
             <span
               className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}
