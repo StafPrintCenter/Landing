@@ -198,7 +198,7 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                   setIsCheckoutOpen(true);
                 }
               }}
-              aria-label={verifiedPayment ? "Voir le téléchargement" : "Payer avec FedaPay"}
+              aria-label={verifiedPayment ? "Voir le téléchargement" : purchaseAriaLabel}
               className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
                 }`}
             >
