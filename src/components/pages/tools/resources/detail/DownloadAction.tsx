@@ -121,12 +121,12 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
                 type="button"
                 disabled
                 aria-label="Téléchargement lancé"
-                className={`inline-flex max-w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground opacity-60 transition-all duration-300 ${
-                  isCollapsed ? "h-14 w-14 gap-0 p-0" : ""
+                className={`inline-flex max-w-[calc(100vw-5rem)] cursor-not-allowed items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground opacity-60 transition-all duration-300 ${
+                  isCollapsed ? "h-14 w-14 shrink-0 gap-0 p-0" : ""
                 }`}
               >
-                <Download size={18} />
-                <span className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}>
+                <Download size={18} className="shrink-0" />
+                <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}>
                   Téléchargement lancé
                 </span>
               </button>
@@ -136,12 +136,12 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
                 download={preparedDownload.fileName}
                 onClick={() => setHasClickedDownload(true)}
                 aria-label="Télécharger maintenant"
-                className={`inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${
-                  isCollapsed ? "h-14 w-14 gap-0 p-0" : ""
+                className={`inline-flex max-w-[calc(100vw-5rem)] items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${
+                  isCollapsed ? "h-14 w-14 shrink-0 gap-0 p-0" : ""
                 }`}
               >
-                <Download size={18} />
-                <span className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}>
+                <Download size={18} className="shrink-0" />
+                <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}>
                   Télécharger maintenant
                 </span>
               </a>
@@ -152,12 +152,12 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
               onClick={() => void handlePrepareDownload()}
               disabled={isPreparing || isDownloadLimitReached}
               aria-label={actionLabel}
-              className={`inline-flex max-w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 ${
-                isCollapsed ? "h-14 w-14 gap-0 p-0" : ""
+              className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 ${
+                isCollapsed ? "h-14 w-14 shrink-0 gap-0 p-0" : ""
               }`}
             >
-              {isPreparing ? <LoaderCircle size={18} className="animate-spin" /> : <Download size={18} />}
-              <span className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-64 opacity-100"}`}>
+              {isPreparing ? <LoaderCircle size={18} className="shrink-0 animate-spin" /> : <Download size={18} className="shrink-0" />}
+              <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-64 opacity-100"}`}>
                 {actionLabel}
               </span>
             </button>
