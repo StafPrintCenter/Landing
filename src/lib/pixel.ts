@@ -55,6 +55,16 @@ export function initiateCheckout(slug: string, value: number) {
   track("InitiateCheckout", resourceParameters(slug, value));
 }
 
+export function checkoutModalOpen(slug: string) {
+  if (typeof window === "undefined" || typeof window.fbq !== "function") return;
+
+  try {
+    window.fbq("trackCustom", "CheckoutModalOpen", { content_ids: [slug] });
+  } catch (error) {
+    reportPixelError(error);
+  }
+}
+
 function readPurchaseStorage(storageName: "sessionStorage" | "localStorage", key: string) {
   try {
     return window[storageName].getItem(key);
