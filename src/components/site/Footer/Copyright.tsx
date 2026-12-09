@@ -18,6 +18,13 @@ export function FooterCopyright() {
         <p>© {new Date().getFullYear()} {SITE.name} - Tous droits réservés.</p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <p>{SITE.slogan}</p>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("spc:open-cookie-preferences"))}
+            className="hover:text-secondary-foreground cursor-pointer"
+          >
+            Préférences cookies
+          </button>
           <Link to="/status" className="inline-flex items-center gap-2 hover:text-secondary-foreground">
             {!isLoading && !isError && <StatusDot status={status} />}
             {isLoading && <span className="h-2 w-2 rounded-full bg-secondary-foreground/40" />}
