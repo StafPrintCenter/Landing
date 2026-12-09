@@ -24,7 +24,10 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
   const Icon = getResourceIcon(resource);
   const isFree = resource.price === 0;
   const discount = resource.discountPercentage > 0 ? resource.discountPercentage : null;
-  const originalPrice = discount !== null && resource.originalPrice !== null ? formatResourcePrice(resource.originalPrice) : null;
+  const originalPrice =
+    discount !== null && resource.originalPrice !== null
+      ? formatResourcePrice(resource.originalPrice)
+      : null;
   const shareUrl = buildShareUrl(`/tools/ressources/${resource.slug}`);
 
   return (
