@@ -2,7 +2,7 @@
 
 ## 1. Fichiers modifiés
 
-- `public/ad-session.js` — détecte les paramètres d'entrée, mémorise les sessions Facebook et applique `interne=1/0` aux stockages du navigateur.
+- `public/ad-session.js` — détecte les paramètres d'entrée, expire une session Facebook après cinq minutes sans activité, suit les interactions et applique `interne=1/0` aux stockages du navigateur.
 - `src/routes/__root.tsx` — charge ce script externe avant les chargeurs de suivi.
 - `src/lib/ad-session.ts` — fournit `useIsAdSession()` avec lecture client uniquement et accès au `sessionStorage` protégé.
 - `src/components/pages/tools/resources/detail/Header.tsx` — masque « Toutes les ressources » pour les sessions publicitaires.
@@ -16,9 +16,9 @@
 
 ## 2. Détection des sessions
 
-Au chargement du document, `/ad-session.js` examine l'URL d'entrée. `utm_source=facebook` (valeur insensible à la casse) ou la présence de `fbclid` écrit `spc:ad-session = "1"` dans `sessionStorage`. Le marqueur reste disponible pendant la navigation SPA, même lorsque les paramètres ont disparu de l'URL.
+Au chargement du document, `/ad-session.js` examine l'URL d'entrée. `utm_source=facebook` (valeur insensible à la casse) ou la présence de `fbclid` écrit l'horodatage de la dernière activité dans `sessionStorage`, sous `spc:ad-session`. Les interactions, défilements et navigations renouvellent cet horodatage. Sans activité pendant **5 minutes**, le marqueur expire; une activité ultérieure ne le réactive pas. Le hook retire les éléments publicitaires au terme du délai, même si la page reste ouverte.
 
-`useIsAdSession()` attend son effet client pour lire ce marqueur et revérifie l'URL d'entrée au cas où le script externe n'aurait pas encore fini de s'exécuter. Si `sessionStorage` est inaccessible, l'accès est intercepté : une URL d'entrée Facebook est tout de même reconnue pour la page courante, mais le statut ne peut pas être conservé après une navigation SPA qui retire les paramètres. Dans ce cas, le site ne plante pas; les éléments de campagne peuvent réapparaître après la navigation.
+`useIsAdSession()` attend son effet client pour lire ce marqueur et revérifie l'URL d'entrée au cas où le script externe n'aurait pas encore fini de s'exécuter. Si `sessionStorage` est inaccessible, l'accès est intercepté : une URL d'entrée Facebook est tout de même reconnue pour la page courante, mais le statut et son délai ne peuvent pas être conservés après une navigation SPA qui retire les paramètres. Dans ce cas, le site ne plante pas; les éléments de campagne peuvent réapparaître après la navigation.
 
 `?interne=1` écrit `spc:internal = "1"` dans `localStorage` et, en secours pour l'onglet courant, dans `sessionStorage`. `?interne=0` supprime les deux valeurs. Les chargeurs Meta et Clarity vérifient également le paramètre directement avant tout chargement distant; si le stockage est illisible sans paramètre explicite de réactivation, ils échouent de manière prudente et ne chargent pas le fournisseur.
 
@@ -26,7 +26,7 @@ Il n'existe pas de commande dans l'interface ni d'endpoint public pour changer l
 
 ## 3. Hydratation et absence de clignotement
 
-Le hook renvoie `null` pendant le rendu serveur et le premier rendu client, puis lit `sessionStorage` dans `useEffect`. Le lien de retour et le menu d'aide restent donc temporairement absents jusqu'à cette lecture, au lieu d'apparaître puis de disparaître sur une arrivée publicitaire. Le rendu SSR et le premier rendu client sont identiques.
+Le hook renvoie `null` pendant le rendu serveur et le premier rendu client, puis lit `sessionStorage` dans `useEffect`. Le lien de retour et le menu d'aide restent donc temporairement absents jusqu'à cette lecture, au lieu d'apparaître puis de disparaître sur une arrivée publicitaire. Un espace invisible conserve la largeur du lien pendant cette vérification, pour que « Partager » reste aligné à droite. Le rendu SSR et le premier rendu client sont identiques.
 
 Limite : les visiteurs non publicitaires voient aussi ces éléments apparaître après l'effet client. C'est un bref retard volontaire pour éviter un flash incorrect. Le menu est masqué uniquement sur `/tools/ressources/:slug`; `/tools/ressources/:slug/look` conserve le bouton d'aide.
 
