@@ -8,6 +8,7 @@ import { initiateCheckout } from "@/lib/pixel";
 import { storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import type { ResourcePayment } from "@/stores/useResourcesStore";
 import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
+import { useIsAdSession } from "@/lib/ad-session";
 import { ResourceCheckoutModal } from "./CheckoutModal";
 import { ResourceDownloadAction } from "./DownloadAction";
 import { VerifyPaymentModal } from "./VerifyPaymentModal";
@@ -17,6 +18,7 @@ interface ResourceDetailHeaderProps {
 }
 
 export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
+  const isAdSession = useIsAdSession();
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isVerifyOpen, setIsVerifyOpen] = useState(false);
@@ -36,12 +38,14 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
       <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
       <div className="container-x relative py-10">
         <div className="mb-8 flex items-center justify-between gap-4">
-          <Link
-            to="/tools/ressources"
-            className="inline-flex items-center gap-2 text-sm font-medium text-secondary-foreground/70 transition hover:text-accent"
-          >
-            <ArrowLeft size={14} /> Toutes les ressources
-          </Link>
+          {isAdSession === false && (
+            <Link
+              to="/tools/ressources"
+              className="inline-flex items-center gap-2 text-sm font-medium text-secondary-foreground/70 transition hover:text-accent"
+            >
+              <ArrowLeft size={14} /> Toutes les ressources
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setIsShareOpen(true)}
