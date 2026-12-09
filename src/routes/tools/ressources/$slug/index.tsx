@@ -71,7 +71,6 @@ function ResourceDetailPage() {
       <ResourceDetailHeader resource={resource} />
       <ResourceDetailSections resource={resource} />
       <ResourceDetailRelated resource={resource} />
-      <div aria-hidden className="h-24 md:hidden" />
     </SiteShell>
   );
 }
