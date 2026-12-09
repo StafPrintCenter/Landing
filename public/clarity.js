@@ -41,7 +41,12 @@
     y.parentNode.insertBefore(t, y);
   }
 
-  if (c.localStorage.getItem("spc_cookie_consent_v3") === "accepted") {
+  var hasAnalyticsConsent = false;
+  try {
+    hasAnalyticsConsent = c.localStorage.getItem("spc_cookie_consent_v3") === "accepted";
+  } catch {}
+
+  if (hasAnalyticsConsent) {
     loadClarity();
   } else {
     c.addEventListener("spc:cookie-consent-accepted", loadClarity, { once: true });
