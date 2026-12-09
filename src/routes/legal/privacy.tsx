@@ -183,8 +183,7 @@ function getSections(): LegalSection[] {
               <code className="rounded bg-muted px-1.5 py-0.5 text-[13px]">
                 {SITE_LINK.shortUrl}
               </code>{" "}
-              Google Analytics (mesure d'audience) et Google AdSense (diffusion et mesure des
-              annonces), selon les choix de consentement applicables. Meta Pixel mesure également l'efficacité des publicités Facebook et Instagram liées à la consultation et à l'achat de ressources (voir la section « Cookies, stockage local et technologies de suivi »).
+              Google Analytics (mesure d'audience), Microsoft Clarity (analyse des interactions avec les pages) et Google AdSense (diffusion et mesure des annonces), selon les choix de consentement applicables. Meta Pixel mesure également l'efficacité des publicités Facebook et Instagram liées à la consultation et à l'achat de ressources (voir la section « Cookies, stockage local et technologies de suivi »).
             </li>
           </ol>
         </div>
@@ -238,8 +237,7 @@ function getSections(): LegalSection[] {
         <div>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>
-              <span className="font-bold">Pas de vente de vos données :</span> {SITE.name} ne vend ni ne loue vos coordonnées ou vos fichiers de projet. Certaines données de navigation peuvent toutefois être traitées par nos prestataires, notamment Google, pour la
-              mesure d'audience et la publicité selon vos choix de consentement.
+              <span className="font-bold">Pas de vente de vos données :</span> {SITE.name} ne vend ni ne loue vos coordonnées ou vos fichiers de projet. Certaines données de navigation peuvent toutefois être traitées par nos prestataires, notamment Google et Microsoft, pour la mesure d'audience, l'analyse des interactions et la publicité selon vos choix de consentement.
             </li>
             <li>
               <span className="font-bold">Accès restreint :</span> Seules les personnes habilitées
@@ -247,7 +245,7 @@ function getSections(): LegalSection[] {
               réservés au référent et aux personnes autorisées à les traiter.
             </li>
             <li>
-              <span className="font-bold">Sous-traitants techniques :</span> Vos données peuvent être hébergées ou traitées par nos prestataires de confiance : LWS (infrastructure cloud sécurisée) et Google Ireland Ltd. (Google Analytics pour la mesure d'audience et Google AdSense pour la diffusion et la mesure des annonces), ainsi que Meta Platforms Ireland (Meta Pixel pour la mesure des publicités Facebook et Instagram).
+              <span className="font-bold">Sous-traitants techniques :</span> Vos données peuvent être hébergées ou traitées par nos prestataires de confiance : LWS (infrastructure cloud sécurisée), Google Ireland Ltd. (Google Analytics et Google AdSense), Microsoft (Clarity pour l'analyse des interactions) ainsi que Meta Platforms Ireland (Meta Pixel pour la mesure des publicités Facebook et Instagram).
             </li>
           </ul>
         </div>
@@ -381,6 +379,20 @@ function getSections(): LegalSection[] {
                 <strong>Google Analytics (gtag.js) :</strong> Utilisé uniquement si vous acceptez
                 les cookies d'analyse via le bandeau. L'anonymisation de l'adresse IP est activée
                 par défaut.
+              </li>
+              <li>
+                <strong>Microsoft Clarity :</strong> Analyse les interactions avec les pages à
+                l'aide de cartes de chaleur et d'enregistrements de session. Le script est chargé
+                uniquement après votre acceptation via le bandeau. Consultez la{" "}
+                <a
+                  href="https://privacy.microsoft.com/privacystatement"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary underline underline-offset-4"
+                >
+                  déclaration de confidentialité de Microsoft
+                </a>
+                .
               </li>
               <li>
                 <strong>Google AdSense :</strong> Google et ses partenaires peuvent utiliser des cookies ou des identifiants similaires pour diffuser, limiter et mesurer les annonces, prévenir la fraude et, lorsque votre consentement et les règles
