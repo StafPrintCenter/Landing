@@ -137,7 +137,7 @@ function getSections(): LegalSection[] {
             </li>
             <li>
               <span className="font-bold">Confidentialité :</span>{" "}
-              {SITE.name} ne vend ni ne loue vos coordonnées ou vos fichiers de projet. Certaines données de navigation peuvent être traitées par Google pour la mesure d'audience et la publicité selon vos choix de consentement.
+              {SITE.name} ne vend ni ne loue vos coordonnées ou vos fichiers de projet. Certaines données de navigation peuvent être traitées par Google ou Microsoft pour la mesure d'audience et l'analyse des interactions, selon vos choix de consentement.
             </li>
             <li>
               <span className="font-bold">Droits des utilisateurs :</span>{" "}
@@ -177,6 +177,12 @@ function getSections(): LegalSection[] {
             <li>
               <span className="font-bold">Suivi des annonces et widgets :</span>{" "}
               Pour nos notifications et widgets internes, nous enregistrons des mesures d'affichage et d'interaction. Ce suivi interne est distinct du service publicitaire Google AdSense, qui peut utiliser des cookies ou identifiants similaires pour diffuser et mesurer des annonces.
+            </li>
+
+            <li>
+              <span className="font-bold">Analyse des interactions (Microsoft Clarity) :</span>{" "}
+              Avec votre accord via le bandeau cookies, Microsoft Clarity analyse les interactions
+              avec les pages à l'aide de cartes de chaleur et d'enregistrements de session.
             </li>
 
             <li>
