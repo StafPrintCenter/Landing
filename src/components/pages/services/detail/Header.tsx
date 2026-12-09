@@ -18,7 +18,8 @@ export function ServiceDetailHeader({ service }: ServiceDetailHeaderProps) {
   const [isShareOpen, setIsShareOpen] = useState(false);
   const Icon = getServiceIcon(service.icon);
 
-  const categoryLabel = SERVICE_CATEGORIES.find((c) => c.value === service.category)?.label || service.category;
+  const categoryLabel =
+    SERVICE_CATEGORIES.find((c) => c.value === service.category)?.label || service.category;
   const shareUrl = buildShareUrl(`/services/${service.slug}`);
 
   return (
@@ -32,7 +33,14 @@ export function ServiceDetailHeader({ service }: ServiceDetailHeaderProps) {
         <div className="flex items-center justify-between">
           <Link
             to="/services"
-            search={{ category: "all", sortBy: "default", sortDir: "asc", query: "", page: 1, perPage: 9 }}
+            search={{
+              category: "all",
+              sortBy: "default",
+              sortDir: "asc",
+              query: "",
+              page: 1,
+              perPage: 9,
+            }}
             className="inline-flex items-center gap-2 text-sm font-medium text-secondary-foreground/70 transition hover:text-accent"
           >
             <ArrowLeft size={14} /> Tous les services
@@ -75,7 +83,9 @@ export function ServiceDetailHeader({ service }: ServiceDetailHeaderProps) {
             {service.title}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg text-secondary-foreground/80 leading-relaxed">{service.long}</p>
+          <p className="mt-6 max-w-2xl text-lg text-secondary-foreground/80 leading-relaxed">
+            {service.long}
+          </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -133,7 +143,9 @@ export function ServiceDetailHeader({ service }: ServiceDetailHeaderProps) {
               isCollapsed ? "h-14 w-14 shrink-0 gap-0 p-0" : ""
             }`}
           >
-            <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}>
+            <span
+              className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}
+            >
               Demander un devis
             </span>
             <ArrowRight size={16} />
