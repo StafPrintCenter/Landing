@@ -188,11 +188,7 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
               isFull || !isOpen
                 ? "cursor-not-allowed bg-muted text-muted-foreground"
                 : "cursor-pointer bg-primary text-primary-foreground hover:opacity-90"
-            } ${
-              isCollapsed
-                ? "h-14 w-14 shrink-0 p-0"
-                : "gap-2 px-5 py-3"
-            }`}
+            } ${isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3"}`}
           >
             <span
               className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}
