@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, LoaderCircle, Mail } from "lucide-react";
 import { BaseModal } from "@/components/modal/BaseModal";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { createResourceCheckout, storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import type { APIResource } from "@/data/resources";
 
@@ -44,6 +45,17 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
     setError(null);
     onClose();
   };
+
+  const continueButton = (
+    <button
+      type="submit"
+      disabled={!email.trim() || isSubmitting}
+      className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground cursor-pointer disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
+    >
+      {isSubmitting ? <LoaderCircle size={16} className="animate-spin" /> : <ArrowRight size={16} />}
+      {isSubmitting ? "Préparation…" : "Continuer vers le paiement"}
+    </button>
+  );
 
   return (
     <BaseModal
@@ -115,10 +127,22 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
           <button type="button" onClick={handleClose} disabled={isSubmitting} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted disabled:opacity-50 cursor-pointer">
             Annuler
           </button>
-          <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground disabled:cursor-wait disabled:opacity-60 cursor-pointer">
-            {isSubmitting ? <LoaderCircle size={16} className="animate-spin" /> : <ArrowRight size={16} />}
-            {isSubmitting ? "Préparation…" : "Continuer vers le paiement"}
-          </button>
+          {!email.trim() ? (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <span tabIndex={0} className="inline-flex">
+                    {continueButton}
+                  </span>
+                </TooltipTrigger>
+                <TooltipContent>
+                  Veuillez remplir au moins l'adresse e-mail.
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          ) : (
+            continueButton
+          )}
         </div>
       </form>
     </BaseModal>
