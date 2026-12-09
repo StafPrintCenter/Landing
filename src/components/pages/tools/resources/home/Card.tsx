@@ -12,7 +12,7 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
       to="/tools/ressources/$slug"
       params={{ slug: resource.slug }}
       preload="intent"
-      className="group block rounded-2xl transition duration-200 active:scale-[0.99] active:opacity-80 data-transitioning:pointer-events-none data-transitioning:opacity-70"
+      className="group block rounded-2xl transition duration-200 active:scale-[0.99] active:opacity-80 data-[transitioning=transitioning]:pointer-events-none data-[transitioning=transitioning]:opacity-70"
       aria-label={`Découvrir ${resource.title}`}
     >
       {({ isTransitioning }) => (
