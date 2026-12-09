@@ -6,6 +6,7 @@ import { WhatsAppIcon } from "@/components/site/icons/WhatsAppIcon";
 import { withWhatsAppMessage } from "@/lib/message/whatsapp";
 import { createEmailLink } from "@/lib/message/email";
 import { TrainningRegistration } from "@/components/modal";
+import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 
 interface FormationDetailSidebarProps {
   formation: APIFormation;
@@ -166,6 +167,27 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
           </div>
         </div>
       </aside>
+      <MobileStickyAction>
+        {(isCollapsed) => (
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            disabled={isFull || !isOpen}
+            aria-label={
+              isFull ? "Session complète" : !isOpen ? "Inscriptions closes" : "S'inscrire maintenant"
+            }
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${
+              isFull || !isOpen
+                ? "cursor-not-allowed bg-muted text-muted-foreground"
+                : "cursor-pointer bg-primary text-primary-foreground hover:opacity-90"
+            }`}
+          >
+            {!isCollapsed &&
+              (isFull ? "Session complète" : !isOpen ? "Inscriptions closes" : "S'inscrire maintenant")}
+            <ArrowRight size={14} />
+          </button>
+        )}
+      </MobileStickyAction>
 
       {/* Rendu de la modal */}
       <TrainningRegistration
