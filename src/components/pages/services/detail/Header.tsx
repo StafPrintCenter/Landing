@@ -129,9 +129,12 @@ export function ServiceDetailHeader({ service }: ServiceDetailHeaderProps) {
             hash="contact"
             search={{ quote: service.slug }}
             aria-label="Demander un devis"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-secondary transition-transform hover:scale-[1.02]"
+            className="inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-secondary transition-all duration-300 hover:scale-[1.02]"
           >
-            {!isCollapsed && "Demander un devis"} <ArrowRight size={16} />
+            <span className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}>
+              Demander un devis
+            </span>
+            <ArrowRight size={16} />
           </Link>
         )}
       </MobileStickyAction>
