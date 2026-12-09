@@ -64,6 +64,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function(){window.dataLayer.push(arguments);}; window.gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});",
         },
         {
+          type: "text/javascript",
+          children: `(function(c,l,a,r,i,t,y){
+  function loadClarity(){
+    if(c[a]) return;
+    c[a]=function(){(c[a].q=c[a].q||[]).push(arguments);};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  }
+  l.addEventListener("spc:cookie-consent-accepted", loadClarity, {once:true});
+})(window, document, "clarity", "script", "zqes5ja1fj");`,
+        },
+        {
           src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9682293308540812",
           async: true,
           crossOrigin: "anonymous",
