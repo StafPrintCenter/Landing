@@ -1,7 +1,9 @@
-import { useState, type FormEvent } from "react";
-import { ArrowRight, LoaderCircle, Mail } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowRight, ChevronDown, LoaderCircle, Mail } from "lucide-react";
 import { BaseModal } from "@/components/modal/BaseModal";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { formatResourcePrice } from "@/data/resources";
+import { checkoutModalOpen, initiateCheckout } from "@/lib/pixel";
 import { createResourceCheckout, storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import type { APIResource } from "@/data/resources";
 
@@ -17,6 +19,22 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
   const [lastName, setLastName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showNameFields, setShowNameFields] = useState(false);
+  const [tooltipOpen, setTooltipOpen] = useState(false);
+  const wasOpenRef = useRef(false);
+  const initiateCheckoutSentRef = useRef(false);
+
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current) {
+      wasOpenRef.current = true;
+      initiateCheckoutSentRef.current = false;
+      checkoutModalOpen(resource.slug);
+    } else if (!isOpen) {
+      wasOpenRef.current = false;
+      initiateCheckoutSentRef.current = false;
+      setTooltipOpen(false);
+    }
+  }, [isOpen, resource.slug]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -24,6 +42,11 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
     setIsSubmitting(true);
 
     try {
+      if (!initiateCheckoutSentRef.current) {
+        initiateCheckoutSentRef.current = true;
+        initiateCheckout(resource.slug, resource.price);
+      }
+
       const checkout = await createResourceCheckout(resource.slug, { email, firstName, lastName });
       if (!checkout.paymentUrl) {
         throw new Error("Le lien de paiement n'a pas été fourni.");
@@ -43,6 +66,9 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
     setFirstName("");
     setLastName("");
     setError(null);
+    setShowNameFields(false);
+    setTooltipOpen(false);
+    initiateCheckoutSentRef.current = false;
     onClose();
   };
 
@@ -50,7 +76,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
     <button
       type="submit"
       disabled={!email.trim() || isSubmitting}
-      className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground cursor-pointer disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
+      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground sm:w-auto"
     >
       {isSubmitting ? <LoaderCircle size={16} className="animate-spin" /> : <ArrowRight size={16} />}
       {isSubmitting ? "Préparation…" : "Continuer vers le paiement"}
@@ -63,17 +89,21 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
       onClose={handleClose}
       variant="center"
       maxWidthClassName="max-w-lg"
+      panelClassName="max-h-[100dvh] overflow-hidden"
       backdropClassName="bg-background/80 backdrop-blur-sm"
     >
-      <form onSubmit={handleSubmit} className="p-6">
-        <div>
+      <form onSubmit={handleSubmit} className="flex max-h-[100dvh] flex-col overflow-hidden">
+        <div className="shrink-0 px-5 pt-5 sm:px-6 sm:pt-6">
           <h2 className="font-display text-xl font-bold">Acheter cette ressource</h2>
+          <p className="mt-1 text-sm font-medium text-foreground">
+            {resource.title} · {formatResourcePrice(resource.price)}
+          </p>
           <p className="mt-1 text-sm text-muted-foreground">
             Votre adresse e-mail est nécessaire pour démarrer le paiement et retrouver votre transaction.
           </p>
         </div>
 
-        <div className="mt-6 space-y-4">
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium">Adresse e-mail <span className="text-destructive">*</span></span>
             <span className="relative block">
@@ -82,67 +112,95 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
                 type="email"
                 name="email"
                 autoComplete="email"
+                inputMode="email"
+                enterKeyHint="go"
                 required
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  setTooltipOpen(false);
+                }}
                 placeholder="vous@exemple.com"
                 className="h-10 w-full rounded-md border border-input bg-background px-3 pl-10 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
               />
             </span>
           </label>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block">
-              <span className="mb-1.5 block text-sm font-medium">Prénom <span className="text-muted-foreground">(facultatif)</span></span>
-              <input
-                type="text"
-                name="firstName"
-                autoComplete="given-name"
-                value={firstName}
-                onChange={(event) => setFirstName(event.target.value)}
-                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block text-sm font-medium">Nom <span className="text-muted-foreground">(facultatif)</span></span>
-              <input
-                type="text"
-                name="lastName"
-                autoComplete="family-name"
-                value={lastName}
-                onChange={(event) => setLastName(event.target.value)}
-                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              />
-            </label>
-          </div>
+          <button
+            type="button"
+            aria-expanded={showNameFields}
+            onClick={() => setShowNameFields((visible) => !visible)}
+            className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-primary hover:underline"
+          >
+            Ajouter votre nom
+            <ChevronDown
+              size={16}
+              className={`transition-transform ${showNameFields ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          {showNameFields && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-medium">Prénom <span className="text-muted-foreground">(facultatif)</span></span>
+                <input
+                  type="text"
+                  name="firstName"
+                  autoComplete="given-name"
+                  value={firstName}
+                  onChange={(event) => setFirstName(event.target.value)}
+                  className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-medium">Nom <span className="text-muted-foreground">(facultatif)</span></span>
+                <input
+                  type="text"
+                  name="lastName"
+                  autoComplete="family-name"
+                  value={lastName}
+                  onChange={(event) => setLastName(event.target.value)}
+                  className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                />
+              </label>
+            </div>
+          )}
         </div>
 
-        {error && (
-          <p role="alert" className="mt-4 rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">
-            {error}
-          </p>
-        )}
-
-        <div className="mt-6 flex justify-end gap-3 border-t border-border pt-4">
-          <button type="button" onClick={handleClose} disabled={isSubmitting} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted disabled:opacity-50 cursor-pointer">
-            Annuler
-          </button>
-          {!email.trim() ? (
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <span tabIndex={0} className="inline-flex">
-                    {continueButton}
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent className="z-110">
-                  Veuillez remplir au moins l'adresse e-mail.
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          ) : (
-            continueButton
+        <div className="shrink-0 border-t border-border bg-background px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+          {error && (
+            <p role="alert" className="mb-3 rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">
+              {error}
+            </p>
           )}
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
+            <button type="button" onClick={handleClose} disabled={isSubmitting} className="w-full cursor-pointer rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted disabled:opacity-50 sm:w-auto">
+              Annuler
+            </button>
+            {!email.trim() ? (
+              <TooltipProvider delayDuration={0}>
+                <Tooltip open={tooltipOpen} onOpenChange={setTooltipOpen}>
+                  <TooltipTrigger asChild>
+                    <span
+                      tabIndex={0}
+                      className="inline-flex w-full cursor-help sm:w-auto"
+                      onClick={() => setTooltipOpen(true)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") setTooltipOpen(true);
+                      }}
+                    >
+                      {continueButton}
+                    </span>
+                  </TooltipTrigger>
+                  <TooltipContent className="z-110">
+                    Veuillez remplir au moins l'adresse e-mail.
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            ) : (
+              continueButton
+            )}
+          </div>
         </div>
       </form>
     </BaseModal>
