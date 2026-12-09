@@ -21,6 +21,13 @@ const DEFAULT_PREFERENCES: CookiePreferences = {
   metaPixel: false,
 };
 
+const ALL_PREFERENCES: CookiePreferences = {
+  googleAnalytics: true,
+  microsoftClarity: true,
+  googleAdsense: true,
+  metaPixel: true,
+};
+
 function isPreferences(value: unknown): value is CookiePreferences {
   if (!value || typeof value !== "object") return false;
   const preferences = value as Record<string, unknown>;
@@ -143,8 +150,7 @@ export function CookieConsent() {
 
   useEffect(() => {
     const openPreferences = () => {
-      const saved = getStoredPreferences();
-      if (saved) setPreferences(saved);
+      setPreferences(getStoredPreferences() ?? ALL_PREFERENCES);
       setCustomizeOpen(true);
     };
     window.addEventListener("spc:open-cookie-preferences", openPreferences);
@@ -166,19 +172,12 @@ export function CookieConsent() {
     setCustomizeOpen(false);
   };
 
-  const acceptAll = () =>
-    save({
-      googleAnalytics: true,
-      microsoftClarity: true,
-      googleAdsense: true,
-      metaPixel: true,
-    });
+  const acceptAll = () => save(ALL_PREFERENCES);
 
   const refuseAll = () => save(DEFAULT_PREFERENCES);
 
   const openCustomizer = () => {
-    const saved = getStoredPreferences();
-    if (saved) setPreferences(saved);
+    setPreferences(getStoredPreferences() ?? ALL_PREFERENCES);
     setCustomizeOpen(true);
   };
 
