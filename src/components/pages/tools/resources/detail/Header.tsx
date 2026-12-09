@@ -194,7 +194,6 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                 if (verifiedPayment) {
                   setIsVerifyOpen(true);
                 } else {
-                  initiateCheckout(resource.slug, resource.price);
                   setIsCheckoutOpen(true);
                 }
               }}
@@ -210,7 +209,7 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               <span
                 className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}
               >
-                {verifiedPayment ? "Voir le téléchargement" : "Payer avec FedaPay"}
+                {verifiedPayment ? "Voir le téléchargement" : purchaseLabel}
               </span>
             </button>
           )}
