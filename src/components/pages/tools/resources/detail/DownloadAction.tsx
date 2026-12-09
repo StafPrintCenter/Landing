@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Download, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
+import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 import { fetchResourceDownload } from "@/stores/useResourcesStore";
 
 interface PreparedDownload {
@@ -64,21 +65,25 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
     }
   };
 
+  const isDownloadLimitReached = isPaid && remainingDownloads === 0;
+  const actionLabel = isPreparing
+    ? "Préparation du téléchargement…"
+    : isDownloadLimitReached
+      ? "Limite de téléchargements atteinte"
+      : "Préparer le téléchargement";
+
   return (
-    <div className="mt-6">
+    <>
+      <div className="mt-6">
       {!preparedDownload && (
         <button
           type="button"
           onClick={() => void handlePrepareDownload()}
-          disabled={isPreparing || (isPaid && remainingDownloads === 0)}
+          disabled={isPreparing || isDownloadLimitReached}
           className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPreparing ? <LoaderCircle size={18} className="animate-spin" /> : <Download size={18} />}
-          {isPreparing
-            ? "Préparation du téléchargement…"
-            : isPaid && remainingDownloads === 0
-              ? "Limite de téléchargements atteinte"
-              : "Préparer le téléchargement"}
+          {actionLabel}
         </button>
       )}
       {isPaid && remainingDownloads !== null && (
@@ -107,6 +112,46 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
           </span>
         </div>
       )}
-    </div>
+      </div>
+      <MobileStickyAction>
+        {(isCollapsed) => (
+          preparedDownload && secondsLeft > 0 ? (
+            hasClickedDownload ? (
+              <button
+                type="button"
+                disabled
+                aria-label="Téléchargement lancé"
+                className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground opacity-60"
+              >
+                <Download size={18} />
+                {!isCollapsed && "Téléchargement lancé"}
+              </button>
+            ) : (
+              <a
+                href={preparedDownload.url}
+                download={preparedDownload.fileName}
+                onClick={() => setHasClickedDownload(true)}
+                aria-label="Télécharger maintenant"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:opacity-90"
+              >
+                <Download size={18} />
+                {!isCollapsed && "Télécharger maintenant"}
+              </a>
+            )
+          ) : (
+            <button
+              type="button"
+              onClick={() => void handlePrepareDownload()}
+              disabled={isPreparing || isDownloadLimitReached}
+              aria-label={actionLabel}
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isPreparing ? <LoaderCircle size={18} className="animate-spin" /> : <Download size={18} />}
+              {!isCollapsed && actionLabel}
+            </button>
+          )
+        )}
+      </MobileStickyAction>
+    </>
   );
 }
