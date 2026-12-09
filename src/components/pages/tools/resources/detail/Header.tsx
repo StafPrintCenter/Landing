@@ -1,6 +1,19 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, BadgeCheck, CreditCard, Download, Eye, FileCheck2, Layers3, MessageCircle, MonitorCheck, Share2, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowLeft,
+  BadgeCheck,
+  CreditCard,
+  Download,
+  Eye,
+  FileCheck2,
+  Layers3,
+  MessageCircle,
+  MonitorCheck,
+  Share2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { formatResourcePrice, getResourceIcon, type APIResource } from "@/data/resources";
 import { ShareModal } from "@/components/modal";
 import { buildShareUrl } from "@/lib/share/build-share-url";
@@ -57,7 +70,9 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                 <span className="rounded-full border border-secondary-foreground/15 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent">
                   {resource.category}
                 </span>
-                <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${isFree ? "bg-leaf/20 text-secondary-foreground" : "bg-accent text-accent-foreground"}`}>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${isFree ? "bg-leaf/20 text-secondary-foreground" : "bg-accent text-accent-foreground"}`}
+                >
                   {isFree ? <Download size={13} /> : <Sparkles size={13} />}
                   {isFree ? "Ressource gratuite" : "Ressource premium"}
                 </span>
@@ -67,29 +82,54 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                   <Icon size={28} />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-accent">{resource.category} · {resource.format}</p>
+                  <p className="text-sm font-semibold text-accent">
+                    {resource.category} · {resource.format}
+                  </p>
                   <p className="mt-1 text-sm text-secondary-foreground/65">{resource.meta}</p>
                 </div>
               </div>
-              <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">{resource.title}</h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary-foreground/75">{resource.description ?? resource.short}</p>
+              <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
+                {resource.title}
+              </h1>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary-foreground/75">
+                {resource.description ?? resource.short}
+              </p>
               <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-secondary-foreground/65">
-                <span className="inline-flex items-center gap-2"><FileCheck2 size={16} className="text-accent" />{resource.format}</span>
-                <span className="inline-flex items-center gap-2"><Layers3 size={16} className="text-accent" />{resource.meta}</span>
-                <span className="inline-flex items-center gap-2"><BadgeCheck size={16} className="text-accent" />{resource.status}</span>
+                <span className="inline-flex items-center gap-2">
+                  <FileCheck2 size={16} className="text-accent" />
+                  {resource.format}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Layers3 size={16} className="text-accent" />
+                  {resource.meta}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <BadgeCheck size={16} className="text-accent" />
+                  {resource.status}
+                </span>
                 {/* <span className="inline-flex items-center gap-2"><Eye size={16} className="text-accent" />{resource.viewsCount} vues</span> */}
               </div>
             </div>
           </div>
 
           <aside className="rounded-3xl border border-secondary-foreground/15 bg-background/5 p-6 shadow-2xl backdrop-blur-sm md:p-8">
-            <p className="text-sm text-secondary-foreground/60">{isFree ? "Accès libre" : originalPrice ? "Prix promotionnel" : "Prix de la ressource"}</p>
+            <p className="text-sm text-secondary-foreground/60">
+              {isFree
+                ? "Accès libre"
+                : originalPrice
+                  ? "Prix promotionnel"
+                  : "Prix de la ressource"}
+            </p>
             <div className="mt-2 flex flex-wrap items-baseline gap-3">
-              <p className="font-display text-4xl font-bold">{formatResourcePrice(resource.price)}</p>
+              <p className="font-display text-4xl font-bold">
+                {formatResourcePrice(resource.price)}
+              </p>
               {originalPrice && (
                 <>
                   <s className="text-lg text-secondary-foreground/50">{originalPrice}</s>
-                  <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground">-{discount}%</span>
+                  <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground">
+                    -{discount}%
+                  </span>
                 </>
               )}
             </div>
@@ -130,9 +170,18 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               </div>
             )}
             <div className="mt-5 space-y-3 border-t border-secondary-foreground/15 pt-5 text-xs text-secondary-foreground/65">
-              <p className="flex items-center gap-2"><MessageCircle size={14} className="text-accent" />Réponse de l'équipe STAF PRINT CENTER</p>
-              <p className="flex items-center gap-2"><ShieldCheck size={14} className="text-accent" />Licence d'utilisation incluse</p>
-              <p className="flex items-center gap-2"><MonitorCheck size={14} className="text-accent" />Fichier numérique, aucun envoi physique</p>
+              <p className="flex items-center gap-2">
+                <MessageCircle size={14} className="text-accent" />
+                Réponse de l'équipe STAF PRINT CENTER
+              </p>
+              <p className="flex items-center gap-2">
+                <ShieldCheck size={14} className="text-accent" />
+                Licence d'utilisation incluse
+              </p>
+              <p className="flex items-center gap-2">
+                <MonitorCheck size={14} className="text-accent" />
+                Fichier numérique, aucun envoi physique
+              </p>
               {/* <p className="flex items-center gap-2"><Download size={14} className="text-accent" />{resource.downloadsCount} téléchargements</p> */}
             </div>
           </aside>
@@ -152,12 +201,18 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                 }
               }}
               aria-label={verifiedPayment ? "Voir le téléchargement" : "Payer avec FedaPay"}
-              className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${
-                isCollapsed ? "h-14 w-14 shrink-0 gap-0 p-0" : ""
+              className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${
+                isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
               }`}
             >
-              {verifiedPayment ? <Download size={18} className="shrink-0" /> : <CreditCard size={18} className="shrink-0" />}
-              <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}>
+              {verifiedPayment ? (
+                <Download size={18} className="shrink-0" />
+              ) : (
+                <CreditCard size={18} className="shrink-0" />
+              )}
+              <span
+                className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}
+              >
                 {verifiedPayment ? "Voir le téléchargement" : "Payer avec FedaPay"}
               </span>
             </button>
