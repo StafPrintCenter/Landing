@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 interface MobileStickyActionProps {
@@ -34,9 +35,10 @@ export function MobileStickyAction({ children }: MobileStickyActionProps) {
 
   if (!isMobile) return null;
 
-  return (
-    <div className="fixed bottom-20 right-20 z-50 flex w-fit max-w-[calc(100vw-6rem)] justify-end md:hidden">
+  return createPortal(
+    <div className="fixed bottom-24 right-5 z-50 flex w-fit max-w-[calc(100vw-6rem)] justify-end md:hidden">
       {children(isCollapsed)}
-    </div>
+    </div>,
+    document.body,
   );
 }
