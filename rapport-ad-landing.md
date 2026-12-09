@@ -48,6 +48,8 @@ Limite : les visiteurs non publicitaires voient aussi ces éléments apparaître
    - Résultat : le drapeau est supprimé et les fournisseurs peuvent se charger à nouveau. Clarity ne se charge que si le consentement cookies est accepté; le Pixel conserve sa restriction au domaine de production.
 6. Dans la liste des ressources, toucher une carte sur mobile.
    - Résultat : la carte s'enfonce visuellement, toute sa surface navigue, puis son action affiche « Chargement… » et un indicateur tournant tant que TanStack Router n'a pas résolu la navigation.
+7. Depuis une arrivée publicitaire, laisser la page sans interaction pendant cinq minutes.
+   - Résultat : le statut expire et le lien de retour ainsi que le bouton d'aide réapparaissent. Refaire le test en interagissant avant l'échéance : le délai doit repartir de cette dernière activité.
 
 `preload="intent"` est actif sur la carte. Dans la version TanStack Router installée, l'intention déclenche le préchargement au survol, au focus **et au `touchstart`**; le toucher mobile est donc couvert.
 
