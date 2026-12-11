@@ -136,12 +136,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             inLanguage: "fr-BJ"
           }),
         },
-        {
-          src: "https://ai.stafprint.com/widget.js",
-          "data-app": "spc-landing",
-          "data-position": "left",
-          async: true
-        } as { src: string; async: boolean },
+        // {
+        //   src: "https://ai.stafprint.com/widget.js",
+        //   "data-app": "spc-landing",
+        //   "data-position": "left",
+        //   async: true
+        // } as { src: string; async: boolean },
       ],
     };
   },
