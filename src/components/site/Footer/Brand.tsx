@@ -16,7 +16,7 @@ export function FooterBrand() {
     <div className="md:col-span-2 flex flex-col justify-between">
       <div>
         <Link to="/" className="flex items-center">
-          <img src={logo.dw} alt={`LOGO ${SITE.name}`} className="h-14 w-auto" />
+          <img src={logo.dw} alt={`LOGO ${SITE.name}`} className="h-14 w-auto" loading="lazy" decoding="async" />
         </Link>
         <p className="mt-4 max-w-sm text-sm text-secondary-foreground/70 leading-relaxed">
           Depuis 2019, nous accompagnons votre vision jusqu'à ce qu'elle devienne visible.
