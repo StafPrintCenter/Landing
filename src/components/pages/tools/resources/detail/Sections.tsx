@@ -51,6 +51,10 @@ export function ResourceDetailSections({ resource }: { resource: APIResource }) 
               <img
                 src={resource.cover}
                 alt={resource.title}
+                width={1600}
+                height={900}
+                loading="lazy"
+                decoding="async"
                 className="aspect-video w-full object-cover"
               />
             </div>
