@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ChevronDown, LoaderCircle, Mail } from "lucide-react";
 import { BaseModal } from "@/components/modal/BaseModal";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { formatResourcePrice } from "@/data/resources";
 import { checkoutModalOpen, initiateCheckout } from "@/lib/pixel";
 import { createResourceCheckout, storeResourceCheckoutId } from "@/stores/useResourcesStore";
@@ -17,12 +16,13 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [emailIsInvalid, setEmailIsInvalid] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showNameFields, setShowNameFields] = useState(false);
-  const [tooltipOpen, setTooltipOpen] = useState(false);
   const wasOpenRef = useRef(false);
   const initiateCheckoutSentRef = useRef(false);
+  const emailInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isOpen && !wasOpenRef.current) {
@@ -32,13 +32,14 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
     } else if (!isOpen) {
       wasOpenRef.current = false;
       initiateCheckoutSentRef.current = false;
-      setTooltipOpen(false);
     }
   }, [isOpen, resource.slug]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
+    const invalidEmail = emailInputRef.current?.validity.typeMismatch ?? false;
+    setEmailIsInvalid(invalidEmail);
     setIsSubmitting(true);
 
     try {
@@ -47,7 +48,11 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
         initiateCheckout(resource.slug, resource.price);
       }
 
-      const checkout = await createResourceCheckout(resource.slug, { email, firstName, lastName });
+      const checkout = await createResourceCheckout(resource.slug, {
+        email: invalidEmail ? "" : email.trim(),
+        firstName,
+        lastName,
+      });
       if (!checkout.paymentUrl) {
         throw new Error("Le lien de paiement n'a pas été fourni.");
       }
@@ -65,9 +70,9 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
     setEmail("");
     setFirstName("");
     setLastName("");
+    setEmailIsInvalid(false);
     setError(null);
     setShowNameFields(false);
-    setTooltipOpen(false);
     initiateCheckoutSentRef.current = false;
     onClose();
   };
@@ -75,7 +80,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
   const continueButton = (
     <button
       type="submit"
-      disabled={!email.trim() || isSubmitting}
+      disabled={isSubmitting}
       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground sm:w-auto"
     >
       {isSubmitting ? <LoaderCircle size={16} className="animate-spin" /> : <ArrowRight size={16} />}
@@ -92,38 +97,45 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
       panelClassName="max-h-[100dvh] overflow-hidden"
       backdropClassName="bg-background/80 backdrop-blur-sm"
     >
-      <form onSubmit={handleSubmit} className="flex max-h-dvh flex-col overflow-hidden">
+      <form noValidate onSubmit={handleSubmit} className="flex max-h-dvh flex-col overflow-hidden">
         <div className="shrink-0 px-5 pt-5 sm:px-6 sm:pt-6">
           <h2 className="font-display text-xl font-bold">Acheter cette ressource</h2>
           <p className="mt-1 text-sm font-medium text-foreground">
             {resource.title} · {formatResourcePrice(resource.price)}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Votre adresse e-mail est nécessaire pour démarrer le paiement et retrouver votre transaction.
+            Indiquez une adresse valide pour recevoir votre reçu. Ce champ est facultatif.
           </p>
         </div>
 
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium">Adresse e-mail <span className="text-destructive">*</span></span>
+            <span className="mb-1.5 block text-sm font-medium">E-mail (pour recevoir votre reçu)</span>
             <span className="relative block">
               <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
+                ref={emailInputRef}
                 type="email"
                 name="email"
                 autoComplete="email"
                 inputMode="email"
                 enterKeyHint="go"
-                required
                 value={email}
                 onChange={(event) => {
                   setEmail(event.target.value);
-                  setTooltipOpen(false);
+                  setEmailIsInvalid(event.currentTarget.validity.typeMismatch);
                 }}
+                aria-invalid={emailIsInvalid}
+                aria-describedby={emailIsInvalid ? "checkout-email-error" : undefined}
                 placeholder="vous@exemple.com"
                 className="h-10 w-full rounded-md border border-input bg-background px-3 pl-10 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
               />
             </span>
+            {emailIsInvalid && (
+              <span id="checkout-email-error" className="mt-1.5 block text-sm text-destructive">
+                Vérifiez votre adresse e-mail.
+              </span>
+            )}
           </label>
 
           <button
@@ -177,30 +189,11 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
             <button type="button" onClick={handleClose} disabled={isSubmitting} className="w-full cursor-pointer rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted disabled:opacity-50 sm:w-auto">
               Annuler
             </button>
-            {!email.trim() ? (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip open={tooltipOpen} onOpenChange={setTooltipOpen}>
-                  <TooltipTrigger asChild>
-                    <span
-                      tabIndex={0}
-                      className="inline-flex w-full cursor-help sm:w-auto"
-                      onClick={() => setTooltipOpen(true)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") setTooltipOpen(true);
-                      }}
-                    >
-                      {continueButton}
-                    </span>
-                  </TooltipTrigger>
-                  <TooltipContent className="z-110">
-                    Veuillez remplir au moins l'adresse e-mail.
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            ) : (
-              continueButton
-            )}
+            {continueButton}
           </div>
+          <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
+            Après le paiement, téléchargez directement votre guide. Notez votre référence.
+          </p>
         </div>
       </form>
     </BaseModal>

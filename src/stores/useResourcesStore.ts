@@ -65,7 +65,7 @@ export interface ResourceCheckout {
 export type ResourcePayment = Omit<ResourceCheckout, "paymentUrl">;
 
 export interface ResourceCheckoutDetails {
-  email: string;
+  email?: string;
   firstName?: string;
   lastName?: string;
 }
@@ -150,7 +150,7 @@ export async function createResourceCheckout(
   details: ResourceCheckoutDetails,
 ): Promise<ResourceCheckout> {
   const formData = new FormData();
-  formData.append("email", details.email);
+  if (details.email?.trim()) formData.append("email", details.email.trim());
   if (details.firstName?.trim()) formData.append("firstName", details.firstName.trim());
   if (details.lastName?.trim()) formData.append("lastName", details.lastName.trim());
 
