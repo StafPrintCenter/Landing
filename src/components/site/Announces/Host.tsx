@@ -16,7 +16,11 @@ export function AnnouncementsHost() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { announcements } = useAnnouncementsStore(pathname);
 
-  const [dismissedIds, setDismissedIds] = useState<string[]>(() => getDismissedAnnouncementIds());
+  const [dismissedIds, setDismissedIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    setDismissedIds(getDismissedAnnouncementIds());
+  }, []);
 
   const visible = useMemo(
     () => announcements.filter((a) => !dismissedIds.includes(a.id)),
