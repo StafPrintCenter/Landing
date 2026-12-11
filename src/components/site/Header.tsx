@@ -29,7 +29,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/85 backdrop-blur-xl border-b border-border" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/95 md:bg-background/85 md:backdrop-blur-xl border-b border-border" : "bg-transparent"
         }`}
     >
       <div className="container-x flex h-16 items-center justify-between md:h-20">
@@ -88,7 +88,7 @@ export function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 top-16 z-40 bg-black/20 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 top-16 z-40 bg-black/20 md:hidden"
               onClick={() => setMobileOpen(false)}
             />
 
