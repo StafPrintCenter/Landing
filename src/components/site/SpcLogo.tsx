@@ -12,6 +12,7 @@ export function SpcMobLogo({ className }: { className?: string }) {
       className={cn("object-contain", className)}
       loading="eager"
       decoding="async"
+      fetchPriority="high"
     />
   );
 }
@@ -26,6 +27,7 @@ export function SpcDeskLogo({ className }: { className?: string }) {
       className={cn("object-contain", className)}
       loading="eager"
       decoding="async"
+      fetchPriority="high"
     />
   );
 }
