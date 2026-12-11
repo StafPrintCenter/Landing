@@ -37,8 +37,27 @@
     return null;
   }
 
+  function isResourceDetailPath() {
+    var path = location.pathname.replace(/\/+$/, "");
+    return /^\/tools\/ressources\/[^/]+$/.test(path);
+  }
+
+  function isAdSession() {
+    var params = new URLSearchParams(location.search);
+    if (params.get("utm_source")?.toLowerCase() === "facebook" || params.has("fbclid")) {
+      return true;
+    }
+    try {
+      return localStorage.getItem("spc:internal") !== "1" &&
+        sessionStorage.getItem("spc:ad-session") !== null;
+    } catch {
+      return false;
+    }
+  }
+
   function loadAdSenseIfAllowed() {
     if (isInternalVisit()) return;
+    if (isResourceDetailPath() || isAdSession()) return;
     var preferences = getPreferences();
     if (!preferences || preferences.googleAdsense !== true || window.__spcAdsenseLoaded) return;
 
