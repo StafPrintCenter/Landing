@@ -61,6 +61,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { src: "/meta-pixel.js" },
         { src: "/clarity.js" },
         { src: "/google-adsense.js" },
+        { src: "/spc-widget-loader.js" },
         /* 1. Schéma LocalBusiness */
         {
           type: "application/ld+json",
