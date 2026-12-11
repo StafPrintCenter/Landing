@@ -1,16 +1,39 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, BadgeCheck, CreditCard, Download, Eye, FileCheck2, Layers3, MessageCircle, MonitorCheck, Share2, ShieldCheck, Sparkles } from "lucide-react";
 import { formatResourcePrice, getResourceIcon, type APIResource } from "@/data/resources";
-import { ShareModal } from "@/components/modal";
 import { buildShareUrl } from "@/lib/share/build-share-url";
 import { storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import type { ResourcePayment } from "@/stores/useResourcesStore";
 import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 import { useIsAdSession } from "@/lib/ad-session";
-import { ResourceCheckoutModal } from "./CheckoutModal";
 import { ResourceDownloadAction } from "./DownloadAction";
 import { VerifyPaymentModal } from "./VerifyPaymentModal";
+
+let shareModalImport: Promise<typeof import("@/components/modal/ShareModal")> | null = null;
+let checkoutModalImport: Promise<typeof import("./CheckoutModal")> | null = null;
+
+const ShareModal = lazy(() => {
+  shareModalImport ??= import("@/components/modal/ShareModal");
+  return shareModalImport.then((module) => ({
+    default: module.ShareModal,
+  }));
+});
+
+const ResourceCheckoutModal = lazy(() => {
+  checkoutModalImport ??= import("./CheckoutModal");
+  return checkoutModalImport.then((module) => ({
+    default: module.ResourceCheckoutModal,
+  }));
+});
+
+function prefetchShareModal() {
+  shareModalImport ??= import("@/components/modal/ShareModal");
+}
+
+function prefetchCheckoutModal() {
+  checkoutModalImport ??= import("./CheckoutModal");
+}
 
 interface ResourceDetailHeaderProps {
   resource: APIResource;
@@ -36,8 +59,8 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-secondary text-secondary-foreground">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 -top-24 hidden h-80 w-80 rounded-full bg-primary/20 blur-3xl md:block" />
+      <div className="pointer-events-none absolute -bottom-32 left-1/3 hidden h-72 w-72 rounded-full bg-accent/10 blur-3xl md:block" />
       <div className="container-x relative py-10">
         <div className="mb-8 flex items-center justify-between gap-4">
           {isAdSession === false ? (
@@ -57,6 +80,8 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
           )}
           <button
             type="button"
+            onPointerEnter={prefetchShareModal}
+            onTouchStart={prefetchShareModal}
             onClick={() => setIsShareOpen(true)}
             className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-secondary-foreground/80 transition-colors hover:border-accent/50 hover:text-accent"
           >
@@ -112,7 +137,7 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
             </div>
           </div>
 
-          <aside className="rounded-3xl border border-secondary-foreground/15 bg-background/5 p-6 shadow-2xl backdrop-blur-sm md:p-8">
+          <aside className="rounded-3xl border border-secondary-foreground/15 bg-background/5 p-6 shadow-2xl md:p-8 md:backdrop-blur-sm">
             <p className="text-sm text-secondary-foreground/60">
               {isFree
                 ? "Accès libre"
@@ -152,6 +177,8 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               <div className="mt-6">
                 <button
                   type="button"
+                  onPointerEnter={prefetchCheckoutModal}
+                  onTouchStart={prefetchCheckoutModal}
                   onClick={() => setIsCheckoutOpen(true)}
                   aria-label={purchaseAriaLabel}
                   className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
@@ -194,9 +221,12 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                 if (verifiedPayment) {
                   setIsVerifyOpen(true);
                 } else {
+                  prefetchCheckoutModal();
                   setIsCheckoutOpen(true);
                 }
               }}
+              onPointerEnter={prefetchCheckoutModal}
+              onTouchStart={prefetchCheckoutModal}
               aria-label={verifiedPayment ? "Voir le téléchargement" : purchaseAriaLabel}
               className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
                 }`}
@@ -215,21 +245,29 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
           )}
         </MobileStickyAction>
       )}
-      <ShareModal
-        isOpen={isShareOpen}
-        onClose={() => setIsShareOpen(false)}
-        url={shareUrl}
-        title={resource.title}
-        text={resource.short}
-        shortlinkCategory="other"
-      />
+      {isShareOpen && (
+        <Suspense fallback={null}>
+          <ShareModal
+            isOpen={isShareOpen}
+            onClose={() => setIsShareOpen(false)}
+            url={shareUrl}
+            title={resource.title}
+            text={resource.short}
+            shortlinkCategory="other"
+          />
+        </Suspense>
+      )}
       {!isFree && (
         <>
-          <ResourceCheckoutModal
-            resource={resource}
-            isOpen={isCheckoutOpen}
-            onClose={() => setIsCheckoutOpen(false)}
-          />
+          {isCheckoutOpen && (
+            <Suspense fallback={null}>
+              <ResourceCheckoutModal
+                resource={resource}
+                isOpen={isCheckoutOpen}
+                onClose={() => setIsCheckoutOpen(false)}
+              />
+            </Suspense>
+          )}
           <VerifyPaymentModal
             resource={resource}
             isOpen={isVerifyOpen}
