@@ -185,49 +185,80 @@ export function CookieConsent() {
     <>
       {visible && (
         <div className="fixed inset-x-3 bottom-[calc(10rem+env(safe-area-inset-bottom))] z-40 md:inset-x-auto md:right-6 md:bottom-6 md:z-60 md:max-w-md">
-          <div className="max-h-[calc(100dvh-11rem-env(safe-area-inset-bottom))] overflow-y-auto rounded-2xl border border-border bg-background/95 p-5 shadow-2xl backdrop-blur-xl">
-            <div className="text-sm text-foreground/85">
-              <p className="font-display font-semibold text-foreground">
-                Nous utilisons des cookies
-              </p>
-              <p className="mt-1 text-foreground/70">
-                Les cookies strictement nécessaires sont toujours actifs. Vous pouvez choisir
-                séparément d'autoriser Google Analytics, Microsoft Clarity, Google AdSense et
-                Meta Pixel. Consultez nos{" "}
-                <Link
-                  to="/legal/mentions"
-                  hash="cookies"
-                  className="underline hover:text-primary"
+          <div className="max-h-[20dvh] overflow-y-auto rounded-2xl border border-border bg-background/95 p-2 shadow-2xl backdrop-blur-xl md:max-h-none md:overflow-visible md:p-5">
+            <div className="flex min-h-8 items-center justify-between gap-2 md:hidden">
+              <p className="flex min-w-0 items-center gap-1 whitespace-nowrap text-xs text-foreground/80">
+                <span className="truncate">
+                  {storageError ? "Choix non enregistré" : "Cookies facultatifs"}
+                </span>
+                <button
+                  type="button"
+                  onClick={openCustomizer}
+                  className="shrink-0 cursor-pointer text-primary underline underline-offset-2"
                 >
-                  mentions légales
-                </Link>.
+                  Personnaliser
+                </button>
               </p>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  onClick={refuseAll}
+                  className="cursor-pointer rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground/80 transition hover:bg-muted"
+                >
+                  Refuser
+                </button>
+                <button
+                  onClick={acceptAll}
+                  className="cursor-pointer rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition hover:opacity-90"
+                >
+                  Accepter
+                </button>
+              </div>
             </div>
-            {storageError && (
-              <p role="alert" className="mt-3 text-sm text-destructive">
-                Impossible d'enregistrer votre choix. Vérifiez les paramètres de stockage de votre
-                navigateur puis réessayez.
-              </p>
-            )}
-            <div className="mt-4 flex flex-wrap justify-end gap-2">
-              <button
-                onClick={refuseAll}
-                className="cursor-pointer rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground/80 transition hover:bg-muted"
-              >
-                Refuser
-              </button>
-              <button
-                onClick={openCustomizer}
-                className="cursor-pointer rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition hover:bg-secondary/90"
-              >
-                Personnaliser
-              </button>
-              <button
-                onClick={acceptAll}
-                className="cursor-pointer rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-md transition hover:opacity-90"
-              >
-                Accepter tout
-              </button>
+
+            <div className="hidden md:block">
+              <div className="text-sm text-foreground/85">
+                <p className="font-display font-semibold text-foreground">
+                  Nous utilisons des cookies
+                </p>
+                <p className="mt-1 text-foreground/70">
+                  Les cookies strictement nécessaires sont toujours actifs. Vous pouvez choisir
+                  séparément d'autoriser Google Analytics, Microsoft Clarity, Google AdSense et
+                  Meta Pixel. Consultez nos{" "}
+                  <Link
+                    to="/legal/mentions"
+                    hash="cookies"
+                    className="underline hover:text-primary"
+                  >
+                    mentions légales
+                  </Link>.
+                </p>
+              </div>
+              {storageError && (
+                <p role="alert" className="mt-3 text-sm text-destructive">
+                  Impossible d'enregistrer votre choix. Vérifiez les paramètres de stockage de votre
+                  navigateur puis réessayez.
+                </p>
+              )}
+              <div className="mt-4 flex flex-wrap justify-end gap-2">
+                <button
+                  onClick={refuseAll}
+                  className="cursor-pointer rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground/80 transition hover:bg-muted"
+                >
+                  Refuser
+                </button>
+                <button
+                  onClick={openCustomizer}
+                  className="cursor-pointer rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition hover:bg-secondary/90"
+                >
+                  Personnaliser
+                </button>
+                <button
+                  onClick={acceptAll}
+                  className="cursor-pointer rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-md transition hover:opacity-90"
+                >
+                  Accepter tout
+                </button>
+              </div>
             </div>
           </div>
         </div>

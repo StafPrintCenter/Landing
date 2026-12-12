@@ -1,4 +1,5 @@
-import * as LucideIcons from "lucide-react";
+import { SUPPORTED_LUCIDE_ICONS } from "./lucide-icons";
+import type { LucideIcon } from "lucide-react";
 import { type ServiceCategory, SERVICE_CATEGORIES } from "@/data/categories";
 import { type ProjectCategory } from "@/data/projects";
 export { SERVICE_CATEGORIES };
@@ -44,7 +45,6 @@ export function getServiceProcess(service: APIService): ServiceProcessStep[] {
 /**
  * Associe dynamiquement une chaîne de caractères à un composant Lucide.
  */
-export function getServiceIcon(iconName: string): LucideIcons.LucideIcon {
-  const IconComponent = (LucideIcons as any)[iconName];
-  return IconComponent || LucideIcons.HelpCircle;
+export function getServiceIcon(iconName: string): LucideIcon {
+  return SUPPORTED_LUCIDE_ICONS[iconName] ?? SUPPORTED_LUCIDE_ICONS.HelpCircle;
 }

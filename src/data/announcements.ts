@@ -1,5 +1,5 @@
-import * as Icons from "lucide-react";
-import { Megaphone, type LucideIcon } from "lucide-react";
+import { SUPPORTED_LUCIDE_ICONS } from "./lucide-icons";
+import type { LucideIcon } from "lucide-react";
 
 export type AnnouncementType = "banner" | "toast" | "popup" | "modal";
 export type AnnouncementPosition =
@@ -124,15 +124,14 @@ export const POPUP_POSITIONS: Record<AnnouncementPosition, string> = {
  * Dynamic Lucide Icon Resolver
  */
 export function getAnnouncementIcon(icon: string | null): LucideIcon {
-  if (!icon) return Megaphone;
+  if (!icon) return SUPPORTED_LUCIDE_ICONS.Megaphone;
 
   const pascalCase = icon
     .split(/[-_]/)
     .map((w) => w[0]?.toUpperCase() + w.slice(1))
     .join("");
 
-  const found = (Icons as unknown as Record<string, LucideIcon>)[pascalCase];
-  return found ?? Megaphone;
+  return SUPPORTED_LUCIDE_ICONS[pascalCase] ?? SUPPORTED_LUCIDE_ICONS.Megaphone;
 }
 
 /**
