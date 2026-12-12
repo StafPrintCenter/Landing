@@ -22,7 +22,7 @@ Le texte demandé dans `CheckoutModal.tsx` — « Après le paiement, vous revie
 - `app/Support/Payments/FedaPayGateway.php` ne conclut à un doublon qu'après une erreur FedaPay mentionnant explicitement un doublon de client/e-mail. Il relance alors la recherche exacte et réessaie la transaction avec l'identifiant du client existant. Les autres erreurs restent des erreurs.
 - `tests/Unit/PaymentCustomerDetailsGeneratorTest.php` vérifie le repli avec prénom/nom générés quand la recherche échoue.
 
-## Recherche FedaPay : fonctionnement et limites
+## Recherche FedaPay : fonctionnement et limites 
 
 Si `GET /customers/search` échoue, le checkout ne s'arrête plus à cette étape : il tente la création avec l'adresse fournie et des noms générés, et journalise l'échec de recherche. Si FedaPay refuse ensuite la création avec une erreur explicite de doublon, le serveur refait une recherche exacte et réessaie avec `customer.id`. Une recherche réussie sans résultat ne déclenche pas ce chemin de doublon.
 
