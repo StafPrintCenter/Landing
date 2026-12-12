@@ -192,7 +192,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
             {continueButton}
           </div>
           <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
-            Après le paiement, téléchargez directement votre guide. Notez votre référence.
+            Après le paiement, vous reviendrez sur la page de téléchargement. Ne fermez pas la page.
           </p>
         </div>
       </form>
