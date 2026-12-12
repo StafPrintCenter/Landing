@@ -184,8 +184,8 @@ export function CookieConsent() {
   return (
     <>
       {visible && (
-        <div className="fixed inset-x-3 bottom-3 z-60 md:inset-x-auto md:right-6 md:bottom-6 md:max-w-md">
-          <div className="rounded-2xl border border-border bg-background/95 p-5 shadow-2xl backdrop-blur-xl">
+        <div className="fixed inset-x-3 bottom-[calc(10rem+env(safe-area-inset-bottom))] z-40 md:inset-x-auto md:right-6 md:bottom-6 md:z-60 md:max-w-md">
+          <div className="max-h-[calc(100dvh-11rem-env(safe-area-inset-bottom))] overflow-y-auto rounded-2xl border border-border bg-background/95 p-5 shadow-2xl backdrop-blur-xl">
             <div className="text-sm text-foreground/85">
               <p className="font-display font-semibold text-foreground">
                 Nous utilisons des cookies
