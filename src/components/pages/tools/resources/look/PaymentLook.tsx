@@ -6,6 +6,9 @@ import type { APIResource } from "@/data/resources";
 import { getResourceIcon } from "@/data/resources";
 import { fetchResourcePayment, getResourceCheckoutId, storeResourceCheckoutId, type ResourcePayment } from "@/stores/useResourcesStore";
 import { purchase } from "@/lib/pixel";
+import { SITE } from "@/data/site";
+import { formatResourcePrice } from "@/data/resources";
+import { withWhatsAppMessage } from "@/lib/message/whatsapp";
 import { PaymentDetails } from "./PaymentDetails";
 import { TransactionLookupForm } from "./TransactionLookupForm";
 
@@ -95,6 +98,26 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
 
   const Icon = getResourceIcon(resource);
   const isApproved = payment?.status.toLowerCase() === "approved" && payment.payableType === "resource";
+  const [currentSupportTime, setCurrentSupportTime] = useState<string | null>(null);
+  useEffect(() => {
+    setCurrentSupportTime(new Date().toISOString());
+  }, []);
+  const paidAt = payment?.paidAt ? Date.parse(payment.paidAt) : Number.NaN;
+  const supportTime = Number.isNaN(paidAt)
+    ? currentSupportTime
+    : new Date(paidAt).toISOString();
+  const supportMessage = [
+    `Bonjour ${SITE.name},`,
+    `J'ai payé la ressource « *${resource.title}* », mais je ne vois pas mon téléchargement.`,
+    - `Montant : ${formatResourcePrice(payment?.amount ?? resource.price)}.`,
+    - `Heure du paiement : ${supportTime ?? "à préciser"}.`,
+    payment ? `Référence de transaction SPC : ${payment.id}.` : "",
+
+    "Pouvez-vous m'aider à retrouver mon achat ? Merci.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const supportWhatsAppLink = withWhatsAppMessage(SITE.whatsappLink, supportMessage);
 
   useEffect(() => {
     if (!isApproved || !payment || !resource.id || payment.payableId !== resource.id) return;
@@ -166,6 +189,15 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
                 error={manualError}
                 hidden={isApproved}
               />
+
+              <a
+                href={supportWhatsAppLink}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-leaf/40 px-4 py-2 text-center text-sm font-semibold text-foreground transition hover:bg-leaf/10"
+              >
+                J'ai payé mais je ne vois pas mon téléchargement
+              </a>
             </div>
           </div>
         </div>
