@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import { Header, Footer, CookieConsent, FloatingHelpMenu } from "./";
+import { CookieConsent } from "./CookieConsent";
+import { Footer } from "./Footer";
+import { Header } from "./Header";
+import { FloatingHelpMenu } from "./HelpMenu/Trigger";
 import { NewsletterPromptModal } from "@/components/modal/NewsletterPromptModal";
 import { useNewsletterPrompt } from "@/hooks/use-newsletter-prompt";
 import { AnnouncementsHost } from "@/components/site/Announces/Host";

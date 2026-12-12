@@ -8,10 +8,10 @@ import type { ResourcePayment } from "@/stores/useResourcesStore";
 import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 import { useIsAdSession } from "@/lib/ad-session";
 import { ResourceDownloadAction } from "./DownloadAction";
-import { VerifyPaymentModal } from "./VerifyPaymentModal";
 
 let shareModalImport: Promise<typeof import("@/components/modal/ShareModal")> | null = null;
 let checkoutModalImport: Promise<typeof import("./CheckoutModal")> | null = null;
+let verifyPaymentModalImport: Promise<typeof import("./VerifyPaymentModal")> | null = null;
 
 const ShareModal = lazy(() => {
   shareModalImport ??= import("@/components/modal/ShareModal");
@@ -27,12 +27,23 @@ const ResourceCheckoutModal = lazy(() => {
   }));
 });
 
+const VerifyPaymentModal = lazy(() => {
+  verifyPaymentModalImport ??= import("./VerifyPaymentModal");
+  return verifyPaymentModalImport.then((module) => ({
+    default: module.VerifyPaymentModal,
+  }));
+});
+
 function prefetchShareModal() {
   shareModalImport ??= import("@/components/modal/ShareModal");
 }
 
 function prefetchCheckoutModal() {
   checkoutModalImport ??= import("./CheckoutModal");
+}
+
+function prefetchVerifyPaymentModal() {
+  verifyPaymentModalImport ??= import("./VerifyPaymentModal");
 }
 
 interface ResourceDetailHeaderProps {
@@ -168,6 +179,8 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
             ) : verifiedPayment ? (
               <button
                 type="button"
+                onPointerEnter={prefetchVerifyPaymentModal}
+                onTouchStart={prefetchVerifyPaymentModal}
                 onClick={() => setIsVerifyOpen(true)}
                 className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
               >
@@ -177,8 +190,14 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               <div className="mt-6">
                 <button
                   type="button"
-                  onPointerEnter={prefetchCheckoutModal}
-                  onTouchStart={prefetchCheckoutModal}
+                  onPointerEnter={() => {
+                    if (verifiedPayment) prefetchVerifyPaymentModal();
+                    else prefetchCheckoutModal();
+                  }}
+                  onTouchStart={() => {
+                    if (verifiedPayment) prefetchVerifyPaymentModal();
+                    else prefetchCheckoutModal();
+                  }}
                   onClick={() => setIsCheckoutOpen(true)}
                   aria-label={purchaseAriaLabel}
                   className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
@@ -187,6 +206,8 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                 </button>
                 <button
                   type="button"
+                  onPointerEnter={prefetchVerifyPaymentModal}
+                  onTouchStart={prefetchVerifyPaymentModal}
                   onClick={() => setIsVerifyOpen(true)}
                   className="mt-3 w-full cursor-pointer text-center text-xs text-secondary-foreground/60 underline-offset-4 transition hover:text-accent hover:underline"
                 >
@@ -219,6 +240,7 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               type="button"
               onClick={() => {
                 if (verifiedPayment) {
+                  prefetchVerifyPaymentModal();
                   setIsVerifyOpen(true);
                 } else {
                   prefetchCheckoutModal();
@@ -268,16 +290,20 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               />
             </Suspense>
           )}
-          <VerifyPaymentModal
-            resource={resource}
-            isOpen={isVerifyOpen}
-            onClose={() => setIsVerifyOpen(false)}
-            initialPayment={verifiedPayment}
-            onApproved={(payment) => {
-              storeResourceCheckoutId(resource.slug, payment.id);
-              setVerifiedPayment(payment);
-            }}
-          />
+          {isVerifyOpen && (
+            <Suspense fallback={null}>
+              <VerifyPaymentModal
+                resource={resource}
+                isOpen={isVerifyOpen}
+                onClose={() => setIsVerifyOpen(false)}
+                initialPayment={verifiedPayment}
+                onApproved={(payment) => {
+                  storeResourceCheckoutId(resource.slug, payment.id);
+                  setVerifiedPayment(payment);
+                }}
+              />
+            </Suspense>
+          )}
         </>
       )}
     </section>

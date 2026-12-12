@@ -1,12 +1,22 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Search } from "lucide-react";
 import { NAV_LINKS } from "@/data/site";
 import { useUI } from "@/store/ui";
-import { SearchDialog } from "@/components/modal";
 import { ThemeToggle } from "./ThemeToggle";
 import { SpcDeskLogo } from "@/components/site";
+
+let searchDialogImport: Promise<typeof import("@/components/modal/SearchDialog")> | null = null;
+
+const SearchDialog = lazy(() => {
+  searchDialogImport ??= import("@/components/modal/SearchDialog");
+  return searchDialogImport.then((module) => ({ default: module.SearchDialog }));
+});
+
+function prefetchSearchDialog() {
+  searchDialogImport ??= import("@/components/modal/SearchDialog");
+}
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -48,6 +58,8 @@ export function Header() {
             );
           })}
           <button
+            onPointerEnter={prefetchSearchDialog}
+            onTouchStart={prefetchSearchDialog}
             onClick={() => setSearchOpen(true)}
             aria-label="Rechercher"
             className="cursor-pointer inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground/80 transition hover:bg-muted hover:text-primary"
@@ -64,6 +76,8 @@ export function Header() {
 
         <div className="flex items-center gap-2 md:hidden">
           <button
+            onPointerEnter={prefetchSearchDialog}
+            onTouchStart={prefetchSearchDialog}
             onClick={() => setSearchOpen(true)}
             aria-label="Rechercher"
             className="cursor-pointer inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background text-foreground/80"
@@ -119,7 +133,11 @@ export function Header() {
         )}
       </AnimatePresence>
 
-      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+        </Suspense>
+      )}
     </header>
   );
 }
