@@ -8,7 +8,12 @@ import { SITE } from "@/data/site";
 import images from "@/assets/images.json";
 import { useStatsStore } from "@/stores/useStatsStore";
 import { StatsSkeleton } from "./StatsSkeleton";
+import { createWhatsAppContactMessage, withWhatsAppMessage } from "@/lib/message/whatsapp";
 
+const whatsappLink = withWhatsAppMessage(
+  SITE.whatsappLink,
+  createWhatsAppContactMessage(SITE.name),
+);
 export function AboutHero() {
   const { stats, isLoading, isError } = useStatsStore();
 
@@ -48,7 +53,7 @@ export function AboutHero() {
                 Prendre rendez-vous à l'atelier <ArrowRight size={16} />
               </Link>
               <a
-                href={SITE.whatsappLink}
+                href={whatsappLink}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold transition hover:border-primary"
