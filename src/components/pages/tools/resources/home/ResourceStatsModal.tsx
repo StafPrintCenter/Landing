@@ -65,7 +65,8 @@ function ActivityCard({
                 <Link
                   to="/tools/ressources/$slug"
                   params={{ slug: resource.slug }}
-                  className="block text-foreground transition-colors hover:text-primary"
+                  title={resource.name}
+                  className="block truncate text-foreground transition-colors hover:text-primary"
                 >
                   {resource.name}
                 </Link>
