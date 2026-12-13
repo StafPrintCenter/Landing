@@ -120,7 +120,7 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
                 <Download size={16} /> Téléchargement lancé
               </button>
             )}
-            <span className="mt-1 text-xs text-foreground">
+            <span className="mt-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
               Lien valable encore {Math.floor(secondsLeft / 60)}:
               {String(secondsLeft % 60).padStart(2, "0")}
             </span>
