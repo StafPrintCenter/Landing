@@ -56,7 +56,10 @@ function ActivityCard({
       {metric.top.length > 0 ? (
         <ol className="mt-2 space-y-2">
           {metric.top.map((resource, index) => (
-            <li key={resource.slug} className="flex items-start gap-2 text-sm">
+            <li
+              key={resource.slug}
+              className="flex items-start gap-2 rounded-lg border border-border p-2 text-sm"
+            >
               <span className="w-4 shrink-0 text-xs text-muted-foreground">{index + 1}.</span>
               <div className="min-w-0 flex-1">
                 <Link
