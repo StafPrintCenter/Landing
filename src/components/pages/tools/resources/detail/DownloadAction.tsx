@@ -84,7 +84,7 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
             type="button"
             onClick={() => void handlePrepareDownload()}
             disabled={isPreparing || isDownloadLimitReached}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-dashed border-accent/60 bg-accent/5 px-5 py-3.5 text-sm font-bold text-accent transition hover:-translate-y-0.5 hover:border-accent hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isPreparing ? (
               <LoaderCircle size={18} className="animate-spin" />
@@ -170,7 +170,7 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
               onClick={() => void handlePrepareDownload()}
               disabled={isPreparing || isDownloadLimitReached}
               aria-label={actionLabel}
-              className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 ${
+              className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center rounded-full border-2 border-dashed border-accent/60 bg-accent/5 text-sm font-bold text-accent transition-all duration-300 hover:border-accent hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-60 ${
                 isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
               }`}
             >
