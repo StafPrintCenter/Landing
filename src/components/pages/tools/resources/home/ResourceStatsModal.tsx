@@ -101,7 +101,12 @@ export function ResourceStatsModal({ isOpen, onClose }: ResourceStatsModalProps)
   });
 
   return (
-    <BaseModal isOpen={isOpen} onClose={onClose} maxWidthClassName="max-w-3xl">
+    <BaseModal
+      isOpen={isOpen}
+      onClose={onClose}
+      maxWidthClassName="max-w-3xl"
+      panelClassName="max-h-[90dvh] overflow-y-auto"
+    >
       <div className="p-5 sm:p-6">
         <ModalHeader title="Statistiques des ressources" icon={BarChart3} onClose={onClose} />
         <p className="mt-1 text-sm text-muted-foreground">
