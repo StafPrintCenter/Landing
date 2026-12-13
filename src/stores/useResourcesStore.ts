@@ -60,6 +60,7 @@ export interface ResourceActivityMetric {
   top: Array<{
     name: string;
     slug: string;
+    isPaid: boolean;
     count: number;
   }>;
 }

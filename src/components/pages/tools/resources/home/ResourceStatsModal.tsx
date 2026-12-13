@@ -58,13 +58,22 @@ function ActivityCard({
           {metric.top.map((resource, index) => (
             <li key={resource.slug} className="flex items-start gap-2 text-sm">
               <span className="w-4 shrink-0 text-xs text-muted-foreground">{index + 1}.</span>
-              <Link
-                to="/tools/ressources/$slug"
-                params={{ slug: resource.slug }}
-                className="min-w-0 flex-1 text-foreground transition-colors hover:text-primary"
-              >
-                {resource.name}
-              </Link>
+              <div className="min-w-0 flex-1">
+                <Link
+                  to="/tools/ressources/$slug"
+                  params={{ slug: resource.slug }}
+                  className="block text-foreground transition-colors hover:text-primary"
+                >
+                  {resource.name}
+                </Link>
+                <span
+                  className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    resource.isPaid ? "bg-accent text-accent-foreground" : "bg-leaf text-cream"
+                  }`}
+                >
+                  {resource.isPaid ? "Payante" : "Gratuite"}
+                </span>
+              </div>
               <span className="shrink-0 font-semibold tabular-nums">
                 {formatCount(resource.count)}
               </span>
