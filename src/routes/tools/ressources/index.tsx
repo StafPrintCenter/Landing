@@ -2,13 +2,17 @@ import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { zodValidator } from "@tanstack/zod-adapter";
+import { ResourceStatsModal } from "@/components/pages/tools/resources/home/ResourceStatsModal";
 import { shuffleFaqs } from "@/data/faqs";
 import { Pagination, paginate } from "@/components/site/Pagination";
 import { SiteShell } from "@/components/site/SiteShell";
 import { fetchPublicResources, useResourcesStore } from "@/stores/useResourcesStore";
 import { fetchPublicFaqs } from "@/stores/useFaqsStore";
 import { buildShareUrl } from "@/lib/share/build-share-url";
-import { prefetchPublicResources, PublicResourcePrefetchProvider } from "@/stores/public-resource-prefetch";
+import {
+  prefetchPublicResources,
+  PublicResourcePrefetchProvider,
+} from "@/stores/public-resource-prefetch";
 import {
   ResourceHomeFilters,
   ResourceHomeFAQ,
@@ -92,9 +96,16 @@ export const Route = createFileRoute("/tools/ressources/")({
   head: () => ({
     meta: [
       { title: `Ressources & templates | ${SITE.name}` },
-      { name: "description", content: "Gabarits, guides et outils gratuits ou premium pour vos projets d'impression, de design et de communication." },
+      {
+        name: "description",
+        content:
+          "Gabarits, guides et outils gratuits ou premium pour vos projets d'impression, de design et de communication.",
+      },
       { property: "og:title", content: `Ressources & templates | ${SITE.name}` },
-      { property: "og:description", content: "Des ressources pratiques pour préparer vos projets d'impression et de design." },
+      {
+        property: "og:description",
+        content: "Des ressources pratiques pour préparer vos projets d'impression et de design.",
+      },
       { property: "og:url", content: buildShareUrl("/tools/ressources") },
     ],
     links: [{ rel: "canonical", href: buildShareUrl("/tools/ressources") }],
@@ -112,10 +123,18 @@ function ResourcesPage() {
 }
 
 function ResourcesPageContent({ selectedFaqIds }: { selectedFaqIds: string[] }) {
-  const { category, price, sortBy, sortDir, query, page, perPage } = useSearch({ from: "/tools/ressources/" });
+  const { category, price, sortBy, sortDir, query, page, perPage } = useSearch({
+    from: "/tools/ressources/",
+  });
   const navigate = useNavigate({ from: "/tools/ressources/" });
 
-  const { resources, isLoading: storeLoading, isError, error, refetch } = useResourcesStore({
+  const {
+    resources,
+    isLoading: storeLoading,
+    isError,
+    error,
+    refetch,
+  } = useResourcesStore({
     category,
     sortBy,
     sortDir,
@@ -124,6 +143,7 @@ function ResourcesPageContent({ selectedFaqIds }: { selectedFaqIds: string[] }) 
   const { resources: allResources } = useResourcesStore();
   const [isLoading, setIsLoading] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [isStatsOpen, setIsStatsOpen] = useState(false);
   const hasMounted = useRef(false);
 
   useEffect(() => {
@@ -161,14 +181,12 @@ function ResourcesPageContent({ selectedFaqIds }: { selectedFaqIds: string[] }) 
     updateSearch({ sortBy: nextSort, sortDir: nextSort === "alpha" ? "asc" : "desc" });
   };
 
-  const priceFilteredResources = resources.filter((resource) =>
-    price === "all" || (price === "free" ? resource.price === 0 : resource.price > 0),
+  const priceFilteredResources = resources.filter(
+    (resource) => price === "all" || (price === "free" ? resource.price === 0 : resource.price > 0),
   );
   const { data: visibleResources, meta } = paginate(priceFilteredResources, page, perPage);
   const activeFilterCount =
-    (category !== "Tout" ? 1 : 0) +
-    (price !== "all" ? 1 : 0) +
-    (sortBy !== "default" ? 1 : 0);
+    (category !== "Tout" ? 1 : 0) + (price !== "all" ? 1 : 0) + (sortBy !== "default" ? 1 : 0);
 
   const filtersPanel = (
     <ResourceHomeFilters
@@ -189,11 +207,18 @@ function ResourcesPageContent({ selectedFaqIds }: { selectedFaqIds: string[] }) 
         <ResourceHomeHeader
           totalCount={allResources.length}
           freeCount={allResources.filter((resource) => resource.price === 0).length}
+          onShowStats={() => setIsStatsOpen(true)}
         />
 
         <div className="mt-10 pb-6">
-          <ResourceHomeSearchBar value={query} onChange={(nextQuery) => updateSearch({ query: nextQuery })} />
-          <ResourceHomeMobileTrigger activeFilterCount={activeFilterCount} onOpen={() => setFiltersOpen(true)} />
+          <ResourceHomeSearchBar
+            value={query}
+            onChange={(nextQuery) => updateSearch({ query: nextQuery })}
+          />
+          <ResourceHomeMobileTrigger
+            activeFilterCount={activeFilterCount}
+            onOpen={() => setFiltersOpen(true)}
+          />
           <div className="hidden md:mt-4 md:block">{filtersPanel}</div>
         </div>
 
@@ -231,6 +256,8 @@ function ResourcesPageContent({ selectedFaqIds }: { selectedFaqIds: string[] }) 
       >
         {filtersPanel}
       </ResourceHomeMobileSheet>
+
+      <ResourceStatsModal isOpen={isStatsOpen} onClose={() => setIsStatsOpen(false)} />
     </SiteShell>
   );
 }

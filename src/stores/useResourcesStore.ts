@@ -49,6 +49,26 @@ export interface ResourceDownload {
   remaining_downloads?: number;
 }
 
+export interface ResourceActivityMetric {
+  total: number;
+  thisWeek: number;
+  trend: {
+    direction: "up" | "down" | "stable";
+    change: number;
+    percentage: number | null;
+  };
+  top: Array<{
+    name: string;
+    slug: string;
+    count: number;
+  }>;
+}
+
+export interface ResourcePublicState {
+  views: ResourceActivityMetric;
+  downloads: ResourceActivityMetric;
+}
+
 export interface ResourceCheckout {
   id: string;
   status: string;
@@ -68,6 +88,19 @@ export interface ResourceCheckoutDetails {
   email?: string;
   firstName?: string;
   lastName?: string;
+}
+
+export async function fetchPublicResourceState(): Promise<ResourcePublicState> {
+  const response = await fetch(resolveApiUrl("/api/public/resources/state"), {
+    headers: { Accept: "application/json" },
+  });
+
+  if (!response.ok) {
+    throw await parseApiError(response, "Impossible de récupérer les statistiques des ressources.");
+  }
+
+  const result: { data: ResourcePublicState } = await response.json();
+  return result.data;
 }
 
 const RESOURCE_CHECKOUT_STORAGE_PREFIX = "spc:resource-checkout:";
@@ -122,13 +155,13 @@ export function getResourceCheckoutId(slug: string): string | null {
 
     const parsed: unknown = JSON.parse(value);
     if (
-      typeof parsed !== "object"
-      || parsed === null
-      || !("transactionId" in parsed)
-      || typeof parsed.transactionId !== "string"
-      || !("expiresAt" in parsed)
-      || typeof parsed.expiresAt !== "number"
-      || parsed.expiresAt <= Date.now()
+      typeof parsed !== "object" ||
+      parsed === null ||
+      !("transactionId" in parsed) ||
+      typeof parsed.transactionId !== "string" ||
+      !("expiresAt" in parsed) ||
+      typeof parsed.expiresAt !== "number" ||
+      parsed.expiresAt <= Date.now()
     ) {
       window.sessionStorage.removeItem(key);
       return null;
