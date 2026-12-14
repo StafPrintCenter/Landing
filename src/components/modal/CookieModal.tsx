@@ -119,26 +119,22 @@ export function CookiePreferencesModal({
           label="Google Analytics"
           description="Mesure d'audience du site."
           checked={draft.googleAnalytics}
-          onChange={(checked) =>
-            setDraft((current) => ({ ...current, googleAnalytics: checked }))
-          }
+          onChange={(checked) => setDraft((current) => ({ ...current, googleAnalytics: checked }))}
         />
         <PreferenceToggle
           id="microsoft-clarity"
           label="Microsoft Clarity"
           description="Analyse des interactions et de l'expérience sur les pages."
           checked={draft.microsoftClarity}
-          onChange={(checked) =>
-            setDraft((current) => ({ ...current, microsoftClarity: checked }))
-          }
+          onChange={(checked) => setDraft((current) => ({ ...current, microsoftClarity: checked }))}
+          disabled
         />
         <PreferenceToggle
           id="google-adsense"
           label="Google AdSense"
           description="Diffusion et mesure des annonces."
           checked={draft.googleAdsense}
-          onChange={(checked) =>
-            setDraft((current) => ({ ...current, googleAdsense: checked }))
+          onChange={(checked) => setDraft((current) => ({ ...current, googleAdsense: checked }))
           }
         />
         <PreferenceToggle
@@ -147,6 +143,7 @@ export function CookiePreferencesModal({
           description="Mesure des publicités Facebook et Instagram."
           checked={draft.metaPixel}
           onChange={(checked) => setDraft((current) => ({ ...current, metaPixel: checked }))}
+          disabled
         />
       </div>
 
