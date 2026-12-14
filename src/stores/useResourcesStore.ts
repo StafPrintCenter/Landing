@@ -199,9 +199,12 @@ export async function createResourceCheckout(
   return result.data;
 }
 
-export async function fetchResourcePayment(transactionId: string): Promise<ResourcePayment> {
+export async function fetchResourcePayment(
+  transactionId: string,
+  options?: { signal?: AbortSignal },
+): Promise<ResourcePayment> {
   const url = resolveApiUrl(`/api/public/payments/${encodeURIComponent(transactionId)}`);
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: options?.signal });
 
   if (!response.ok) {
     throw await parseApiError(response, "Impossible de vérifier cette transaction.");

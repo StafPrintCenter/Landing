@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, LoaderCircle } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
@@ -23,12 +23,28 @@ function isInternalTransactionId(value: string | undefined): value is string {
   return Boolean(value && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value));
 }
 
+const PAYMENT_POLL_INTERVAL_MS = 4_000;
+const PAYMENT_POLL_MAX_ACTIVE_MS = 90_000;
+
+function isTerminalPaymentStatus(status: string) {
+  return ["approved", "canceled", "declined", "expired", "failed", "refunded"].includes(
+    status.toLowerCase(),
+  );
+}
+
+function isDocumentVisible() {
+  return document.visibilityState === "visible";
+}
+
 export function PaymentLook({ resource, callbackId, callbackStatus, transactionParam }: PaymentLookProps) {
   const [payment, setPayment] = useState<ResourcePayment | null>(null);
   const [transactionId, setTransactionId] = useState("");
+  const [pollingTransactionId, setPollingTransactionId] = useState<string | null>(null);
+  const [autoPollingStopped, setAutoPollingStopped] = useState(false);
   const [isVerifying, setIsVerifying] = useState(true);
   const [verificationError, setVerificationError] = useState<string | null>(null);
   const [manualError, setManualError] = useState<string | null>(null);
+  const purchaseSentIdsRef = useRef(new Set<string>());
 
   useEffect(() => {
     let cancelled = false;
@@ -37,6 +53,8 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
       || (isInternalTransactionId(callbackId) ? callbackId : "");
 
     setPayment(null);
+    setPollingTransactionId(null);
+    setAutoPollingStopped(false);
     setVerificationError(null);
     setTransactionId(candidate);
     if (!candidate) {
@@ -55,6 +73,10 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
           return;
         }
         setPayment(result);
+        setAutoPollingStopped(false);
+        setPollingTransactionId(
+          result.status.toLowerCase() === "pending" ? result.id : null,
+        );
       })
       .catch((error: unknown) => {
         if (!cancelled) {
@@ -70,6 +92,155 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
     };
   }, [callbackId, resource.slug, transactionParam]);
 
+  useEffect(() => {
+    if (!pollingTransactionId) return;
+
+    let activeElapsedMs = 0;
+    let visibleSince = document.visibilityState === "visible" ? performance.now() : null;
+    let timeoutId: number | undefined;
+    let deadlineTimeoutId: number | undefined;
+    let controller: AbortController | null = null;
+    let requestPending = false;
+    let stopped = false;
+
+    const accountVisibleTime = () => {
+      if (visibleSince !== null) {
+        activeElapsedMs += performance.now() - visibleSince;
+        visibleSince = performance.now();
+      }
+    };
+
+    const stopPolling = (timedOut = false) => {
+      stopped = true;
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      if (deadlineTimeoutId !== undefined) window.clearTimeout(deadlineTimeoutId);
+      controller?.abort();
+      if (timedOut) setAutoPollingStopped(true);
+      setPollingTransactionId((current) =>
+        current === pollingTransactionId ? null : current,
+      );
+    };
+
+    const scheduleDeadline = () => {
+      if (deadlineTimeoutId !== undefined) window.clearTimeout(deadlineTimeoutId);
+      if (stopped || visibleSince === null) return;
+
+      const visibleElapsedMs = performance.now() - visibleSince;
+      const remainingMs = PAYMENT_POLL_MAX_ACTIVE_MS - activeElapsedMs - visibleElapsedMs;
+      if (remainingMs <= 0) {
+        accountVisibleTime();
+        stopPolling(true);
+        return;
+      }
+
+      deadlineTimeoutId = window.setTimeout(() => {
+        accountVisibleTime();
+        if (activeElapsedMs >= PAYMENT_POLL_MAX_ACTIVE_MS) {
+          stopPolling(true);
+        } else {
+          scheduleDeadline();
+        }
+      }, remainingMs);
+    };
+
+    const poll = async () => {
+      timeoutId = undefined;
+      if (stopped || !isDocumentVisible()) return;
+
+      const pollStartedAt = performance.now();
+      accountVisibleTime();
+      if (activeElapsedMs >= PAYMENT_POLL_MAX_ACTIVE_MS) {
+        stopPolling(true);
+        return;
+      }
+
+      const requestController = new AbortController();
+      controller = requestController;
+      requestPending = true;
+      try {
+        const result = await fetchResourcePayment(pollingTransactionId, {
+          signal: requestController.signal,
+        });
+        if (stopped) return;
+        if (result.payableType !== "resource") {
+          setVerificationError("Cette transaction ne concerne pas l'achat d'une ressource.");
+          stopPolling();
+          return;
+        }
+
+        setPayment(result);
+        if (isTerminalPaymentStatus(result.status)) {
+          stopPolling();
+          return;
+        }
+      } catch (error) {
+        if (!requestController.signal.aborted && !stopped) {
+          setVerificationError(
+            error instanceof Error
+              ? error.message
+              : "La vérification du paiement a échoué.",
+          );
+        }
+      } finally {
+        requestPending = false;
+        if (controller === requestController) controller = null;
+      }
+
+      if (stopped) return;
+      accountVisibleTime();
+      if (!isDocumentVisible()) return;
+      if (activeElapsedMs >= PAYMENT_POLL_MAX_ACTIVE_MS) {
+        stopPolling(true);
+        return;
+      }
+
+      timeoutId = window.setTimeout(
+        poll,
+        Math.min(
+          Math.max(0, PAYMENT_POLL_INTERVAL_MS - (performance.now() - pollStartedAt)),
+          PAYMENT_POLL_MAX_ACTIVE_MS - activeElapsedMs,
+        ),
+      );
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        accountVisibleTime();
+        visibleSince = null;
+        if (timeoutId !== undefined) {
+          window.clearTimeout(timeoutId);
+          timeoutId = undefined;
+        }
+        if (deadlineTimeoutId !== undefined) {
+          window.clearTimeout(deadlineTimeoutId);
+          deadlineTimeoutId = undefined;
+        }
+        controller?.abort();
+        return;
+      }
+
+      visibleSince = performance.now();
+      scheduleDeadline();
+      if (timeoutId === undefined && !requestPending && !stopped) {
+        timeoutId = window.setTimeout(poll, PAYMENT_POLL_INTERVAL_MS);
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    if (visibleSince !== null) {
+      scheduleDeadline();
+      timeoutId = window.setTimeout(poll, PAYMENT_POLL_INTERVAL_MS);
+    }
+
+    return () => {
+      stopped = true;
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      if (deadlineTimeoutId !== undefined) window.clearTimeout(deadlineTimeoutId);
+      controller?.abort();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [pollingTransactionId]);
+
   const handleManualVerification = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const id = transactionId.trim();
@@ -77,6 +248,8 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
 
     setManualError(null);
     setVerificationError(null);
+    setPollingTransactionId(null);
+    setAutoPollingStopped(false);
     setIsVerifying(true);
     try {
       const result = await fetchResourcePayment(id);
@@ -88,6 +261,10 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
       setPayment(result);
       setTransactionId(result.id);
       storeResourceCheckoutId(resource.slug, result.id);
+      setAutoPollingStopped(false);
+      setPollingTransactionId(
+        result.status.toLowerCase() === "pending" ? result.id : null,
+      );
     } catch (error) {
       setPayment(null);
       setManualError(error instanceof Error ? error.message : "La vérification du paiement a échoué.");
@@ -108,11 +285,11 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
     : new Date(paidAt).toISOString();
   const supportMessage = [
     `Bonjour ${SITE.name},`,
-    `J'ai payé la ressource « *${resource.title}* », mais je ne vois pas mon téléchargement.`,
-    - `Montant : ${formatResourcePrice(payment?.amount ?? resource.price)}.`,
-    - `Heure du paiement : ${supportTime ?? "à préciser"}.`,
+    `J'ai besoin d'aide concernant le paiement de la ressource « *${resource.title}* ».`,
+    `Statut affiché : ${payment?.status ?? "à vérifier"}.`,
+    `Montant : ${formatResourcePrice(payment?.amount ?? resource.price)}.`,
+    `Heure du paiement : ${supportTime ?? "à préciser"}.`,
     payment ? `Référence de transaction SPC : ${payment.id}.` : "",
-
     "Pouvez-vous m'aider à retrouver mon achat ? Merci.",
   ]
     .filter(Boolean)
@@ -121,6 +298,8 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
 
   useEffect(() => {
     if (!isApproved || !payment || !resource.id || payment.payableId !== resource.id) return;
+    if (purchaseSentIdsRef.current.has(payment.id)) return;
+    purchaseSentIdsRef.current.add(payment.id);
     purchase(resource.slug, payment.amount, payment.id);
   }, [isApproved, payment, resource.id, resource.slug]);
 
@@ -177,6 +356,7 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
                   resource={resource}
                   payment={payment}
                   isApproved={isApproved}
+                  autoPollingStopped={autoPollingStopped}
                   message={verificationError ?? (callbackStatus ? `Retour du prestataire : ${callbackStatus}.` : undefined)}
                 />
               )}
@@ -196,7 +376,11 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
                 rel="noreferrer"
                 className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-leaf/40 px-4 py-2 text-center text-sm font-semibold text-foreground transition hover:bg-leaf/10"
               >
-                J'ai payé mais je ne vois pas mon téléchargement
+                {["canceled", "declined", "expired", "failed", "refunded"].includes(
+                  payment?.status.toLowerCase() ?? "",
+                )
+                  ? "Contacter l'assistance sur WhatsApp"
+                  : "J'ai payé mais je ne vois pas mon téléchargement"}
               </a>
             </div>
           </div>
