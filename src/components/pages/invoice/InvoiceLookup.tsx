@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { AlertCircle, FileText } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
-import type { APIResource } from "@/data/resources";
-import { fetchResourcePayment, fetchResourceForPayment, type ResourcePayment } from "@/stores/useResourcesStore";
+import type { APIResource, ResourcePayment } from "@/data/resources";
+import { fetchResourcePayment, fetchResourceForPayment } from "@/stores/useResourcesStore";
 import { InvoiceLookupForm } from "./InvoiceLookupForm";
 import { InvoicePaymentDetails } from "./InvoicePaymentDetails";
 
@@ -42,12 +42,18 @@ export function InvoiceLookup({ initialId = "" }: { initialId?: string }) {
           }
         } catch (error) {
           if (requestId !== verificationRequestRef.current) return;
-          setResourceError(error instanceof Error ? error.message : "Impossible de récupérer les détails de la ressource.");
+          setResourceError(
+            error instanceof Error
+              ? error.message
+              : "Impossible de récupérer les détails de la ressource.",
+          );
         }
       }
     } catch (error) {
       if (requestId !== verificationRequestRef.current) return;
-      setVerificationError(error instanceof Error ? error.message : "La vérification du paiement a échoué.");
+      setVerificationError(
+        error instanceof Error ? error.message : "La vérification du paiement a échoué.",
+      );
     } finally {
       if (requestId === verificationRequestRef.current) setIsVerifying(false);
     }
@@ -82,9 +88,12 @@ export function InvoiceLookup({ initialId = "" }: { initialId?: string }) {
             <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <FileText size={28} />
             </span>
-            <h1 className="mt-5 font-display text-3xl font-bold md:text-4xl">Télécharger ma facture</h1>
+            <h1 className="mt-5 font-display text-3xl font-bold md:text-4xl">
+              Télécharger ma facture
+            </h1>
             <p className="mt-3 text-muted-foreground">
-              Saisissez l’identifiant de transaction SPC indiqué sur le reçu FedaPay pour récupérer votre facture.Elle est disponible en ligne pendant 7 jours après le paiement.
+              Saisissez l’identifiant de transaction SPC indiqué sur le reçu FedaPay pour récupérer
+              votre facture.Elle est disponible en ligne pendant 7 jours après le paiement.
             </p>
           </div>
 
@@ -102,7 +111,10 @@ export function InvoiceLookup({ initialId = "" }: { initialId?: string }) {
           )}
 
           {verificationError && (
-            <div role="alert" className="mt-5 flex items-start gap-2 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive">
+            <div
+              role="alert"
+              className="mt-5 flex items-start gap-2 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive"
+            >
               <AlertCircle size={18} className="mt-0.5 shrink-0" />
               <p>{verificationError}</p>
             </div>
@@ -113,7 +125,9 @@ export function InvoiceLookup({ initialId = "" }: { initialId?: string }) {
               payment={payment}
               resource={resource}
               resourceError={resourceError}
-              isLoadingResource={isVerifying && payment.payableType.toLowerCase() === "resource" && !resourceError}
+              isLoadingResource={
+                isVerifying && payment.payableType.toLowerCase() === "resource" && !resourceError
+              }
               onNewSearch={handleNewSearch}
             />
           )}

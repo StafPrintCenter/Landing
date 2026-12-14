@@ -1,10 +1,27 @@
 import { lazy, Suspense, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, BadgeCheck, CreditCard, Download, Eye, FileCheck2, Layers3, MessageCircle, MonitorCheck, Share2, ShieldCheck, Sparkles } from "lucide-react";
-import { formatResourcePrice, getResourceIcon, type APIResource } from "@/data/resources";
+import {
+  ArrowLeft,
+  BadgeCheck,
+  CreditCard,
+  Download,
+  Eye,
+  FileCheck2,
+  Layers3,
+  MessageCircle,
+  MonitorCheck,
+  Share2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import {
+  formatResourcePrice,
+  getResourceIcon,
+  type APIResource,
+  type ResourcePayment,
+} from "@/data/resources";
 import { buildShareUrl } from "@/lib/share/build-share-url";
 import { storeResourceCheckoutId } from "@/stores/useResourcesStore";
-import type { ResourcePayment } from "@/stores/useResourcesStore";
 import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 import { useIsAdSession } from "@/lib/ad-session";
 import { ResourceDownloadAction } from "./DownloadAction";
@@ -250,8 +267,9 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               onPointerEnter={prefetchCheckoutModal}
               onTouchStart={prefetchCheckoutModal}
               aria-label={verifiedPayment ? "Voir le téléchargement" : purchaseAriaLabel}
-              className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
-                }`}
+              className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${
+                isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
+              }`}
             >
               {verifiedPayment ? (
                 <Download size={18} className="shrink-0" />

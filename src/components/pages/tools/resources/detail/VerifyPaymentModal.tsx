@@ -1,8 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { BadgeCheck, LoaderCircle, Search } from "lucide-react";
+import { LoaderCircle, Search } from "lucide-react";
 import { BaseModal } from "@/components/modal/BaseModal";
-import type { APIResource } from "@/data/resources";
-import { fetchResourcePayment, type ResourcePayment } from "@/stores/useResourcesStore";
+import {
+  getResourcePaymentStatusDetails,
+  type APIResource,
+  type ResourcePayment,
+} from "@/data/resources";
+import { fetchResourcePayment } from "@/stores/useResourcesStore";
 import { ResourceDownloadAction } from "./DownloadAction";
 
 interface VerifyPaymentModalProps {
@@ -24,7 +28,10 @@ export function VerifyPaymentModal({
   const [payment, setPayment] = useState<ResourcePayment | null>(initialPayment ?? null);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const isApproved = payment?.status.toLowerCase() === "approved" && payment.payableType === "resource";
+  const isApproved =
+    payment?.status.toLowerCase() === "approved" && payment.payableType === "resource";
+  const statusDetails = payment ? getResourcePaymentStatusDetails(payment.status) : null;
+  const StatusIcon = statusDetails?.Icon;
 
   useEffect(() => {
     if (!initialPayment) return;
@@ -50,7 +57,11 @@ export function VerifyPaymentModal({
       }
     } catch (verificationError) {
       setPayment(null);
-      setError(verificationError instanceof Error ? verificationError.message : "La vérification du paiement a échoué.");
+      setError(
+        verificationError instanceof Error
+          ? verificationError.message
+          : "La vérification du paiement a échoué.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -65,7 +76,9 @@ export function VerifyPaymentModal({
   return (
     <BaseModal isOpen={isOpen} onClose={handleClose} variant="center" maxWidthClassName="max-w-lg">
       <div className="max-h-[85vh] overflow-y-auto p-6">
-        <h2 className="font-display text-xl font-bold">{isApproved ? "Paiement approuvé" : "Vérifier mon paiement"}</h2>
+        <h2 className="font-display text-xl font-bold">
+          {isApproved ? "Paiement approuvé" : "Vérifier mon paiement"}
+        </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Saisissez l’identifiant de transaction SPC indiqué sur le reçu FedaPay.
         </p>
@@ -83,29 +96,44 @@ export function VerifyPaymentModal({
               className="h-10 w-full rounded-md border border-input bg-background px-3 font-mono text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
             />
           </label>
-          {error && <p role="alert" className="rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</p>}
+          {error && (
+            <p
+              role="alert"
+              className="rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive"
+            >
+              {error}
+            </p>
+          )}
           <button
             type="submit"
             disabled={isSubmitting || !transactionId.trim()}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground disabled:cursor-wait disabled:opacity-60 cursor-pointer"
           >
-            {isSubmitting ? <LoaderCircle size={16} className="animate-spin" /> : <Search size={16} />}
+            {isSubmitting ? (
+              <LoaderCircle size={16} className="animate-spin" />
+            ) : (
+              <Search size={16} />
+            )}
             Vérifier la transaction
           </button>
         </form>
 
-        {payment && (
+        {payment && statusDetails && StatusIcon && (
           <div className="mt-5 rounded-xl border border-border bg-muted/40 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="text-sm font-semibold">{resource.title}</span>
-              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${isApproved ? "bg-leaf/15 text-leaf" : "bg-amber-500/10 text-amber-600"}`}>
-                <BadgeCheck size={14} /> {payment.status}
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${statusDetails.badgeClassName}`}
+              >
+                <StatusIcon size={14} /> {statusDetails.label}
               </span>
             </div>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-muted-foreground">Montant</dt>
-                <dd className="mt-0.5 font-semibold">{payment.amount.toLocaleString("fr-FR")} {payment.currency}</dd>
+                <dd className="mt-0.5 font-semibold">
+                  {payment.amount.toLocaleString("fr-FR")} {payment.currency}
+                </dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">Type</dt>
@@ -127,11 +155,13 @@ export function VerifyPaymentModal({
               )}
             </dl>
             {isApproved ? (
-              <ResourceDownloadAction key={payment.id} slug={resource.slug} transactionId={payment.id} />
+              <ResourceDownloadAction
+                key={payment.id}
+                slug={resource.slug}
+                transactionId={payment.id}
+              />
             ) : (
-              <p className="mt-4 text-sm text-muted-foreground">
-                Le téléchargement sera disponible dès que le paiement sera approuvé.
-              </p>
+              <p className="mt-4 text-sm text-muted-foreground">{statusDetails.message}</p>
             )}
           </div>
         )}

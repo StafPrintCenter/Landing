@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { BarChart3, Download, Eye, Minus, TrendingDown, TrendingUp } from "lucide-react";
 import { BaseModal, ModalHeader } from "@/components/modal";
-import { fetchPublicResourceState, type ResourceActivityMetric } from "@/stores/useResourcesStore";
+import type { ResourceActivityMetric } from "@/data/resources";
+import { fetchPublicResourceState } from "@/stores/useResourcesStore";
 import { Link } from "@tanstack/react-router";
 
 interface ResourceStatsModalProps {

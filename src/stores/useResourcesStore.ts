@@ -1,8 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
-import { type APIResource } from "@/data/resources";
+import type {
+  APIResource,
+  ResourceActivityMetric,
+  ResourceCheckout,
+  ResourceCheckoutDetails,
+  ResourceDownload,
+  ResourcePayment,
+  ResourcePublicState,
+} from "@/data/resources";
 import { createResourceStore } from "./createResourceStore";
 import { resolveApiUrl } from "@/lib/api/resolve-url";
-import { parseApiError } from "@/lib/api/error";
+import { ApiError, parseApiError } from "@/lib/api/error";
 import { usePublicResourcePrefetch } from "@/stores/public-resource-prefetch";
 
 const { fetchList, fetchById } = createResourceStore<APIResource>({
@@ -40,55 +48,6 @@ export async function fetchResourceForPayment(resourceId: string): Promise<APIRe
 
   const resources = await fetchPublicResources();
   return resources.data.find((item) => item.id === resourceId) ?? null;
-}
-
-export interface ResourceDownload {
-  url: string;
-  expires_in: number;
-  file_name: string;
-  remaining_downloads?: number;
-}
-
-export interface ResourceActivityMetric {
-  total: number;
-  thisWeek: number;
-  trend: {
-    direction: "up" | "down" | "stable";
-    change: number;
-    percentage: number | null;
-  };
-  top: Array<{
-    name: string;
-    slug: string;
-    isPaid: boolean;
-    count: number;
-  }>;
-}
-
-export interface ResourcePublicState {
-  views: ResourceActivityMetric;
-  downloads: ResourceActivityMetric;
-}
-
-export interface ResourceCheckout {
-  id: string;
-  status: string;
-  amount: number;
-  currency: string;
-  description: string;
-  payableType: string;
-  payableId: string;
-  paymentUrl: string;
-  paidAt: string | null;
-  createdAt: string;
-}
-
-export type ResourcePayment = Omit<ResourceCheckout, "paymentUrl">;
-
-export interface ResourceCheckoutDetails {
-  email?: string;
-  firstName?: string;
-  lastName?: string;
 }
 
 export async function fetchPublicResourceState(): Promise<ResourcePublicState> {
@@ -207,7 +166,14 @@ export async function fetchResourcePayment(
   const response = await fetch(url, { signal: options?.signal });
 
   if (!response.ok) {
-    throw await parseApiError(response, "Impossible de vérifier cette transaction.");
+    const error = await parseApiError(response, "Impossible de vérifier cette transaction.");
+    if (response.status === 404) {
+      throw new ApiError(
+        "Aucune transaction ne correspond à cet identifiant. Vérifiez l'identifiant SPC indiqué sur votre reçu.",
+        response.status,
+      );
+    }
+    throw error;
   }
 
   const result: { data: ResourcePayment } = await response.json();

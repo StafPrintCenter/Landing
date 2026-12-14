@@ -2,9 +2,12 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, LoaderCircle } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
-import type { APIResource } from "@/data/resources";
-import { getResourceIcon } from "@/data/resources";
-import { fetchResourcePayment, getResourceCheckoutId, storeResourceCheckoutId, type ResourcePayment } from "@/stores/useResourcesStore";
+import { getResourceIcon, type APIResource, type ResourcePayment } from "@/data/resources";
+import {
+  fetchResourcePayment,
+  getResourceCheckoutId,
+  storeResourceCheckoutId,
+} from "@/stores/useResourcesStore";
 import { purchase } from "@/lib/pixel";
 import { SITE } from "@/data/site";
 import { formatResourcePrice } from "@/data/resources";
@@ -20,7 +23,10 @@ interface PaymentLookProps {
 }
 
 function isInternalTransactionId(value: string | undefined): value is string {
-  return Boolean(value && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value));
+  return Boolean(
+    value &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value),
+  );
 }
 
 const PAYMENT_POLL_INTERVAL_MS = 4_000;
@@ -36,7 +42,12 @@ function isDocumentVisible() {
   return document.visibilityState === "visible";
 }
 
-export function PaymentLook({ resource, callbackId, callbackStatus, transactionParam }: PaymentLookProps) {
+export function PaymentLook({
+  resource,
+  callbackId,
+  callbackStatus,
+  transactionParam,
+}: PaymentLookProps) {
   const [payment, setPayment] = useState<ResourcePayment | null>(null);
   const [transactionId, setTransactionId] = useState("");
   const [pollingTransactionId, setPollingTransactionId] = useState<string | null>(null);
@@ -48,9 +59,10 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
 
   useEffect(() => {
     let cancelled = false;
-    const candidate = getResourceCheckoutId(resource.slug)
-      || transactionParam
-      || (isInternalTransactionId(callbackId) ? callbackId : "");
+    const candidate =
+      getResourceCheckoutId(resource.slug) ||
+      transactionParam ||
+      (isInternalTransactionId(callbackId) ? callbackId : "");
 
     setPayment(null);
     setPollingTransactionId(null);
@@ -74,13 +86,13 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
         }
         setPayment(result);
         setAutoPollingStopped(false);
-        setPollingTransactionId(
-          result.status.toLowerCase() === "pending" ? result.id : null,
-        );
+        setPollingTransactionId(result.status.toLowerCase() === "pending" ? result.id : null);
       })
       .catch((error: unknown) => {
         if (!cancelled) {
-          setVerificationError(error instanceof Error ? error.message : "La vérification du paiement a échoué.");
+          setVerificationError(
+            error instanceof Error ? error.message : "La vérification du paiement a échoué.",
+          );
         }
       })
       .finally(() => {
@@ -116,9 +128,7 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
       if (deadlineTimeoutId !== undefined) window.clearTimeout(deadlineTimeoutId);
       controller?.abort();
       if (timedOut) setAutoPollingStopped(true);
-      setPollingTransactionId((current) =>
-        current === pollingTransactionId ? null : current,
-      );
+      setPollingTransactionId((current) => (current === pollingTransactionId ? null : current));
     };
 
     const scheduleDeadline = () => {
@@ -176,9 +186,7 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
       } catch (error) {
         if (!requestController.signal.aborted && !stopped) {
           setVerificationError(
-            error instanceof Error
-              ? error.message
-              : "La vérification du paiement a échoué.",
+            error instanceof Error ? error.message : "La vérification du paiement a échoué.",
           );
         }
       } finally {
@@ -262,27 +270,26 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
       setTransactionId(result.id);
       storeResourceCheckoutId(resource.slug, result.id);
       setAutoPollingStopped(false);
-      setPollingTransactionId(
-        result.status.toLowerCase() === "pending" ? result.id : null,
-      );
+      setPollingTransactionId(result.status.toLowerCase() === "pending" ? result.id : null);
     } catch (error) {
       setPayment(null);
-      setManualError(error instanceof Error ? error.message : "La vérification du paiement a échoué.");
+      setManualError(
+        error instanceof Error ? error.message : "La vérification du paiement a échoué.",
+      );
     } finally {
       setIsVerifying(false);
     }
   };
 
   const Icon = getResourceIcon(resource);
-  const isApproved = payment?.status.toLowerCase() === "approved" && payment.payableType === "resource";
+  const isApproved =
+    payment?.status.toLowerCase() === "approved" && payment.payableType === "resource";
   const [currentSupportTime, setCurrentSupportTime] = useState<string | null>(null);
   useEffect(() => {
     setCurrentSupportTime(new Date().toISOString());
   }, []);
   const paidAt = payment?.paidAt ? Date.parse(payment.paidAt) : Number.NaN;
-  const supportTime = Number.isNaN(paidAt)
-    ? currentSupportTime
-    : new Date(paidAt).toISOString();
+  const supportTime = Number.isNaN(paidAt) ? currentSupportTime : new Date(paidAt).toISOString();
   const supportMessage = [
     `Bonjour ${SITE.name},`,
     `J'ai besoin d'aide concernant le paiement de la ressource « *${resource.title}* ».`,
@@ -336,12 +343,21 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
                     <Icon size={24} />
                   </span>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Votre ressource</p>
-                    <h1 className="mt-2 font-display text-2xl font-bold leading-tight md:text-3xl">{resource.title}</h1>
-                    <p className="mt-2 text-sm text-secondary-foreground/70">{resource.category} <span aria-hidden="true">·</span> {resource.format} <span aria-hidden="true">·</span> {resource.meta}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+                      Votre ressource
+                    </p>
+                    <h1 className="mt-2 font-display text-2xl font-bold leading-tight md:text-3xl">
+                      {resource.title}
+                    </h1>
+                    <p className="mt-2 text-sm text-secondary-foreground/70">
+                      {resource.category} <span aria-hidden="true">·</span> {resource.format}{" "}
+                      <span aria-hidden="true">·</span> {resource.meta}
+                    </p>
                   </div>
                 </div>
-                <p className="mt-5 max-w-prose text-sm leading-relaxed text-secondary-foreground/75">{resource.description ?? resource.short}</p>
+                <p className="mt-5 max-w-prose text-sm leading-relaxed text-secondary-foreground/75">
+                  {resource.description ?? resource.short}
+                </p>
               </div>
             </div>
 
@@ -349,7 +365,8 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
               <h2 className="font-display text-xl font-bold">Vérification du paiement</h2>
               {isVerifying && !payment ? (
                 <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
-                  <LoaderCircle size={16} className="animate-spin" /> Ceci ne devrait que durer qu'un petit moment
+                  <LoaderCircle size={16} className="animate-spin" /> Ceci ne devrait que durer
+                  qu'un petit moment
                 </p>
               ) : (
                 <PaymentDetails
@@ -357,7 +374,10 @@ export function PaymentLook({ resource, callbackId, callbackStatus, transactionP
                   payment={payment}
                   isApproved={isApproved}
                   autoPollingStopped={autoPollingStopped}
-                  message={verificationError ?? (callbackStatus ? `Retour du prestataire : ${callbackStatus}.` : undefined)}
+                  message={
+                    verificationError ??
+                    (callbackStatus ? `Retour du prestataire : ${callbackStatus}.` : undefined)
+                  }
                 />
               )}
 
