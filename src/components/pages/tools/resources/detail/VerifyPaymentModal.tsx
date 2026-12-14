@@ -87,10 +87,10 @@ export function VerifyPaymentModal({
           <button
             type="submit"
             disabled={isSubmitting || !transactionId.trim()}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground disabled:cursor-wait disabled:opacity-60 cursor-pointer"
           >
             {isSubmitting ? <LoaderCircle size={16} className="animate-spin" /> : <Search size={16} />}
-            Vérifier
+            Vérifier la transaction
           </button>
         </form>
 
