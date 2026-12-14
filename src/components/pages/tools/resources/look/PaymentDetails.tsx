@@ -30,7 +30,7 @@ function getStatusLabel(status: string) {
 function getStatusMessage(status: string) {
   switch (status.toLowerCase()) {
     case "pending":
-      return "Confirmez la demande reçue sur votre téléphone (Wave ou MTN). Cette page se mettra à jour toute seule.";
+      return "Confirmez la demande reçue sur votre téléphone. Cette page se mettra à jour toute seule.";
     case "canceled":
       return "Le paiement a été annulé. Si vous avez confirmé la demande sur votre téléphone, contactez l'assistance.";
     case "declined":
