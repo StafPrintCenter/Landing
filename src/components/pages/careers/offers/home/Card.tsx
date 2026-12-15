@@ -28,11 +28,13 @@ export function CareersHomeCard({ offer }: CareersHomeCardProps) {
           </span>
         </div>
 
-        {expired && (
-          <span className="rounded-full bg-destructive/10 px-2.5 py-0.5 text-[11px] font-semibold text-destructive">
-            Clôturée
+        <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+          expired
+            ? "bg-destructive/10 text-destructive"
+            : "bg-emerald-500/10 text-emerald-700"
+        }`}>
+            {expired ? "Expirée" : "En cours"}
           </span>
-        )}
       </div>
 
       <h3 className="mt-3 font-display text-lg font-semibold transition-colors group-hover:text-primary">

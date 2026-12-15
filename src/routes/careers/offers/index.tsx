@@ -27,6 +27,7 @@ const careersSearchSchema = z.object({
   contractType: z.enum(["Tout", ...JOB_CONTRACT_TYPES] as [string, ...string[]]).catch("Tout").default("Tout"),
   sortBy: z.enum(CAREER_SORT_OPTIONS).catch("default").default("default"),
   sortDir: z.enum(CAREER_SORT_DIRECTIONS).catch("desc").default("desc"),
+  expiration: z.enum(["current", "expired", "all"]).catch("current").default("current"),
   query: z.string().catch("").default(""),
   page: z.number().catch(1).default(1),
   perPage: z.number().catch(9).default(9),
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/careers/offers/")({
     contractType: search.contractType,
     sortBy: search.sortBy,
     sortDir: search.sortDir,
+    expiration: search.expiration,
     query: search.query,
     page: search.page,
     perPage: search.perPage,
@@ -47,6 +49,7 @@ export const Route = createFileRoute("/careers/offers/")({
       contractType: deps.contractType,
       sortBy: deps.sortBy,
       sortDir: deps.sortDir,
+      expiration: deps.expiration,
       query: deps.query,
       page: deps.page,
       perPage: deps.perPage,
@@ -87,12 +90,12 @@ function CareersPage() {
 }
 
 function CareersPageContent() {
-  const { contractType, sortBy, sortDir, query, page, perPage } = useSearch({
+  const { contractType, sortBy, sortDir, expiration, query, page, perPage } = useSearch({
     from: "/careers/offers/",
   });
   const navigate = useNavigate({ from: "/careers/offers/" });
 
-  const { offers, meta, isLoading: storeLoading, } = useJobOffersStore({ contractType, sortBy, sortDir, query, page, perPage });
+  const { offers, meta, isLoading: storeLoading, } = useJobOffersStore({ contractType, sortBy, sortDir, expiration, query, page, perPage });
 
   const [isLoading, setIsLoading] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -107,7 +110,7 @@ function CareersPageContent() {
     setIsLoading(true);
     const timer = setTimeout(() => setIsLoading(false), 400);
     return () => clearTimeout(timer);
-  }, [contractType, sortBy, sortDir, query, page, perPage]);
+  }, [contractType, sortBy, sortDir, expiration, query, page, perPage]);
 
   useEffect(() => {
     if (filtersOpen) {
@@ -132,14 +135,19 @@ function CareersPageContent() {
     updateSearch({ sortBy: s, sortDir: "desc" });
   };
 
-  const activeFilterCount = (contractType !== "Tout" ? 1 : 0) + (sortBy !== "default" ? 1 : 0);
+  const activeFilterCount =
+    (contractType !== "Tout" ? 1 : 0) +
+    (expiration !== "current" ? 1 : 0) +
+    (sortBy !== "default" ? 1 : 0);
 
   const filtersPanel = (
     <CareersHomeFilters
       contractType={contractType as "Tout" | JobContractType}
+      expiration={expiration}
       sortBy={sortBy as CareerSortOption}
       sortDir={sortDir as CareerSortDirection}
       onContractTypeChange={(c) => updateSearch({ contractType: c })}
+      onExpirationChange={(value) => updateSearch({ expiration: value })}
       onSortChange={handleSortChange}
       onSortDirChange={(d) => updateSearch({ sortDir: d })}
     />

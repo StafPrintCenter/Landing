@@ -7,6 +7,7 @@ export interface BaseFetchParams {
   category?: string;
   contractType?: string;
   status?: string;
+  expiration?: "current" | "expired" | "all";
   query?: string;
   sortBy?: string;
   sortDir?: string;
@@ -56,6 +57,7 @@ export function createResourceStore<T>({
       queryParams.append("status", params.status);
     }
 
+    if (params.expiration) queryParams.append("expiration", params.expiration);
     if (params.query) queryParams.append("query", params.query);
     if (params.sortBy) queryParams.append("sortBy", params.sortBy);
     if (params.sortDir) queryParams.append("sortDir", params.sortDir);

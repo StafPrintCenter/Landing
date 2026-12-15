@@ -68,6 +68,8 @@ export type APIJobOffer = {
   salaryMin: number | null;
   salaryMax: number | null;
   expiresAt: string;
+  isExpired?: boolean;
+  canApply?: boolean;
   createdAt?: string;
 };
 
@@ -139,8 +141,16 @@ export type APIJobApplication = {
   updatedAt: string;
 };
 
-export function isJobOfferExpired(offer: Pick<APIJobOffer, "expiresAt">): boolean {
-  return new Date(offer.expiresAt) < new Date();
+export function isJobOfferExpired(
+  offer: Pick<APIJobOffer, "expiresAt" | "isExpired">,
+): boolean {
+  return offer.isExpired ?? new Date(offer.expiresAt) < new Date();
+}
+
+export function canApplyToJobOffer(
+  offer: Pick<APIJobOffer, "expiresAt" | "isExpired" | "canApply">,
+): boolean {
+  return offer.canApply ?? !isJobOfferExpired(offer);
 }
 
 export function formatSalaryRange(min: number | null, max: number | null): string | null {

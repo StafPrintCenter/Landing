@@ -21,18 +21,22 @@ const DIRECTION_LABELS: Record<CareerSortOption, { asc: string; desc: string }> 
 
 interface CareersFiltersProps {
   contractType: "Tout" | JobContractType;
+  expiration: "current" | "expired" | "all";
   sortBy: CareerSortOption;
   sortDir: CareerSortDirection;
   onContractTypeChange: (c: "Tout" | JobContractType) => void;
+  onExpirationChange: (expiration: "current" | "expired" | "all") => void;
   onSortChange: (s: CareerSortOption) => void;
   onSortDirChange: (d: CareerSortDirection) => void;
 }
 
 export function CareersHomeFilters({
   contractType,
+  expiration,
   sortBy,
   sortDir,
   onContractTypeChange,
+  onExpirationChange,
   onSortChange,
   onSortDirChange,
 }: CareersFiltersProps) {
@@ -64,8 +68,21 @@ export function CareersHomeFilters({
           ))}
         </div>
 
-        {/* Tri */}
-        <div className="flex items-center gap-2 self-start lg:self-auto">
+        <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
+          <label className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span>Expiration</span>
+            <select
+              value={expiration}
+              onChange={(e) => onExpirationChange(e.target.value as "current" | "expired" | "all")}
+              className="rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground focus:border-primary focus:outline-none cursor-pointer"
+            >
+              <option value="current">En cours</option>
+              <option value="expired">Expirées</option>
+              <option value="all">Toutes</option>
+            </select>
+          </label>
+
+          {/* Tri */}
           <SlidersHorizontal size={16} className="shrink-0 text-muted-foreground" />
 
           <select

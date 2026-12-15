@@ -5,6 +5,7 @@ import {
   JOB_WORK_MODE_LABELS,
   JOB_EDUCATION_LEVEL_LABELS,
   formatSalaryRange,
+  canApplyToJobOffer,
   isJobOfferExpired,
   type APIJobOffer,
   type JobEducationLevel,
@@ -20,6 +21,7 @@ interface JobOfferDetailSidebarProps {
 
 export function JobOfferDetailSidebar({ offer }: JobOfferDetailSidebarProps) {
   const expired = isJobOfferExpired(offer);
+  const canApply = canApplyToJobOffer(offer);
   const salary = formatSalaryRange(offer.salaryMin, offer.salaryMax);
 
   const workModeLabel = JOB_WORK_MODE_LABELS[offer.workMode] ?? offer.workMode;
@@ -142,9 +144,11 @@ export function JobOfferDetailSidebar({ offer }: JobOfferDetailSidebarProps) {
 
         {/* Actions */}
         <div className="flex flex-col gap-2.5">
-          {expired ? (
+          {!canApply ? (
             <div className="rounded-xl bg-destructive/10 p-3.5 text-center text-xs font-semibold text-destructive">
-              Cette offre est clôturée et n'accepte plus de candidatures.
+              {expired
+                ? "Cette offre est clôturée et n'accepte plus de candidatures."
+                : "Cette offre n'accepte plus de candidatures."}
             </div>
           ) : (
             <Link

@@ -4,7 +4,7 @@ import { SITE } from "@/data/site";
 import { fetchJobOfferBySlug } from "@/stores/useJobsStore";
 import { ApplyForm, ApplySidebar } from "@/components/pages/careers/offers/apply";
 import { JobOfferNotFoundState } from "@/components/pages/careers/offers/detail";
-import { isJobOfferExpired, type APIJobOffer } from "@/data/jobs";
+import { canApplyToJobOffer, isJobOfferExpired, type APIJobOffer } from "@/data/jobs";
 
 export const Route = createFileRoute("/careers/offers/$slug/apply")({
   loader: async ({ params }) => {
@@ -33,6 +33,7 @@ export const Route = createFileRoute("/careers/offers/$slug/apply")({
 function ApplyPage() {
   const { offer } = Route.useLoaderData() as { offer: APIJobOffer };
   const expired = isJobOfferExpired(offer);
+  const canApply = canApplyToJobOffer(offer);
 
   return (
     <SiteShell>
@@ -44,9 +45,11 @@ function ApplyPage() {
 
             {/* Contenu DROITE (Formulaire) */}
             <main className="lg:col-span-8">
-              {expired ? (
+              {!canApply ? (
                 <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-8 text-center text-sm font-medium text-destructive">
-                  Cette offre est clôturée et n'accepte plus de nouvelles candidatures.
+                  {expired
+                    ? "Cette offre est clôturée et n'accepte plus de nouvelles candidatures."
+                    : "Cette offre n'accepte plus de nouvelles candidatures."}
                 </div>
               ) : (
                 <ApplyForm offer={offer} />
