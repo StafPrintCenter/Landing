@@ -30,16 +30,6 @@
   if (isInternalVisit()) return;
   if (location.hostname !== "stafprint.com" && location.hostname !== "www.stafprint.com") return;
 
-  function getPreferences() {
-    try {
-      var saved = localStorage.getItem("spc_cookie_consent_v4");
-      if (saved) return JSON.parse(saved);
-      var legacy = localStorage.getItem("spc_cookie_consent_v3");
-      if (legacy === "accepted") return { metaPixel: true };
-    } catch {}
-    return null;
-  }
-
   function loadPixel() {
     if (window.fbq) {
       window.fbq("consent", "grant");
@@ -70,15 +60,5 @@
     fbq("track", "PageView");
   }
 
-  function updatePixelConsent() {
-    var preferences = getPreferences();
-    if (preferences && preferences.metaPixel === true) {
-      loadPixel();
-    } else if (window.fbq) {
-      window.fbq("consent", "revoke");
-    }
-  }
-
-  updatePixelConsent();
-  window.addEventListener("spc:cookie-preferences-updated", updatePixelConsent);
+  loadPixel();
 })();

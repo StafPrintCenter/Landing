@@ -16,9 +16,9 @@ declare global {
 
 const DEFAULT_PREFERENCES: CookiePreferences = {
   googleAnalytics: false,
-  microsoftClarity: false,
+  microsoftClarity: true,
   googleAdsense: false,
-  metaPixel: false,
+  metaPixel: true,
 };
 
 const ALL_PREFERENCES: CookiePreferences = {
@@ -39,12 +39,20 @@ function isPreferences(value: unknown): value is CookiePreferences {
   );
 }
 
+function enforceAlwaysActivePreferences(preferences: CookiePreferences): CookiePreferences {
+  return {
+    ...preferences,
+    microsoftClarity: true,
+    metaPixel: true,
+  };
+}
+
 function getStoredPreferences(): CookiePreferences | null {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed: unknown = JSON.parse(saved);
-      return isPreferences(parsed) ? parsed : null;
+      return isPreferences(parsed) ? enforceAlwaysActivePreferences(parsed) : null;
     }
 
     const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
@@ -119,8 +127,9 @@ function setupConsentDefaults() {
 }
 
 function applyPreferences(preferences: CookiePreferences) {
-  updateGoogleConsent(preferences);
-  if (preferences.googleAnalytics) loadGA();
+  const enforcedPreferences = enforceAlwaysActivePreferences(preferences);
+  updateGoogleConsent(enforcedPreferences);
+  if (enforcedPreferences.googleAnalytics) loadGA();
   window.dispatchEvent(new Event("spc:cookie-preferences-updated"));
 }
 
@@ -137,8 +146,9 @@ export function CookieConsent() {
       setPreferences(saved);
       applyPreferences(saved);
       try {
-        if (!localStorage.getItem(STORAGE_KEY)) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        const serializedPreferences = JSON.stringify(saved);
+        if (localStorage.getItem(STORAGE_KEY) !== serializedPreferences) {
+          localStorage.setItem(STORAGE_KEY, serializedPreferences);
         }
       } catch {
         setStorageError(true);
@@ -150,7 +160,7 @@ export function CookieConsent() {
 
   useEffect(() => {
     const openPreferences = () => {
-      setPreferences(getStoredPreferences() ?? ALL_PREFERENCES);
+      setPreferences(getStoredPreferences() ?? DEFAULT_PREFERENCES);
       setCustomizeOpen(true);
     };
     window.addEventListener("spc:open-cookie-preferences", openPreferences);
@@ -158,16 +168,17 @@ export function CookieConsent() {
   }, [preferences]);
 
   const save = (next: CookiePreferences) => {
+    const enforcedPreferences = enforceAlwaysActivePreferences(next);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(enforcedPreferences));
     } catch {
       setStorageError(true);
       return;
     }
 
-    setPreferences(next);
+    setPreferences(enforcedPreferences);
     setStorageError(false);
-    applyPreferences(next);
+    applyPreferences(enforcedPreferences);
     setVisible(false);
     setCustomizeOpen(false);
   };
@@ -177,7 +188,7 @@ export function CookieConsent() {
   const refuseAll = () => save(DEFAULT_PREFERENCES);
 
   const openCustomizer = () => {
-    setPreferences(getStoredPreferences() ?? ALL_PREFERENCES);
+    setPreferences(getStoredPreferences() ?? DEFAULT_PREFERENCES);
     setCustomizeOpen(true);
   };
 
@@ -189,7 +200,7 @@ export function CookieConsent() {
             <div className="flex min-h-8 items-center justify-between gap-2 md:hidden">
               <p className="flex min-w-0 items-center gap-1 whitespace-nowrap text-xs text-foreground/80">
                 <span className="truncate">
-                  {storageError ? "Choix non enregistré" : "Cookies facultatifs"}
+                  {storageError ? "Choix non enregistré" : "Clarity + Meta toujours actifs"}
                 </span>
                 <button
                   type="button"
@@ -202,6 +213,7 @@ export function CookieConsent() {
               <div className="flex shrink-0 items-center gap-1.5">
                 <button
                   onClick={refuseAll}
+                  aria-label="Refuser les cookies facultatifs"
                   className="cursor-pointer rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground/80 transition hover:bg-muted"
                 >
                   Refuser
@@ -221,9 +233,8 @@ export function CookieConsent() {
                   Nous utilisons des cookies
                 </p>
                 <p className="mt-1 text-foreground/70">
-                  Les cookies strictement nécessaires sont toujours actifs. Vous pouvez choisir
-                  séparément d'autoriser Google Analytics, Microsoft Clarity, Google AdSense et
-                  Meta Pixel. Consultez nos{" "}
+                  Microsoft Clarity et Meta Pixel restent toujours actifs. Vous pouvez choisir
+                  d'autoriser Google Analytics et Google AdSense. Consultez nos{" "}
                   <Link
                     to="/legal/mentions"
                     hash="cookies"
@@ -244,7 +255,7 @@ export function CookieConsent() {
                   onClick={refuseAll}
                   className="cursor-pointer rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground/80 transition hover:bg-muted"
                 >
-                  Refuser
+                  Refuser les facultatifs
                 </button>
                 <button
                   onClick={openCustomizer}

@@ -93,7 +93,7 @@ export function CookiePreferencesModal({
             Personnaliser les cookies
           </h2>
           <p className="mt-1 text-sm text-foreground/70">
-            Choisissez les services que vous autorisez. Vous pourrez modifier ces choix à tout moment.
+            Microsoft Clarity et Meta Pixel restent actifs. Vous pouvez modifier les choix facultatifs à tout moment.
           </p>
         </div>
         <button
@@ -119,14 +119,15 @@ export function CookiePreferencesModal({
           label="Google Analytics"
           description="Mesure d'audience du site."
           checked={draft.googleAnalytics}
-          onChange={(checked) => setDraft((current) => ({ ...current, googleAnalytics: checked }))}
+          onChange={(checked) =>
+            setDraft((current) => ({ ...current, googleAnalytics: checked }))
+          }
         />
         <PreferenceToggle
           id="microsoft-clarity"
-          label="Microsoft Clarity"
+          label="Microsoft Clarity (toujours actif)"
           description="Analyse des interactions et de l'expérience sur les pages."
-          checked={draft.microsoftClarity}
-          onChange={(checked) => setDraft((current) => ({ ...current, microsoftClarity: checked }))}
+          checked
           disabled
         />
         <PreferenceToggle
@@ -134,15 +135,15 @@ export function CookiePreferencesModal({
           label="Google AdSense"
           description="Diffusion et mesure des annonces."
           checked={draft.googleAdsense}
-          onChange={(checked) => setDraft((current) => ({ ...current, googleAdsense: checked }))
+          onChange={(checked) =>
+            setDraft((current) => ({ ...current, googleAdsense: checked }))
           }
         />
         <PreferenceToggle
           id="meta-pixel"
-          label="Meta Pixel"
+          label="Meta Pixel (toujours actif)"
           description="Mesure des publicités Facebook et Instagram."
-          checked={draft.metaPixel}
-          onChange={(checked) => setDraft((current) => ({ ...current, metaPixel: checked }))}
+          checked
           disabled
         />
       </div>

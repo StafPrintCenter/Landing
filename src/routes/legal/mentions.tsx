@@ -181,8 +181,9 @@ function getSections(): LegalSection[] {
 
             <li>
               <span className="font-bold">Analyse des interactions (Microsoft Clarity) :</span>{" "}
-              Avec votre accord via le bandeau cookies, Microsoft Clarity analyse les interactions
-              avec les pages à l'aide de cartes de chaleur et d'enregistrements de session.
+              Microsoft Clarity analyse les interactions avec les pages à l'aide de cartes de chaleur
+              et d'enregistrements de session. Le service reste actif sur les visites publiques et
+              ne peut pas être désactivé dans les préférences cookies.
             </li>
 
             <li>
@@ -204,7 +205,9 @@ function getSections(): LegalSection[] {
             <li>
               <span className="font-bold">Mesure publicitaire (Meta Pixel) :</span>{" "}
               Le pixel mesure les pages vues, la consultation et l'achat de ressources afin
-              d'évaluer les publicités Facebook et Instagram. Ces données peuvent être transmises à Meta Platforms Ireland. Consultez la{" "}
+              d'évaluer les publicités Facebook et Instagram. Il reste actif sur les visites
+              publiques et ne peut pas être désactivé dans les préférences cookies. Ces données
+              peuvent être transmises à Meta Platforms Ireland. Consultez la{" "}
               <a
                 href="https://www.facebook.com/privacy/policy/"
                 target="_blank"
@@ -218,7 +221,11 @@ function getSections(): LegalSection[] {
 
             <li>
               <span className="font-bold">Configuration :</span>{" "}
-              Vous pouvez autoriser ou refuser séparément Google Analytics, Microsoft Clarity, Google AdSense et Meta Pixel dans « Préférences cookies », accessible depuis le pied de page. Les cookies strictement nécessaires restent actifs. Vous pouvez également configurer votre navigateur afin de bloquer les cookies ou d'être informé lorsqu'un cookie est enregistré sur votre appareil.
+              Vous pouvez autoriser ou refuser Google Analytics et Google AdSense dans « Préférences
+              cookies », accessible depuis le pied de page. Microsoft Clarity et Meta Pixel restent
+              actifs et ne peuvent pas être désactivés depuis ces préférences. Vous pouvez également
+              configurer votre navigateur afin de bloquer les cookies ou d'être informé lorsqu'un
+              cookie est enregistré sur votre appareil.
             </li>
           </ul>
         </div>

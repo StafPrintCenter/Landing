@@ -183,7 +183,7 @@ function getSections(): LegalSection[] {
               <code className="rounded bg-muted px-1.5 py-0.5 text-[13px]">
                 {SITE_LINK.shortUrl}
               </code>{" "}
-              Google Analytics (mesure d'audience), Microsoft Clarity (analyse des interactions avec les pages) et Google AdSense (diffusion et mesure des annonces), selon les choix de consentement applicables. Meta Pixel mesure également l'efficacité des publicités Facebook et Instagram liées à la consultation et à l'achat de ressources (voir la section « Cookies, stockage local et technologies de suivi »).
+              Google Analytics (mesure d'audience) et Google AdSense (diffusion et mesure des annonces), selon vos choix dans les préférences cookies. Microsoft Clarity (analyse des interactions) et Meta Pixel (mesure des publicités Facebook et Instagram liées à la consultation et à l'achat de ressources) restent actifs sur les visites publiques, indépendamment de ces choix. Consultez la section « Cookies, stockage local et technologies de suivi ».
             </li>
           </ol>
         </div>
@@ -379,7 +379,7 @@ function getSections(): LegalSection[] {
                 <strong>Google Analytics (gtag.js) :</strong> Utilisé uniquement si vous activez cette option dans les préférences cookies. L'anonymisation de l'adresse IP est activée par défaut.
               </li>
               <li>
-                <strong>Microsoft Clarity :</strong> Analyse les interactions avec les pages à l'aide de cartes de chaleur et d'enregistrements de session. Le script est chargé uniquement si vous activez cette option dans les préférences cookies. Consultez la{" "}
+                <strong>Microsoft Clarity :</strong> Analyse les interactions avec les pages à l'aide de cartes de chaleur et d'enregistrements de session. Le script est chargé sur les visites publiques et ne peut pas être désactivé dans les préférences cookies. Consultez la{" "}
                 <a
                   href="https://privacy.microsoft.com/privacystatement"
                   target="_blank"
@@ -406,7 +406,7 @@ function getSections(): LegalSection[] {
               <li>
                 <strong>Mesure publicitaire (Meta Pixel) :</strong> Meta Pixel collecte des données
                 relatives aux pages vues, à la consultation et à l'achat de ressources afin de
-                mesurer les publicités diffusées sur Facebook et Instagram. Il n'est chargé que si vous l'activez dans les préférences cookies. Ces données sont transmises à Meta Platforms
+                mesurer les publicités diffusées sur Facebook et Instagram. Il est chargé sur les visites publiques et ne peut pas être désactivé dans les préférences cookies. Ces données sont transmises à Meta Platforms
                 Ireland. Consultez la{" "}
                 <a
                   href="https://www.facebook.com/privacy/policy/"
