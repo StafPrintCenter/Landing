@@ -28,7 +28,7 @@ export const Route = createFileRoute("/ressources/$slug/look")({
         { title },
         { name: "robots", content: "noindex" },
       ],
-      links: [{ rel: "canonical", href: buildShareUrl(`/tools/ressources/${params.slug}/look`) }],
+      links: [{ rel: "canonical", href: buildShareUrl(`/ressources/${params.slug}/look`) }],
     };
   },
   component: ResourcePaymentLookPage,

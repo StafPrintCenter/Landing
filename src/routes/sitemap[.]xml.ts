@@ -43,7 +43,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/articles", lastmod: TODAY, changefreq: "weekly", priority: "0.8" },
           { path: "/faqs", lastmod: TODAY, changefreq: "weekly", priority: "0.7" },
           { path: "/careers/offers", lastmod: TODAY, changefreq: "weekly", priority: "0.7" },
-          { path: "/tools/ressources", lastmod: TODAY, changefreq: "weekly", priority: "0.8" },
+          { path: "/ressources", lastmod: TODAY, changefreq: "weekly", priority: "0.8" },
           { path: "/tools/appointment", lastmod: TODAY, changefreq: "yearly", priority: "0.2" },
           { path: "/tools/ecosystem", lastmod: TODAY, changefreq: "weekly", priority: "0.6" },
           { path: "/legal/mentions", lastmod: TODAY, changefreq: "weekly", priority: "0.2" },
@@ -106,7 +106,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           // Ressources
           for (const r of resourcesRes.data) {
             entries.push({
-              path: `/tools/ressources/${r.slug}`,
+              path: `/ressources/${r.slug}`,
               lastmod: formatDate(r.updatedAt),
               changefreq: "weekly",
               priority: "0.7",

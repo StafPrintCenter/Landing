@@ -106,9 +106,9 @@ export const Route = createFileRoute("/ressources/")({
         property: "og:description",
         content: "Des ressources pratiques pour préparer vos projets d'impression et de design.",
       },
-      { property: "og:url", content: buildShareUrl("/tools/ressources") },
+      { property: "og:url", content: buildShareUrl("/ressources") },
     ],
-    links: [{ rel: "canonical", href: buildShareUrl("/tools/ressources") }],
+    links: [{ rel: "canonical", href: buildShareUrl("/ressources") }],
   }),
   component: ResourcesPage,
 });
@@ -124,9 +124,9 @@ function ResourcesPage() {
 
 function ResourcesPageContent({ selectedFaqIds }: { selectedFaqIds: string[] }) {
   const { category, price, sortBy, sortDir, query, page, perPage } = useSearch({
-    from: "/tools/ressources/",
+    from: "/ressources/",
   });
-  const navigate = useNavigate({ from: "/tools/ressources/" });
+  const navigate = useNavigate({ from: "/ressources/" });
 
   const {
     resources,
