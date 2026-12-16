@@ -9,11 +9,12 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/tools/ressources/$slug/look")({
   validateSearch: searchSchema,
-  loader: ({ params, search }) => {
+  loaderDeps: ({ search }) => ({ search }),
+  loader: ({ params, deps }) => {
     throw redirect({
       to: "/ressources/$slug/look",
       params,
-      search,
+      search: deps.search,
     });
   },
 });
