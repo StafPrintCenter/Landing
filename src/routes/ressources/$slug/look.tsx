@@ -1,6 +1,10 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { z } from "zod";
-import { ResourceDetailError, ResourceDetailNotFound, ResourceDetailSkeleton } from "@/components/pages/resources/detail";
+import {
+  ResourceDetailError,
+  ResourceDetailNotFound,
+  ResourceDetailSkeleton,
+} from "@/components/pages/resources/detail";
 import { PaymentLook } from "@/components/pages/resources/look";
 import { fetchResourceBySlug } from "@/stores/useResourcesStore";
 import { SITE } from "@/data/site";
@@ -22,12 +26,11 @@ export const Route = createFileRoute("/ressources/$slug/look")({
   },
   head: ({ loaderData, params }) => {
     const resource = loaderData?.resource;
-    const title = resource ? `Paiement - ${resource.title} - ${SITE.name}` : `Paiement ressource - ${SITE.name}`;
+    const title = resource
+      ? `Paiement - ${resource.title} - ${SITE.name}`
+      : `Paiement ressource - ${SITE.name}`;
     return {
-      meta: [
-        { title },
-        { name: "robots", content: "noindex" },
-      ],
+      meta: [{ title }, { name: "robots", content: "noindex" }],
       links: [{ rel: "canonical", href: buildShareUrl(`/ressources/${params.slug}/look`) }],
     };
   },

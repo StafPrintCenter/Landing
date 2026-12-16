@@ -23,7 +23,9 @@ export const Route = createFileRoute("/ressources/$slug/")({
   },
   head: ({ loaderData, params }) => {
     const resource = loaderData?.resource;
-    const title = resource ? `${resource.title} - Ressources ${SITE.name}` : `Ressource ${SITE.name}`;
+    const title = resource
+      ? `${resource.title} - Ressources ${SITE.name}`
+      : `Ressource ${SITE.name}`;
     const description = resource?.short ?? "";
     const url = `/ressources/${params.slug}`;
 
