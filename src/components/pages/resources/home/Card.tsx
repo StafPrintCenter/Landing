@@ -9,7 +9,7 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
 
   return (
     <Link
-      to="/tools/ressources/$slug"
+      to="/ressources/$slug"
       params={{ slug: resource.slug }}
       preload="intent"
       className="group block rounded-2xl transition duration-200 active:scale-[0.99] active:opacity-80 data-[transitioning=transitioning]:pointer-events-none data-[transitioning=transitioning]:opacity-70"

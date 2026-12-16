@@ -42,7 +42,7 @@ export function ResourcesPreview() {
             </h2>
           </Reveal>
           <Link
-            to="/tools/ressources"
+            to="/ressources"
             className="hidden items-center gap-2 text-sm font-semibold text-primary hover:underline md:inline-flex"
           >
             Toutes les ressources <ArrowRight size={16} />
@@ -59,7 +59,7 @@ export function ResourcesPreview() {
 
         <div className="mt-8 text-center md:hidden">
           <Link
-            to="/tools/ressources"
+            to="/ressources"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
           >
             Voir toutes les ressources <ArrowRight size={16} />

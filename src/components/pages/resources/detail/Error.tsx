@@ -19,7 +19,7 @@ export function ResourceDetailError({ error, reset }: ResourceDetailErrorProps) 
           <button type="button" onClick={reset} className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">
             <RefreshCw size={15} /> Réessayer
           </button>
-          <Link to="/tools/ressources" className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold">
+          <Link to="/ressources" className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold">
             <ArrowLeft size={15} /> Ressources
           </Link>
         </div>

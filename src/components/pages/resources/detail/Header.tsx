@@ -83,7 +83,7 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
   const formattedPrice = formatResourcePrice(resource.price);
   const purchaseLabel = `Acheter · ${formattedPrice}`;
   const purchaseAriaLabel = `Acheter cette ressource · ${formattedPrice}`;
-  const shareUrl = buildShareUrl(`/tools/ressources/${resource.slug}`);
+  const shareUrl = buildShareUrl(`/ressources/${resource.slug}`);
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-secondary text-secondary-foreground">
@@ -93,7 +93,7 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
         <div className="mb-8 flex items-center justify-between gap-4">
           {isAdSession === false ? (
             <Link
-              to="/tools/ressources"
+              to="/ressources"
               className="inline-flex items-center gap-2 text-sm font-medium text-secondary-foreground/70 transition hover:text-accent"
             >
               <ArrowLeft size={14} /> Toutes les ressources

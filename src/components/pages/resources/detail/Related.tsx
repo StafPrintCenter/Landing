@@ -26,7 +26,7 @@ export function ResourceDetailRelated({ resource }: { resource: APIResource }) {
             <p className="text-sm font-semibold uppercase tracking-widest text-primary">Dans la même catégorie</p>
             <h2 className="mt-2 font-display text-3xl font-bold">À explorer aussi.</h2>
           </div>
-          <Link to="/tools/ressources" className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary hover:underline">
+          <Link to="/ressources" className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary hover:underline">
             Toute la bibliothèque <ArrowRight size={15} />
           </Link>
         </div>
@@ -36,7 +36,7 @@ export function ResourceDetailRelated({ resource }: { resource: APIResource }) {
             return (
               <Link
                 key={item.slug}
-                to="/tools/ressources/$slug"
+                to="/ressources/$slug"
                 params={{ slug: item.slug }}
                 className="group flex cursor-pointer items-start gap-4 rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
               >

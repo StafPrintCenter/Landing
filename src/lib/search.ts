@@ -22,7 +22,7 @@ export type SearchItem = {
   | "/services/$slug"
   | "/faqs"
   | "/careers/offers/$slug"
-  | "/tools/ressources/$slug"
+  | "/ressources/$slug"
   | "/tools/ecosystem";
   keywords: string;
   projectId?: string;
@@ -123,9 +123,9 @@ export function mapPublicSearchResult(result: PublicSearchApiResult): SearchItem
         type: "resource",
         title: result.title,
         description: result.description,
-        url: `/tools/ressources/${identifier}`,
+        url: `/ressources/${identifier}`,
         params: { slug: identifier },
-        routePattern: "/tools/ressources/$slug",
+        routePattern: "/ressources/$slug",
         keywords: `${result.title} ${result.description}`,
       };
     case "ecosystem_site":

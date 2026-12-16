@@ -64,7 +64,7 @@ function ActivityCard({
               <span className="w-4 shrink-0 text-xs text-muted-foreground">{index + 1}.</span>
               <div className="min-w-0 flex-1">
                 <Link
-                  to="/tools/ressources/$slug"
+                  to="/ressources/$slug"
                   params={{ slug: resource.slug }}
                   title={resource.name}
                   className="block truncate text-foreground transition-colors hover:text-primary"

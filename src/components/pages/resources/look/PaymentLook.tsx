@@ -314,7 +314,7 @@ export function PaymentLook({
     <SiteShell>
       <section className="container-x py-12 md:py-16">
         <Link
-          to="/tools/ressources/$slug"
+          to="/ressources/$slug"
           params={{ slug: resource.slug }}
           className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition hover:text-primary"
         >

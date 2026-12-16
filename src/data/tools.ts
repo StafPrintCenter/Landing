@@ -57,7 +57,7 @@ export const AVAILABLE_TOOLS: AvailableTool[] = [
   },
   {
     id: "ressources",
-    to: "/tools/ressources",
+    to: "/ressources",
     icon: Download,
     title: "Ressources & templates",
     desc: "Bibliothèque de ressources gratuites et premium avec fiches détaillées.",

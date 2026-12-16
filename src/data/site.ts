@@ -50,7 +50,7 @@ export const FOOTER_ACTION_LINKS = [
   { label: "S'inscrire à la newsletter", to: "/tools/newsletter", icon: Mail },
   { label: "Prendre un rendez-vous", to: "/tools/appointment", icon: Calendar },
   { label: "L'écosystème", to: "/tools/ecosystem", icon: Network },
-  { label: "Ressources", to: "/tools/ressources", icon: Download },
+  { label: "Ressources", to: "/ressources", icon: Download },
   { label: "Vérifier un certificat", to: "/verify-certificate", icon: BadgeCheck },
 ] as const;
 
