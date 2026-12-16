@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
-import { ResourceHomeCard } from "@/components/pages/tools/resources/home/Card";
+import { ResourceHomeCard } from "@/components/pages/resources/home/Card";
 import { ResourcesSkeleton } from "@/components/skeleton/HomeResources";
 import { useResourcesStore } from "@/stores/useResourcesStore";
 

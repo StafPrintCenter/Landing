@@ -8,7 +8,7 @@ import {
   ResourceDetailRelated,
   ResourceDetailSections,
   ResourceDetailSkeleton,
-} from "@/components/pages/tools/resources/detail";
+} from "@/components/pages/resources/detail";
 import { fetchResourceBySlug } from "@/stores/useResourcesStore";
 import { SITE } from "@/data/site";
 import { buildShareUrl } from "@/lib/share/build-share-url";

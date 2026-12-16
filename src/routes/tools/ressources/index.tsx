@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { zodValidator } from "@tanstack/zod-adapter";
-import { ResourceStatsModal } from "@/components/pages/tools/resources/home/ResourceStatsModal";
+import { ResourceStatsModal } from "@/components/pages/resources/home/ResourceStatsModal";
 import { shuffleFaqs } from "@/data/faqs";
 import { Pagination, paginate } from "@/components/site/Pagination";
 import { SiteShell } from "@/components/site/SiteShell";
@@ -30,7 +30,7 @@ import {
   type ResourcePriceFilter,
   type ResourceSortDirection,
   type ResourceSortOption,
-} from "@/components/pages/tools/resources/home";
+} from "@/components/pages/resources/home";
 import { SITE } from "@/data/site";
 
 const resourceSearchSchema = z.object({

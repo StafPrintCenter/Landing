@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { z } from "zod";
-import { ResourceDetailError, ResourceDetailNotFound, ResourceDetailSkeleton } from "@/components/pages/tools/resources/detail";
-import { PaymentLook } from "@/components/pages/tools/resources/look";
+import { ResourceDetailError, ResourceDetailNotFound, ResourceDetailSkeleton } from "@/components/pages/resources/detail";
+import { PaymentLook } from "@/components/pages/resources/look";
 import { fetchResourceBySlug } from "@/stores/useResourcesStore";
 import { SITE } from "@/data/site";
 import { buildShareUrl } from "@/lib/share/build-share-url";
