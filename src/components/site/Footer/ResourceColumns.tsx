@@ -130,7 +130,7 @@ export function FooterResourceColumns({
             ))}
           {!isLoadingEcosystems && hasMoreEcosystems && (
             <li>
-              <Link to="/tools/ecosystem" className="text-accent hover:underline">
+              <Link to="/ecosystem" className="text-accent hover:underline">
                 Voir tout ...
               </Link>
             </li>

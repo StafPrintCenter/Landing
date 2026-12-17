@@ -23,7 +23,7 @@ export type SearchItem = {
   | "/faqs"
   | "/careers/offers/$slug"
   | "/ressources/$slug"
-  | "/tools/ecosystem";
+  | "/ecosystem";
   keywords: string;
   projectId?: string;
   faqId?: string;
@@ -134,8 +134,8 @@ export function mapPublicSearchResult(result: PublicSearchApiResult): SearchItem
         type: "site",
         title: result.title,
         description: result.description,
-        url: `/tools/ecosystem?query=${encodeURIComponent(result.title)}`,
-        routePattern: "/tools/ecosystem",
+        url: `/ecosystem?query=${encodeURIComponent(result.title)}`,
+        routePattern: "/ecosystem",
         keywords: `${result.title} ${result.description}`,
       };
     default:

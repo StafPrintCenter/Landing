@@ -17,7 +17,7 @@ export interface AvailableTool extends ToolBase {
 export const AVAILABLE_TOOLS: AvailableTool[] = [
   {
     id: "appointment",
-    to: "/tools/appointment",
+    to: "/appointment",
     icon: CalendarDays,
     title: "Prendre rendez-vous",
     desc: "Choisissez un créneau disponible et réservez votre passage en atelier ou en ligne en quelques clics.",
@@ -33,7 +33,7 @@ export const AVAILABLE_TOOLS: AvailableTool[] = [
   },
   {
     id: "newsletter",
-    to: "/tools/newsletter",
+    to: "/newsletter",
     icon: Newspaper,
     title: "Newsletter",
     desc: "Recevez nos actualités, conseils et offres selon vos centres d'intérêt.",
@@ -65,7 +65,7 @@ export const AVAILABLE_TOOLS: AvailableTool[] = [
   },
   {
     id: "ecosystem",
-    to: "/tools/ecosystem",
+    to: "/ecosystem",
     icon: Network,
     title: "Notre écosystème",
     desc: "Découvrez tous nos sites et plateformes : espaces formateur, apprenant, documentation et outils internes.",

@@ -21,9 +21,9 @@ export const Route = createFileRoute("/appointment")({
       },
       { property: "og:title", content: `Prendre rendez-vous | ${SITE.name}` },
       { property: "og:description", content: "Réservez facilement un créneau en ligne ou en présentiel." },
-      { property: "og:url", content: buildShareUrl("/tools/appointment") },
+      { property: "og:url", content: buildShareUrl("/appointment") },
     ],
-    links: [{ rel: "canonical", href: buildShareUrl("/tools/appointment") }],
+    links: [{ rel: "canonical", href: buildShareUrl("/appointment") }],
   }),
   component: RendezVousPage,
 });

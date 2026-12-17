@@ -36,7 +36,7 @@ export function ToolsSection() {
       {open && (
         <div className="space-y-2 animate-in fade-in slide-in-from-top-1 duration-200">
           <Link
-            to="/tools/appointment"
+            to="/appointment"
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-muted px-3 py-2 text-xs font-medium hover:bg-muted/70 cursor-pointer transition"
           >
             <CalendarCheck size={14} />
