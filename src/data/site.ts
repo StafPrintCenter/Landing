@@ -20,9 +20,9 @@ export const SITE = {
     tiktok: "https://www.tiktok.com/@stafprintcenter",
   },
   opinion: {
-    nb: "120+",
+    nb: "4",
     label: "avis clients",
-    stars: "4.9",
+    stars: "5.0",
   }
 };
 
