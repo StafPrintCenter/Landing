@@ -20,7 +20,7 @@ Elle s'articule autour des pages suivantes :
 - **FAQs** (`/faqs`) - Questions fréquentes.
 - **Offres d'emploi** (`/careers/offers`) - Offres d'emploi, candidatures et demandes de stage.
 - **Contact** (`/#contact`) - Formulaire de demande de devis avec sélection du service souhaité.
-- **Newsletter** (`/tools/newsletter`) - Inscription à la newsletter.
+- **Newsletter** (`/newsletter`) - Inscription à la newsletter.
 - **Mentions légales / Confidentialité / CGV** (`/legal/*`).
 
 ---

@@ -70,9 +70,9 @@ export const Route = createFileRoute("/ecosystem")({
       { title: `Notre écosystème | ${SITE.name}` },
       { name: "description", content: `Retrouvez l'ensemble des plateformes officielles de ${SITE.name} : site vitrine, outils, espaces de formation et communication.` },
       { property: "og:title", content: `Notre écosystème | ${SITE.name}` },
-      { property: "og:url", content: buildShareUrl("/tools/ecosystem") },
+      { property: "og:url", content: buildShareUrl("/ecosystem") },
     ],
-    links: [{ rel: "canonical", href: buildShareUrl("/tools/ecosystem") }],
+    links: [{ rel: "canonical", href: buildShareUrl("/ecosystem") }],
   }),
   component: EcosystemPage,
 });
@@ -87,8 +87,8 @@ function EcosystemPage() {
 }
 
 function EcosystemPageContent() {
-  const { category, status, sortBy, sortDir, query, page, perPage } = useSearch({ from: "/tools/ecosystem" });
-  const navigate = useNavigate({ from: "/tools/ecosystem" });
+  const { category, status, sortBy, sortDir, query, page, perPage } = useSearch({ from: "/ecosystem" });
+  const navigate = useNavigate({ from: "/ecosystem" });
 
   const { sites, meta, isLoading: storeLoading } = useEcosystemSitesStore({ category, status, sortBy, sortDir, query, page, perPage });
 
