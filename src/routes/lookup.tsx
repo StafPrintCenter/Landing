@@ -6,7 +6,7 @@ import { SITE } from "@/data/site";
 import { trackContactRequest } from "@/stores/useContactStore";
 import { CONTACT_STATUS_LABELS, CONTACT_STATUS_COLORS, type APIContactRequest } from "@/data/contact";
 
-export const Route = createFileRoute("/tools/lookup")({
+export const Route = createFileRoute("/lookup")({
   head: () => ({
     meta: [
       { title: `Suivre ma demande | ${SITE.name}` },

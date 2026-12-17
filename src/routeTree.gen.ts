@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as LookupRouteImport } from './routes/lookup'
 import { Route as EthiqueRouteImport } from './routes/ethique'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as AppointmentRouteImport } from './routes/appointment'
@@ -30,7 +31,6 @@ import { Route as FaqsIndexRouteImport } from './routes/faqs/index'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as VerifyCertificateNumberRouteImport } from './routes/verify-certificate/$number'
 import { Route as TrainingsIdRouteImport } from './routes/trainings/$id'
-import { Route as ToolsLookupRouteImport } from './routes/tools/lookup'
 import { Route as TestsDevisRouteImport } from './routes/tests/devis'
 import { Route as TestsCalendarRouteImport } from './routes/tests/calendar'
 import { Route as TestsAffiliationRouteImport } from './routes/tests/affiliation'
@@ -68,6 +68,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LookupRoute = LookupRouteImport.update({
+  id: '/lookup',
+  path: '/lookup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EthiqueRoute = EthiqueRouteImport.update({
@@ -158,11 +163,6 @@ const VerifyCertificateNumberRoute = VerifyCertificateNumberRouteImport.update({
 const TrainingsIdRoute = TrainingsIdRouteImport.update({
   id: '/trainings/$id',
   path: '/trainings/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ToolsLookupRoute = ToolsLookupRouteImport.update({
-  id: '/tools/lookup',
-  path: '/tools/lookup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestsDevisRoute = TestsDevisRouteImport.update({
@@ -288,6 +288,7 @@ export interface FileRoutesByFullPath {
   '/appointment': typeof AppointmentRoute
   '/ecosystem': typeof EcosystemRoute
   '/ethique': typeof EthiqueRoute
+  '/lookup': typeof LookupRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
@@ -304,7 +305,6 @@ export interface FileRoutesByFullPath {
   '/tests/affiliation': typeof TestsAffiliationRoute
   '/tests/calendar': typeof TestsCalendarRoute
   '/tests/devis': typeof TestsDevisRoute
-  '/tools/lookup': typeof ToolsLookupRoute
   '/trainings/$id': typeof TrainingsIdRoute
   '/verify-certificate/$number': typeof VerifyCertificateNumberRoute
   '/articles/': typeof ArticlesIndexRoute
@@ -335,6 +335,7 @@ export interface FileRoutesByTo {
   '/appointment': typeof AppointmentRoute
   '/ecosystem': typeof EcosystemRoute
   '/ethique': typeof EthiqueRoute
+  '/lookup': typeof LookupRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
@@ -351,7 +352,6 @@ export interface FileRoutesByTo {
   '/tests/affiliation': typeof TestsAffiliationRoute
   '/tests/calendar': typeof TestsCalendarRoute
   '/tests/devis': typeof TestsDevisRoute
-  '/tools/lookup': typeof ToolsLookupRoute
   '/trainings/$id': typeof TrainingsIdRoute
   '/verify-certificate/$number': typeof VerifyCertificateNumberRoute
   '/articles': typeof ArticlesIndexRoute
@@ -383,6 +383,7 @@ export interface FileRoutesById {
   '/appointment': typeof AppointmentRoute
   '/ecosystem': typeof EcosystemRoute
   '/ethique': typeof EthiqueRoute
+  '/lookup': typeof LookupRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
@@ -399,7 +400,6 @@ export interface FileRoutesById {
   '/tests/affiliation': typeof TestsAffiliationRoute
   '/tests/calendar': typeof TestsCalendarRoute
   '/tests/devis': typeof TestsDevisRoute
-  '/tools/lookup': typeof ToolsLookupRoute
   '/trainings/$id': typeof TrainingsIdRoute
   '/verify-certificate/$number': typeof VerifyCertificateNumberRoute
   '/articles/': typeof ArticlesIndexRoute
@@ -432,6 +432,7 @@ export interface FileRouteTypes {
     | '/appointment'
     | '/ecosystem'
     | '/ethique'
+    | '/lookup'
     | '/search'
     | '/sitemap.xml'
     | '/status'
@@ -448,7 +449,6 @@ export interface FileRouteTypes {
     | '/tests/affiliation'
     | '/tests/calendar'
     | '/tests/devis'
-    | '/tools/lookup'
     | '/trainings/$id'
     | '/verify-certificate/$number'
     | '/articles/'
@@ -479,6 +479,7 @@ export interface FileRouteTypes {
     | '/appointment'
     | '/ecosystem'
     | '/ethique'
+    | '/lookup'
     | '/search'
     | '/sitemap.xml'
     | '/status'
@@ -495,7 +496,6 @@ export interface FileRouteTypes {
     | '/tests/affiliation'
     | '/tests/calendar'
     | '/tests/devis'
-    | '/tools/lookup'
     | '/trainings/$id'
     | '/verify-certificate/$number'
     | '/articles'
@@ -526,6 +526,7 @@ export interface FileRouteTypes {
     | '/appointment'
     | '/ecosystem'
     | '/ethique'
+    | '/lookup'
     | '/search'
     | '/sitemap.xml'
     | '/status'
@@ -542,7 +543,6 @@ export interface FileRouteTypes {
     | '/tests/affiliation'
     | '/tests/calendar'
     | '/tests/devis'
-    | '/tools/lookup'
     | '/trainings/$id'
     | '/verify-certificate/$number'
     | '/articles/'
@@ -574,6 +574,7 @@ export interface RootRouteChildren {
   AppointmentRoute: typeof AppointmentRoute
   EcosystemRoute: typeof EcosystemRoute
   EthiqueRoute: typeof EthiqueRoute
+  LookupRoute: typeof LookupRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StatusRoute: typeof StatusRoute
@@ -590,7 +591,6 @@ export interface RootRouteChildren {
   TestsAffiliationRoute: typeof TestsAffiliationRoute
   TestsCalendarRoute: typeof TestsCalendarRoute
   TestsDevisRoute: typeof TestsDevisRoute
-  ToolsLookupRoute: typeof ToolsLookupRoute
   TrainingsIdRoute: typeof TrainingsIdRoute
   VerifyCertificateNumberRoute: typeof VerifyCertificateNumberRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
@@ -637,6 +637,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lookup': {
+      id: '/lookup'
+      path: '/lookup'
+      fullPath: '/lookup'
+      preLoaderRoute: typeof LookupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ethique': {
@@ -763,13 +770,6 @@ declare module '@tanstack/react-router' {
       path: '/trainings/$id'
       fullPath: '/trainings/$id'
       preLoaderRoute: typeof TrainingsIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tools/lookup': {
-      id: '/tools/lookup'
-      path: '/tools/lookup'
-      fullPath: '/tools/lookup'
-      preLoaderRoute: typeof ToolsLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tests/devis': {
@@ -942,6 +942,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppointmentRoute: AppointmentRoute,
   EcosystemRoute: EcosystemRoute,
   EthiqueRoute: EthiqueRoute,
+  LookupRoute: LookupRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StatusRoute: StatusRoute,
@@ -958,7 +959,6 @@ const rootRouteChildren: RootRouteChildren = {
   TestsAffiliationRoute: TestsAffiliationRoute,
   TestsCalendarRoute: TestsCalendarRoute,
   TestsDevisRoute: TestsDevisRoute,
-  ToolsLookupRoute: ToolsLookupRoute,
   TrainingsIdRoute: TrainingsIdRoute,
   VerifyCertificateNumberRoute: VerifyCertificateNumberRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
