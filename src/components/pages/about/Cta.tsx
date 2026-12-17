@@ -57,7 +57,7 @@ export function AboutCta() {
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
-              to="/tools/appointment"
+              to="/appointment"
               className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md transition hover:opacity-90"
             >
               Prendre rendez-vous <ArrowRight size={16} />

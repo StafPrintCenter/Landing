@@ -37,7 +37,7 @@ export function SearchDialog({ open, onOpenChange }: Props) {
     } else if (item.type === "faq" && item.faqId) {
       navigate({ to: "/faqs", search: { open: item.faqId } as never });
     } else if (item.type === "site") {
-      navigate({ to: "/tools/ecosystem", search: { query: item.title } as never });
+      navigate({ to: "/ecosystem", search: { query: item.title } as never });
     } else {
       navigate({ to: item.routePattern as never, params: item.params as never });
     }
