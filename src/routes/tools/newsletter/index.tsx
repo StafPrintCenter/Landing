@@ -5,7 +5,7 @@ import {
   NewsletterHeader,
   NewsletterBenefits,
   NewsletterSubscribeForm
-} from "@/components/pages/tools/newsletter/home";
+} from "@/components/pages/newsletter/home";
 
 export const Route = createFileRoute("/tools/newsletter/")({
   head: () => ({
