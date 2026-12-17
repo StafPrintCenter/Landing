@@ -28,7 +28,7 @@ export function UnsubscribeResult({ status }: UnsubscribeResultProps) {
           Cette adresse n'est plus inscrite à notre newsletter. Vous pouvez vous réinscrire à tout moment.
         </p>
         <Link
-          to="/tools/newsletter"
+          to="/newsletter"
           className="mt-2 cursor-pointer rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted"
         >
           Retour à la newsletter
@@ -61,7 +61,7 @@ export function UnsubscribeResult({ status }: UnsubscribeResultProps) {
         Vous ne recevrez plus d'emails de notre newsletter. Vous pouvez vous réinscrire à tout moment.
       </p>
       <Link
-        to="/tools/newsletter"
+        to="/newsletter"
         className="mt-2 cursor-pointer rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted"
       >
         Retour à la newsletter

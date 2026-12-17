@@ -19,7 +19,7 @@ export function UnsubscribeSection({ token }: UnsubscribeSectionProps) {
           </p>
 
           <Link
-            to="/tools/newsletter/unsubscribe"
+            to="/newsletter/unsubscribe"
             search={{ token }}
             className="mt-3 inline-flex cursor-pointer rounded-full border border-destructive/30 px-4 py-2 text-xs font-semibold text-destructive transition hover:bg-destructive/10"
           >

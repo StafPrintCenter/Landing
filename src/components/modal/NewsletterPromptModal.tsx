@@ -38,7 +38,7 @@ export function NewsletterPromptModal({
         </p>
 
         <Link
-          to="/tools/newsletter"
+          to="/newsletter"
           onClick={onClose}
           className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
         >
