@@ -7,7 +7,7 @@ import {
   NewsletterSubscribeForm
 } from "@/components/pages/newsletter/home";
 
-export const Route = createFileRoute("/tools/newsletter/")({
+export const Route = createFileRoute("/newsletter/")({
   head: () => ({
     meta: [
       { title: `Newsletter | ${SITE.name}` },

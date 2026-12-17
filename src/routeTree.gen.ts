@@ -24,6 +24,7 @@ import { Route as TestsIndexRouteImport } from './routes/tests/index'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as RessourcesIndexRouteImport } from './routes/ressources/index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
+import { Route as NewsletterIndexRouteImport } from './routes/newsletter/index'
 import { Route as InvoiceIndexRouteImport } from './routes/invoice/index'
 import { Route as FaqsIndexRouteImport } from './routes/faqs/index'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
@@ -35,6 +36,8 @@ import { Route as TestsCalendarRouteImport } from './routes/tests/calendar'
 import { Route as TestsAffiliationRouteImport } from './routes/tests/affiliation'
 import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
 import { Route as ReviewsTokenRouteImport } from './routes/reviews/$token'
+import { Route as NewsletterUnsubscribeRouteImport } from './routes/newsletter/unsubscribe'
+import { Route as NewsletterPreferencesRouteImport } from './routes/newsletter/preferences'
 import { Route as LegalPrivacyRouteImport } from './routes/legal/privacy'
 import { Route as LegalMentionsRouteImport } from './routes/legal/mentions'
 import { Route as LegalCgvRouteImport } from './routes/legal/cgv'
@@ -42,12 +45,9 @@ import { Route as InvoiceIdRouteImport } from './routes/invoice/$id'
 import { Route as CareersCheckOfferRouteImport } from './routes/careers/check-offer'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
 import { Route as ToolsRessourcesIndexRouteImport } from './routes/tools/ressources/index'
-import { Route as ToolsNewsletterIndexRouteImport } from './routes/newsletter/index'
 import { Route as RessourcesSlugIndexRouteImport } from './routes/ressources/$slug/index'
 import { Route as CareersOffersIndexRouteImport } from './routes/careers/offers/index'
 import { Route as CareersInternshipIndexRouteImport } from './routes/careers/internship/index'
-import { Route as ToolsNewsletterUnsubscribeRouteImport } from './routes/newsletter/unsubscribe.tsx'
-import { Route as ToolsNewsletterPreferencesRouteImport } from './routes/newsletter/preferences.tsx'
 import { Route as RessourcesSlugLookRouteImport } from './routes/ressources/$slug/look'
 import { Route as CareersInternshipCheckRouteImport } from './routes/careers/internship/check'
 import { Route as ToolsRessourcesSlugIndexRouteImport } from './routes/tools/ressources/$slug/index'
@@ -130,6 +130,11 @@ const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsletterIndexRoute = NewsletterIndexRouteImport.update({
+  id: '/newsletter/',
+  path: '/newsletter/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InvoiceIndexRoute = InvoiceIndexRouteImport.update({
   id: '/invoice/',
   path: '/invoice/',
@@ -185,6 +190,16 @@ const ReviewsTokenRoute = ReviewsTokenRouteImport.update({
   path: '/reviews/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsletterUnsubscribeRoute = NewsletterUnsubscribeRouteImport.update({
+  id: '/newsletter/unsubscribe',
+  path: '/newsletter/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsletterPreferencesRoute = NewsletterPreferencesRouteImport.update({
+  id: '/newsletter/preferences',
+  path: '/newsletter/preferences',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
   id: '/legal/privacy',
   path: '/legal/privacy',
@@ -220,11 +235,6 @@ const ToolsRessourcesIndexRoute = ToolsRessourcesIndexRouteImport.update({
   path: '/tools/ressources/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ToolsNewsletterIndexRoute = ToolsNewsletterIndexRouteImport.update({
-  id: '/tools/newsletter/',
-  path: '/tools/newsletter/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RessourcesSlugIndexRoute = RessourcesSlugIndexRouteImport.update({
   id: '/ressources/$slug/',
   path: '/ressources/$slug/',
@@ -240,18 +250,6 @@ const CareersInternshipIndexRoute = CareersInternshipIndexRouteImport.update({
   path: '/careers/internship/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ToolsNewsletterUnsubscribeRoute =
-  ToolsNewsletterUnsubscribeRouteImport.update({
-    id: '/tools/newsletter/unsubscribe',
-    path: '/tools/newsletter/unsubscribe',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ToolsNewsletterPreferencesRoute =
-  ToolsNewsletterPreferencesRouteImport.update({
-    id: '/tools/newsletter/preferences',
-    path: '/tools/newsletter/preferences',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const RessourcesSlugLookRoute = RessourcesSlugLookRouteImport.update({
   id: '/ressources/$slug/look',
   path: '/ressources/$slug/look',
@@ -299,6 +297,8 @@ export interface FileRoutesByFullPath {
   '/legal/cgv': typeof LegalCgvRoute
   '/legal/mentions': typeof LegalMentionsRoute
   '/legal/privacy': typeof LegalPrivacyRoute
+  '/newsletter/preferences': typeof NewsletterPreferencesRoute
+  '/newsletter/unsubscribe': typeof NewsletterUnsubscribeRoute
   '/reviews/$token': typeof ReviewsTokenRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/tests/affiliation': typeof TestsAffiliationRoute
@@ -310,6 +310,7 @@ export interface FileRoutesByFullPath {
   '/articles/': typeof ArticlesIndexRoute
   '/faqs/': typeof FaqsIndexRoute
   '/invoice/': typeof InvoiceIndexRoute
+  '/newsletter/': typeof NewsletterIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/ressources/': typeof RessourcesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -319,12 +320,9 @@ export interface FileRoutesByFullPath {
   '/verify-certificate/': typeof VerifyCertificateIndexRoute
   '/careers/internship/check': typeof CareersInternshipCheckRoute
   '/ressources/$slug/look': typeof RessourcesSlugLookRoute
-  '/tools/newsletter/preferences': typeof ToolsNewsletterPreferencesRoute
-  '/tools/newsletter/unsubscribe': typeof ToolsNewsletterUnsubscribeRoute
   '/careers/internship/': typeof CareersInternshipIndexRoute
   '/careers/offers/': typeof CareersOffersIndexRoute
   '/ressources/$slug/': typeof RessourcesSlugIndexRoute
-  '/tools/newsletter/': typeof ToolsNewsletterIndexRoute
   '/tools/ressources/': typeof ToolsRessourcesIndexRoute
   '/careers/offers/$slug/apply': typeof CareersOffersSlugApplyRoute
   '/tools/ressources/$slug/look': typeof ToolsRessourcesSlugLookRoute
@@ -346,6 +344,8 @@ export interface FileRoutesByTo {
   '/legal/cgv': typeof LegalCgvRoute
   '/legal/mentions': typeof LegalMentionsRoute
   '/legal/privacy': typeof LegalPrivacyRoute
+  '/newsletter/preferences': typeof NewsletterPreferencesRoute
+  '/newsletter/unsubscribe': typeof NewsletterUnsubscribeRoute
   '/reviews/$token': typeof ReviewsTokenRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/tests/affiliation': typeof TestsAffiliationRoute
@@ -357,6 +357,7 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesIndexRoute
   '/faqs': typeof FaqsIndexRoute
   '/invoice': typeof InvoiceIndexRoute
+  '/newsletter': typeof NewsletterIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/ressources': typeof RessourcesIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -366,12 +367,9 @@ export interface FileRoutesByTo {
   '/verify-certificate': typeof VerifyCertificateIndexRoute
   '/careers/internship/check': typeof CareersInternshipCheckRoute
   '/ressources/$slug/look': typeof RessourcesSlugLookRoute
-  '/tools/newsletter/preferences': typeof ToolsNewsletterPreferencesRoute
-  '/tools/newsletter/unsubscribe': typeof ToolsNewsletterUnsubscribeRoute
   '/careers/internship': typeof CareersInternshipIndexRoute
   '/careers/offers': typeof CareersOffersIndexRoute
   '/ressources/$slug': typeof RessourcesSlugIndexRoute
-  '/tools/newsletter': typeof ToolsNewsletterIndexRoute
   '/tools/ressources': typeof ToolsRessourcesIndexRoute
   '/careers/offers/$slug/apply': typeof CareersOffersSlugApplyRoute
   '/tools/ressources/$slug/look': typeof ToolsRessourcesSlugLookRoute
@@ -394,6 +392,8 @@ export interface FileRoutesById {
   '/legal/cgv': typeof LegalCgvRoute
   '/legal/mentions': typeof LegalMentionsRoute
   '/legal/privacy': typeof LegalPrivacyRoute
+  '/newsletter/preferences': typeof NewsletterPreferencesRoute
+  '/newsletter/unsubscribe': typeof NewsletterUnsubscribeRoute
   '/reviews/$token': typeof ReviewsTokenRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/tests/affiliation': typeof TestsAffiliationRoute
@@ -405,6 +405,7 @@ export interface FileRoutesById {
   '/articles/': typeof ArticlesIndexRoute
   '/faqs/': typeof FaqsIndexRoute
   '/invoice/': typeof InvoiceIndexRoute
+  '/newsletter/': typeof NewsletterIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/ressources/': typeof RessourcesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -414,12 +415,9 @@ export interface FileRoutesById {
   '/verify-certificate/': typeof VerifyCertificateIndexRoute
   '/careers/internship/check': typeof CareersInternshipCheckRoute
   '/ressources/$slug/look': typeof RessourcesSlugLookRoute
-  '/tools/newsletter/preferences': typeof ToolsNewsletterPreferencesRoute
-  '/tools/newsletter/unsubscribe': typeof ToolsNewsletterUnsubscribeRoute
   '/careers/internship/': typeof CareersInternshipIndexRoute
   '/careers/offers/': typeof CareersOffersIndexRoute
   '/ressources/$slug/': typeof RessourcesSlugIndexRoute
-  '/tools/newsletter/': typeof ToolsNewsletterIndexRoute
   '/tools/ressources/': typeof ToolsRessourcesIndexRoute
   '/careers/offers/$slug/apply': typeof CareersOffersSlugApplyRoute
   '/tools/ressources/$slug/look': typeof ToolsRessourcesSlugLookRoute
@@ -429,145 +427,145 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-  | '/'
-  | '/about'
-  | '/appointment'
-  | '/ecosystem'
-  | '/ethique'
-  | '/search'
-  | '/sitemap.xml'
-  | '/status'
-  | '/articles/$slug'
-  | '/careers/check-offer'
-  | '/invoice/$id'
-  | '/legal/cgv'
-  | '/legal/mentions'
-  | '/legal/privacy'
-  | '/reviews/$token'
-  | '/services/$slug'
-  | '/tests/affiliation'
-  | '/tests/calendar'
-  | '/tests/devis'
-  | '/tools/lookup'
-  | '/trainings/$id'
-  | '/verify-certificate/$number'
-  | '/articles/'
-  | '/faqs/'
-  | '/invoice/'
-  | '/projects/'
-  | '/ressources/'
-  | '/services/'
-  | '/tests/'
-  | '/tools/'
-  | '/trainings/'
-  | '/verify-certificate/'
-  | '/careers/internship/check'
-  | '/ressources/$slug/look'
-  | '/tools/newsletter/preferences'
-  | '/tools/newsletter/unsubscribe'
-  | '/careers/internship/'
-  | '/careers/offers/'
-  | '/ressources/$slug/'
-  | '/tools/newsletter/'
-  | '/tools/ressources/'
-  | '/careers/offers/$slug/apply'
-  | '/tools/ressources/$slug/look'
-  | '/careers/offers/$slug/'
-  | '/tools/ressources/$slug/'
+    | '/'
+    | '/about'
+    | '/appointment'
+    | '/ecosystem'
+    | '/ethique'
+    | '/search'
+    | '/sitemap.xml'
+    | '/status'
+    | '/articles/$slug'
+    | '/careers/check-offer'
+    | '/invoice/$id'
+    | '/legal/cgv'
+    | '/legal/mentions'
+    | '/legal/privacy'
+    | '/newsletter/preferences'
+    | '/newsletter/unsubscribe'
+    | '/reviews/$token'
+    | '/services/$slug'
+    | '/tests/affiliation'
+    | '/tests/calendar'
+    | '/tests/devis'
+    | '/tools/lookup'
+    | '/trainings/$id'
+    | '/verify-certificate/$number'
+    | '/articles/'
+    | '/faqs/'
+    | '/invoice/'
+    | '/newsletter/'
+    | '/projects/'
+    | '/ressources/'
+    | '/services/'
+    | '/tests/'
+    | '/tools/'
+    | '/trainings/'
+    | '/verify-certificate/'
+    | '/careers/internship/check'
+    | '/ressources/$slug/look'
+    | '/careers/internship/'
+    | '/careers/offers/'
+    | '/ressources/$slug/'
+    | '/tools/ressources/'
+    | '/careers/offers/$slug/apply'
+    | '/tools/ressources/$slug/look'
+    | '/careers/offers/$slug/'
+    | '/tools/ressources/$slug/'
   fileRoutesByTo: FileRoutesByTo
   to:
-  | '/'
-  | '/about'
-  | '/appointment'
-  | '/ecosystem'
-  | '/ethique'
-  | '/search'
-  | '/sitemap.xml'
-  | '/status'
-  | '/articles/$slug'
-  | '/careers/check-offer'
-  | '/invoice/$id'
-  | '/legal/cgv'
-  | '/legal/mentions'
-  | '/legal/privacy'
-  | '/reviews/$token'
-  | '/services/$slug'
-  | '/tests/affiliation'
-  | '/tests/calendar'
-  | '/tests/devis'
-  | '/tools/lookup'
-  | '/trainings/$id'
-  | '/verify-certificate/$number'
-  | '/articles'
-  | '/faqs'
-  | '/invoice'
-  | '/projects'
-  | '/ressources'
-  | '/services'
-  | '/tests'
-  | '/tools'
-  | '/trainings'
-  | '/verify-certificate'
-  | '/careers/internship/check'
-  | '/ressources/$slug/look'
-  | '/tools/newsletter/preferences'
-  | '/tools/newsletter/unsubscribe'
-  | '/careers/internship'
-  | '/careers/offers'
-  | '/ressources/$slug'
-  | '/tools/newsletter'
-  | '/tools/ressources'
-  | '/careers/offers/$slug/apply'
-  | '/tools/ressources/$slug/look'
-  | '/careers/offers/$slug'
-  | '/tools/ressources/$slug'
+    | '/'
+    | '/about'
+    | '/appointment'
+    | '/ecosystem'
+    | '/ethique'
+    | '/search'
+    | '/sitemap.xml'
+    | '/status'
+    | '/articles/$slug'
+    | '/careers/check-offer'
+    | '/invoice/$id'
+    | '/legal/cgv'
+    | '/legal/mentions'
+    | '/legal/privacy'
+    | '/newsletter/preferences'
+    | '/newsletter/unsubscribe'
+    | '/reviews/$token'
+    | '/services/$slug'
+    | '/tests/affiliation'
+    | '/tests/calendar'
+    | '/tests/devis'
+    | '/tools/lookup'
+    | '/trainings/$id'
+    | '/verify-certificate/$number'
+    | '/articles'
+    | '/faqs'
+    | '/invoice'
+    | '/newsletter'
+    | '/projects'
+    | '/ressources'
+    | '/services'
+    | '/tests'
+    | '/tools'
+    | '/trainings'
+    | '/verify-certificate'
+    | '/careers/internship/check'
+    | '/ressources/$slug/look'
+    | '/careers/internship'
+    | '/careers/offers'
+    | '/ressources/$slug'
+    | '/tools/ressources'
+    | '/careers/offers/$slug/apply'
+    | '/tools/ressources/$slug/look'
+    | '/careers/offers/$slug'
+    | '/tools/ressources/$slug'
   id:
-  | '__root__'
-  | '/'
-  | '/about'
-  | '/appointment'
-  | '/ecosystem'
-  | '/ethique'
-  | '/search'
-  | '/sitemap.xml'
-  | '/status'
-  | '/articles/$slug'
-  | '/careers/check-offer'
-  | '/invoice/$id'
-  | '/legal/cgv'
-  | '/legal/mentions'
-  | '/legal/privacy'
-  | '/reviews/$token'
-  | '/services/$slug'
-  | '/tests/affiliation'
-  | '/tests/calendar'
-  | '/tests/devis'
-  | '/tools/lookup'
-  | '/trainings/$id'
-  | '/verify-certificate/$number'
-  | '/articles/'
-  | '/faqs/'
-  | '/invoice/'
-  | '/projects/'
-  | '/ressources/'
-  | '/services/'
-  | '/tests/'
-  | '/tools/'
-  | '/trainings/'
-  | '/verify-certificate/'
-  | '/careers/internship/check'
-  | '/ressources/$slug/look'
-  | '/tools/newsletter/preferences'
-  | '/tools/newsletter/unsubscribe'
-  | '/careers/internship/'
-  | '/careers/offers/'
-  | '/ressources/$slug/'
-  | '/tools/newsletter/'
-  | '/tools/ressources/'
-  | '/careers/offers/$slug/apply'
-  | '/tools/ressources/$slug/look'
-  | '/careers/offers/$slug/'
-  | '/tools/ressources/$slug/'
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/appointment'
+    | '/ecosystem'
+    | '/ethique'
+    | '/search'
+    | '/sitemap.xml'
+    | '/status'
+    | '/articles/$slug'
+    | '/careers/check-offer'
+    | '/invoice/$id'
+    | '/legal/cgv'
+    | '/legal/mentions'
+    | '/legal/privacy'
+    | '/newsletter/preferences'
+    | '/newsletter/unsubscribe'
+    | '/reviews/$token'
+    | '/services/$slug'
+    | '/tests/affiliation'
+    | '/tests/calendar'
+    | '/tests/devis'
+    | '/tools/lookup'
+    | '/trainings/$id'
+    | '/verify-certificate/$number'
+    | '/articles/'
+    | '/faqs/'
+    | '/invoice/'
+    | '/newsletter/'
+    | '/projects/'
+    | '/ressources/'
+    | '/services/'
+    | '/tests/'
+    | '/tools/'
+    | '/trainings/'
+    | '/verify-certificate/'
+    | '/careers/internship/check'
+    | '/ressources/$slug/look'
+    | '/careers/internship/'
+    | '/careers/offers/'
+    | '/ressources/$slug/'
+    | '/tools/ressources/'
+    | '/careers/offers/$slug/apply'
+    | '/tools/ressources/$slug/look'
+    | '/careers/offers/$slug/'
+    | '/tools/ressources/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -585,6 +583,8 @@ export interface RootRouteChildren {
   LegalCgvRoute: typeof LegalCgvRoute
   LegalMentionsRoute: typeof LegalMentionsRoute
   LegalPrivacyRoute: typeof LegalPrivacyRoute
+  NewsletterPreferencesRoute: typeof NewsletterPreferencesRoute
+  NewsletterUnsubscribeRoute: typeof NewsletterUnsubscribeRoute
   ReviewsTokenRoute: typeof ReviewsTokenRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   TestsAffiliationRoute: typeof TestsAffiliationRoute
@@ -596,6 +596,7 @@ export interface RootRouteChildren {
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   FaqsIndexRoute: typeof FaqsIndexRoute
   InvoiceIndexRoute: typeof InvoiceIndexRoute
+  NewsletterIndexRoute: typeof NewsletterIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   RessourcesIndexRoute: typeof RessourcesIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -605,12 +606,9 @@ export interface RootRouteChildren {
   VerifyCertificateIndexRoute: typeof VerifyCertificateIndexRoute
   CareersInternshipCheckRoute: typeof CareersInternshipCheckRoute
   RessourcesSlugLookRoute: typeof RessourcesSlugLookRoute
-  ToolsNewsletterPreferencesRoute: typeof ToolsNewsletterPreferencesRoute
-  ToolsNewsletterUnsubscribeRoute: typeof ToolsNewsletterUnsubscribeRoute
   CareersInternshipIndexRoute: typeof CareersInternshipIndexRoute
   CareersOffersIndexRoute: typeof CareersOffersIndexRoute
   RessourcesSlugIndexRoute: typeof RessourcesSlugIndexRoute
-  ToolsNewsletterIndexRoute: typeof ToolsNewsletterIndexRoute
   ToolsRessourcesIndexRoute: typeof ToolsRessourcesIndexRoute
   CareersOffersSlugApplyRoute: typeof CareersOffersSlugApplyRoute
   ToolsRessourcesSlugLookRoute: typeof ToolsRessourcesSlugLookRoute
@@ -725,6 +723,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletter/': {
+      id: '/newsletter/'
+      path: '/newsletter'
+      fullPath: '/newsletter/'
+      preLoaderRoute: typeof NewsletterIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/invoice/': {
       id: '/invoice/'
       path: '/invoice'
@@ -802,6 +807,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReviewsTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletter/unsubscribe': {
+      id: '/newsletter/unsubscribe'
+      path: '/newsletter/unsubscribe'
+      fullPath: '/newsletter/unsubscribe'
+      preLoaderRoute: typeof NewsletterUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/newsletter/preferences': {
+      id: '/newsletter/preferences'
+      path: '/newsletter/preferences'
+      fullPath: '/newsletter/preferences'
+      preLoaderRoute: typeof NewsletterPreferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/legal/privacy': {
       id: '/legal/privacy'
       path: '/legal/privacy'
@@ -851,13 +870,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsRessourcesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tools/newsletter/': {
-      id: '/tools/newsletter/'
-      path: '/tools/newsletter'
-      fullPath: '/tools/newsletter/'
-      preLoaderRoute: typeof ToolsNewsletterIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/ressources/$slug/': {
       id: '/ressources/$slug/'
       path: '/ressources/$slug'
@@ -877,20 +889,6 @@ declare module '@tanstack/react-router' {
       path: '/careers/internship'
       fullPath: '/careers/internship/'
       preLoaderRoute: typeof CareersInternshipIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tools/newsletter/unsubscribe': {
-      id: '/tools/newsletter/unsubscribe'
-      path: '/tools/newsletter/unsubscribe'
-      fullPath: '/tools/newsletter/unsubscribe'
-      preLoaderRoute: typeof ToolsNewsletterUnsubscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tools/newsletter/preferences': {
-      id: '/tools/newsletter/preferences'
-      path: '/tools/newsletter/preferences'
-      fullPath: '/tools/newsletter/preferences'
-      preLoaderRoute: typeof ToolsNewsletterPreferencesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ressources/$slug/look': {
@@ -953,6 +951,8 @@ const rootRouteChildren: RootRouteChildren = {
   LegalCgvRoute: LegalCgvRoute,
   LegalMentionsRoute: LegalMentionsRoute,
   LegalPrivacyRoute: LegalPrivacyRoute,
+  NewsletterPreferencesRoute: NewsletterPreferencesRoute,
+  NewsletterUnsubscribeRoute: NewsletterUnsubscribeRoute,
   ReviewsTokenRoute: ReviewsTokenRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   TestsAffiliationRoute: TestsAffiliationRoute,
@@ -964,6 +964,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesIndexRoute: ArticlesIndexRoute,
   FaqsIndexRoute: FaqsIndexRoute,
   InvoiceIndexRoute: InvoiceIndexRoute,
+  NewsletterIndexRoute: NewsletterIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
   RessourcesIndexRoute: RessourcesIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
@@ -973,12 +974,9 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyCertificateIndexRoute: VerifyCertificateIndexRoute,
   CareersInternshipCheckRoute: CareersInternshipCheckRoute,
   RessourcesSlugLookRoute: RessourcesSlugLookRoute,
-  ToolsNewsletterPreferencesRoute: ToolsNewsletterPreferencesRoute,
-  ToolsNewsletterUnsubscribeRoute: ToolsNewsletterUnsubscribeRoute,
   CareersInternshipIndexRoute: CareersInternshipIndexRoute,
   CareersOffersIndexRoute: CareersOffersIndexRoute,
   RessourcesSlugIndexRoute: RessourcesSlugIndexRoute,
-  ToolsNewsletterIndexRoute: ToolsNewsletterIndexRoute,
   ToolsRessourcesIndexRoute: ToolsRessourcesIndexRoute,
   CareersOffersSlugApplyRoute: CareersOffersSlugApplyRoute,
   ToolsRessourcesSlugLookRoute: ToolsRessourcesSlugLookRoute,

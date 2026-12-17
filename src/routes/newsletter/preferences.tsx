@@ -9,7 +9,7 @@ const preferencesSearchSchema = z.object({
   token: z.string().catch("").default(""),
 });
 
-export const Route = createFileRoute("/tools/newsletter/preferences")({
+export const Route = createFileRoute("/newsletter/preferences")({
   validateSearch: preferencesSearchSchema,
   head: () => ({
     meta: [

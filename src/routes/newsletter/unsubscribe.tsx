@@ -11,7 +11,7 @@ const unsubscribeSearchSchema = z.object({
   token: z.string().catch("").default(""),
 });
 
-export const Route = createFileRoute("/tools/newsletter/unsubscribe")({
+export const Route = createFileRoute("/newsletter/unsubscribe")({
   validateSearch: unsubscribeSearchSchema,
   head: () => ({
     meta: [
