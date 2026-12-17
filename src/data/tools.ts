@@ -25,7 +25,7 @@ export const AVAILABLE_TOOLS: AvailableTool[] = [
   },
   {
     id: "lookup",
-    to: "/tools/lookup",
+    to: "/lookup",
     icon: PackageSearch,
     title: "Suivre une demande",
     desc: "Entrez votre email et votre numéro de ticket pour connaître l'état de traitement de votre message.",
