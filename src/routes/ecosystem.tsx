@@ -21,7 +21,7 @@ import {
   ECOSYSTEM_SORT_DIRECTIONS,
   type EcosystemSortOption,
   type EcosystemSortDirection,
-} from "@/components/pages/tools/ecosystem";
+} from "@/components/pages/ecosystem";
 
 const ecosystemSearchSchema = z.object({
   category: z.enum(["Tout", ...ECOSYSTEM_CATEGORIES] as [string, ...string[]]).catch("Tout").default("Tout"),
@@ -33,7 +33,7 @@ const ecosystemSearchSchema = z.object({
   perPage: z.number().catch(12).default(12),
 });
 
-export const Route = createFileRoute("/tools/ecosystem")({
+export const Route = createFileRoute("/ecosystem")({
   validateSearch: zodValidator(ecosystemSearchSchema),
   loaderDeps: ({ search }) => ({
     category: search.category,
