@@ -13,6 +13,7 @@ import { Route as StatusRouteImport } from './routes/status'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as EthiqueRouteImport } from './routes/ethique'
+import { Route as AppointmentRouteImport } from './routes/appointment'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VerifyCertificateIndexRouteImport } from './routes/verify-certificate/index'
@@ -29,7 +30,6 @@ import { Route as VerifyCertificateNumberRouteImport } from './routes/verify-cer
 import { Route as TrainingsIdRouteImport } from './routes/trainings/$id'
 import { Route as ToolsLookupRouteImport } from './routes/tools/lookup'
 import { Route as ToolsEcosystemRouteImport } from './routes/tools/ecosystem'
-import { Route as ToolsAppointmentRouteImport } from './routes/tools/appointment'
 import { Route as TestsDevisRouteImport } from './routes/tests/devis'
 import { Route as TestsCalendarRouteImport } from './routes/tests/calendar'
 import { Route as TestsAffiliationRouteImport } from './routes/tests/affiliation'
@@ -73,6 +73,11 @@ const SearchRoute = SearchRouteImport.update({
 const EthiqueRoute = EthiqueRouteImport.update({
   id: '/ethique',
   path: '/ethique',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppointmentRoute = AppointmentRouteImport.update({
+  id: '/appointment',
+  path: '/appointment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -153,11 +158,6 @@ const ToolsLookupRoute = ToolsLookupRouteImport.update({
 const ToolsEcosystemRoute = ToolsEcosystemRouteImport.update({
   id: '/tools/ecosystem',
   path: '/tools/ecosystem',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ToolsAppointmentRoute = ToolsAppointmentRouteImport.update({
-  id: '/tools/appointment',
-  path: '/tools/appointment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestsDevisRoute = TestsDevisRouteImport.update({
@@ -287,6 +287,7 @@ const CareersOffersSlugApplyRoute = CareersOffersSlugApplyRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/appointment': typeof AppointmentRoute
   '/ethique': typeof EthiqueRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -302,7 +303,6 @@ export interface FileRoutesByFullPath {
   '/tests/affiliation': typeof TestsAffiliationRoute
   '/tests/calendar': typeof TestsCalendarRoute
   '/tests/devis': typeof TestsDevisRoute
-  '/tools/appointment': typeof ToolsAppointmentRoute
   '/tools/ecosystem': typeof ToolsEcosystemRoute
   '/tools/lookup': typeof ToolsLookupRoute
   '/trainings/$id': typeof TrainingsIdRoute
@@ -334,6 +334,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/appointment': typeof AppointmentRoute
   '/ethique': typeof EthiqueRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -349,7 +350,6 @@ export interface FileRoutesByTo {
   '/tests/affiliation': typeof TestsAffiliationRoute
   '/tests/calendar': typeof TestsCalendarRoute
   '/tests/devis': typeof TestsDevisRoute
-  '/tools/appointment': typeof ToolsAppointmentRoute
   '/tools/ecosystem': typeof ToolsEcosystemRoute
   '/tools/lookup': typeof ToolsLookupRoute
   '/trainings/$id': typeof TrainingsIdRoute
@@ -382,6 +382,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/appointment': typeof AppointmentRoute
   '/ethique': typeof EthiqueRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -397,7 +398,6 @@ export interface FileRoutesById {
   '/tests/affiliation': typeof TestsAffiliationRoute
   '/tests/calendar': typeof TestsCalendarRoute
   '/tests/devis': typeof TestsDevisRoute
-  '/tools/appointment': typeof ToolsAppointmentRoute
   '/tools/ecosystem': typeof ToolsEcosystemRoute
   '/tools/lookup': typeof ToolsLookupRoute
   '/trainings/$id': typeof TrainingsIdRoute
@@ -431,6 +431,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/appointment'
     | '/ethique'
     | '/search'
     | '/sitemap.xml'
@@ -446,7 +447,6 @@ export interface FileRouteTypes {
     | '/tests/affiliation'
     | '/tests/calendar'
     | '/tests/devis'
-    | '/tools/appointment'
     | '/tools/ecosystem'
     | '/tools/lookup'
     | '/trainings/$id'
@@ -478,6 +478,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/appointment'
     | '/ethique'
     | '/search'
     | '/sitemap.xml'
@@ -493,7 +494,6 @@ export interface FileRouteTypes {
     | '/tests/affiliation'
     | '/tests/calendar'
     | '/tests/devis'
-    | '/tools/appointment'
     | '/tools/ecosystem'
     | '/tools/lookup'
     | '/trainings/$id'
@@ -525,6 +525,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/appointment'
     | '/ethique'
     | '/search'
     | '/sitemap.xml'
@@ -540,7 +541,6 @@ export interface FileRouteTypes {
     | '/tests/affiliation'
     | '/tests/calendar'
     | '/tests/devis'
-    | '/tools/appointment'
     | '/tools/ecosystem'
     | '/tools/lookup'
     | '/trainings/$id'
@@ -573,6 +573,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AppointmentRoute: typeof AppointmentRoute
   EthiqueRoute: typeof EthiqueRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -588,7 +589,6 @@ export interface RootRouteChildren {
   TestsAffiliationRoute: typeof TestsAffiliationRoute
   TestsCalendarRoute: typeof TestsCalendarRoute
   TestsDevisRoute: typeof TestsDevisRoute
-  ToolsAppointmentRoute: typeof ToolsAppointmentRoute
   ToolsEcosystemRoute: typeof ToolsEcosystemRoute
   ToolsLookupRoute: typeof ToolsLookupRoute
   TrainingsIdRoute: typeof TrainingsIdRoute
@@ -646,6 +646,13 @@ declare module '@tanstack/react-router' {
       path: '/ethique'
       fullPath: '/ethique'
       preLoaderRoute: typeof EthiqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appointment': {
+      id: '/appointment'
+      path: '/appointment'
+      fullPath: '/appointment'
+      preLoaderRoute: typeof AppointmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -758,13 +765,6 @@ declare module '@tanstack/react-router' {
       path: '/tools/ecosystem'
       fullPath: '/tools/ecosystem'
       preLoaderRoute: typeof ToolsEcosystemRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tools/appointment': {
-      id: '/tools/appointment'
-      path: '/tools/appointment'
-      fullPath: '/tools/appointment'
-      preLoaderRoute: typeof ToolsAppointmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tests/devis': {
@@ -941,6 +941,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AppointmentRoute: AppointmentRoute,
   EthiqueRoute: EthiqueRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -956,7 +957,6 @@ const rootRouteChildren: RootRouteChildren = {
   TestsAffiliationRoute: TestsAffiliationRoute,
   TestsCalendarRoute: TestsCalendarRoute,
   TestsDevisRoute: TestsDevisRoute,
-  ToolsAppointmentRoute: ToolsAppointmentRoute,
   ToolsEcosystemRoute: ToolsEcosystemRoute,
   ToolsLookupRoute: ToolsLookupRoute,
   TrainingsIdRoute: TrainingsIdRoute,

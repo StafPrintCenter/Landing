@@ -12,7 +12,7 @@ import { createAppointment } from "@/stores/useAppointmentsStore";
 import type { APIAppointment } from "@/data/appointments";
 import { Stepper, StepType, StepSlot, StepInfos, StepRecap, ConfirmationScreen, STEPS, INITIAL_BOOKING, type BookingData } from "@/components/pages/appointment";
 
-export const Route = createFileRoute("/tools/appointment")({
+export const Route = createFileRoute("/appointment")({
   head: () => ({
     meta: [
       { title: `Prendre rendez-vous | ${SITE.name}` },
