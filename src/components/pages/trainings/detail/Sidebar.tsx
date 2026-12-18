@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Mail, Percent } from "lucide-react";
-import { formatDate, type APIFormation } from "@/data/trainings";
+import { formatDate, formatTrainingPrice, type APIFormation } from "@/data/trainings";
 import { SITE } from "@/data/site";
 import { WhatsAppIcon } from "@/components/site/icons/WhatsAppIcon";
 import { withWhatsAppMessage } from "@/lib/message/whatsapp";
@@ -17,6 +17,7 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
   const isFull = f.seatsRemaining !== null && f.seatsRemaining <= 0;
   const isOpen = f.enrollmentStatus === "open";
   const discount = f.discountPercentage ?? 0;
+  const formattedPrice = formatTrainingPrice(f.price);
 
   const seatsFormatted = (() => {
     if (f.seatsRemaining === null) return null;
@@ -29,7 +30,7 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
   const whatsappText = [
     `Bonjour ${SITE.name},`,
     `Je souhaite obtenir davantage d'informations concernant la formation *${f.title}*.`,
-    `- Tarif : *${f.price.toLocaleString("fr-FR")} FCFA*`,
+    `- Tarif : *${formattedPrice}*`,
     `- Niveau : *${f.level}*`,
     `- Durée : *${f.duration}*`,
     seatsFormatted ? `- Places restantes : *${seatsFormatted}*` : "",
@@ -51,7 +52,7 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
   const emailBody = [
     `Bonjour,`,
     ``,
-    `Je souhaite obtenir des informations complémentaires sur la formation "${f.title}" de ${f.price.toLocaleString("fr-FR")} FCFA, d'une durée de ${f.duration} pour niveau ${f.level}.`,
+    `Je souhaite obtenir des informations complémentaires sur la formation "${f.title}" au tarif de ${formattedPrice}, d'une durée de ${f.duration} pour niveau ${f.level}.`,
     ``,
     `Merci de me préciser :`,
     `- Les prochaines dates de session`,
@@ -69,9 +70,7 @@ export function FormationDetailSidebar({ formation: f }: FormationDetailSidebarP
         <div className="sticky top-24 rounded-2xl border border-border bg-card p-6 shadow-sm">
           <div>
             <p className="text-sm text-muted-foreground">Tarif de la formation</p>
-            <p className="mt-1 font-display text-3xl font-bold text-primary">
-              {f.price.toLocaleString("fr-FR")} FCFA
-            </p>
+            <p className="mt-1 font-display text-3xl font-bold text-primary">{formattedPrice}</p>
 
             {discount > 0 && f.originalPrice != null && (
               <div className="mt-3 flex flex-wrap items-center gap-2">

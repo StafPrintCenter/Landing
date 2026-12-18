@@ -1,7 +1,12 @@
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { Clock, BarChart3, ArrowRight, Users, MapPin, Calendar } from "lucide-react";
-import { formatDate, getThemeColor, type APIFormation } from "@/data/trainings";
+import {
+  formatDate,
+  formatTrainingPrice,
+  getThemeColor,
+  type APIFormation,
+} from "@/data/trainings";
 
 interface FormationCardProps {
   formation: APIFormation;
@@ -40,7 +45,7 @@ export function FormationHomeCard({ formation: f, onRegister }: FormationCardPro
           </span>
           <div className="text-right">
             <span className="font-display text-xl font-bold text-primary">
-              {f.price.toLocaleString("fr-FR")} FCFA
+              {formatTrainingPrice(f.price)}
             </span>
             {discount > 0 && f.originalPrice != null && (
               <div className="mt-1 flex items-center justify-end gap-2">
@@ -55,7 +60,9 @@ export function FormationHomeCard({ formation: f, onRegister }: FormationCardPro
           </div>
         </div>
 
-        <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-foreground">{f.title}</h3>
+        <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-foreground">
+          {f.title}
+        </h3>
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">{f.short}</p>
 
         {/* Badges de métadonnées */}
@@ -73,10 +80,9 @@ export function FormationHomeCard({ formation: f, onRegister }: FormationCardPro
           )}
           {f.seatsRemaining !== null && (
             <span
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md ${isFull
-                ? "bg-destructive/10 text-destructive font-semibold"
-                : "bg-muted"
-                }`}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md ${
+                isFull ? "bg-destructive/10 text-destructive font-semibold" : "bg-muted"
+              }`}
             >
               <Users size={13} />
               {isFull
@@ -119,10 +125,11 @@ export function FormationHomeCard({ formation: f, onRegister }: FormationCardPro
           <button
             onClick={onRegister}
             disabled={isFull || !isOpen}
-            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition shadow-sm ${isFull || !isOpen
-              ? "bg-muted text-muted-foreground cursor-not-allowed"
-              : "bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer"
-              }`}
+            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition shadow-sm ${
+              isFull || !isOpen
+                ? "bg-muted text-muted-foreground cursor-not-allowed"
+                : "bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer"
+            }`}
           >
             {isFull ? "Complet" : !isOpen ? "Clôturé" : "S'inscrire"}
           </button>

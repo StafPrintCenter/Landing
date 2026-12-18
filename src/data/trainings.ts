@@ -54,19 +54,26 @@ export function formatDate(dateString: string | null | undefined): string {
   });
 }
 
+export function formatTrainingPrice(price: number): string {
+  return price === 0 ? "Gratuit" : `${price.toLocaleString("fr-FR")} FCFA`;
+}
+
 /**
  * Retourne les classes Tailwind associées à la couleur d'un thème de formation,
  * avec un fallback neutre si le thème n'est pas répertorié.
  */
 export function getThemeColor(theme: string): string {
-  return DISCIPLINE_COLORS[theme as FormationTheme] || "border-border bg-muted text-muted-foreground";
+  return (
+    DISCIPLINE_COLORS[theme as FormationTheme] || "border-border bg-muted text-muted-foreground"
+  );
 }
 
 /**
  * Inscription.
  */
 export type TrainingRegistrationSchedule = "Semaine" | "Weekend" | "Planning";
-export type TrainingRegistrationStatus = "pending" | "contacted" | "accepted" | "rejected" | "cancelled";
+export type TrainingRegistrationStatus =
+  "pending" | "contacted" | "accepted" | "rejected" | "cancelled";
 
 export interface CreateTrainingRegistrationParams {
   trainingId: string;
@@ -102,11 +109,7 @@ export type APITrainingRegistration = {
  * en plus des erreurs de validation classiques (422).
  */
 export type TrainingRegistrationErrorReason =
-  | "blocked"
-  | "has_account"
-  | "in_progress"
-  | "pending_account"
-  | "full";
+  "blocked" | "has_account" | "in_progress" | "pending_account" | "full";
 
 export interface TrainingRegistrationErrorPayload {
   message?: string;
