@@ -1,9 +1,22 @@
 import { resolveApiUrl } from "@/lib/api/resolve-url";
 import { parseApiError } from "@/lib/api/error";
+import type { ResourcePaymentMethods } from "@/data/resources";
 
 export interface PaymentInvoice {
   file: Blob;
   fileName: string;
+}
+
+export async function fetchPaymentMethods(): Promise<ResourcePaymentMethods> {
+  const response = await fetch(resolveApiUrl("/api/public/payments/methods"), {
+    headers: { Accept: "application/json" },
+  });
+
+  if (!response.ok) {
+    throw await parseApiError(response, "Impossible de récupérer les moyens de paiement.");
+  }
+
+  return response.json();
 }
 
 export async function fetchPaymentInvoice(transactionId: string): Promise<PaymentInvoice> {

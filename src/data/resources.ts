@@ -80,17 +80,38 @@ export interface ResourceCheckout {
   description: string;
   payableType: string;
   payableId: string;
-  paymentUrl: string;
+  provider: ResourcePaymentProvider;
+  network?: string;
+  action: "redirect" | "await_confirmation" | null;
+  paymentUrl?: string;
   paidAt: string | null;
   createdAt: string;
 }
 
 export type ResourcePayment = Omit<ResourceCheckout, "paymentUrl">;
 
+export type ResourcePaymentProvider = "fedapay" | "feexpay";
+
+export interface ResourcePaymentMethod {
+  provider: ResourcePaymentProvider;
+  label: string;
+  flow: "redirect" | "push";
+  networks: Array<{ code: string; label: string }>;
+  limits?: { min: number; max: number };
+}
+
+export interface ResourcePaymentMethods {
+  data: ResourcePaymentMethod[];
+  default: ResourcePaymentProvider;
+}
+
 export interface ResourceCheckoutDetails {
   email?: string;
   firstName?: string;
   lastName?: string;
+  provider: ResourcePaymentProvider;
+  network?: string;
+  phone?: string;
 }
 
 export interface ResourcePaymentStatusDetails {

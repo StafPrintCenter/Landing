@@ -1,0 +1,233 @@
+import { lazy, Suspense, useEffect, useState } from "react";
+import {
+  CreditCard,
+  Download,
+  LoaderCircle,
+  MessageCircle,
+  MonitorCheck,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  formatResourcePrice,
+  type APIResource,
+  type ResourcePayment,
+  type ResourcePaymentMethod,
+  type ResourcePaymentProvider,
+} from "@/data/resources";
+import { fetchPaymentMethods } from "@/stores/usePaymentsStore";
+import { ResourceDownloadAction } from "./DownloadAction";
+import { PaymentMethodSelector } from "./PaymentMethodSelector";
+
+let fedapayModalImport: Promise<typeof import("./CheckoutModal")> | null = null;
+let feexpayModalImport: Promise<typeof import("./FeexpayCheckoutModal")> | null = null;
+
+const FedapayCheckoutModal = lazy(() => {
+  fedapayModalImport ??= import("./CheckoutModal");
+  return fedapayModalImport.then((module) => ({ default: module.ResourceCheckoutModal }));
+});
+
+const FeexpayCheckoutModal = lazy(() => {
+  feexpayModalImport ??= import("./FeexpayCheckoutModal");
+  return feexpayModalImport.then((module) => ({ default: module.FeexpayCheckoutModal }));
+});
+
+function prefetchFedapayModal() {
+  fedapayModalImport ??= import("./CheckoutModal");
+}
+
+function prefetchFeexpayModal() {
+  feexpayModalImport ??= import("./FeexpayCheckoutModal");
+}
+
+interface PurchaseAsideProps {
+  resource: APIResource;
+  verifiedPayment: ResourcePayment | null;
+  onVerifyPayment: () => void;
+}
+
+export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: PurchaseAsideProps) {
+  const [methods, setMethods] = useState<ResourcePaymentMethod[]>([]);
+  const [selectedProvider, setSelectedProvider] = useState<ResourcePaymentProvider>("fedapay");
+  const [isLoadingMethods, setIsLoadingMethods] = useState(resource.price > 0);
+  const [methodsError, setMethodsError] = useState<string | null>(null);
+  const [methodsRetry, setMethodsRetry] = useState(0);
+  const [openProvider, setOpenProvider] = useState<ResourcePaymentProvider | null>(null);
+  const discount = resource.discountPercentage > 0 ? resource.discountPercentage : null;
+  const originalPrice =
+    discount !== null && resource.originalPrice !== null
+      ? formatResourcePrice(resource.originalPrice)
+      : null;
+  const isFree = resource.price === 0;
+  const selectedMethod = methods.find((method) => method.provider === selectedProvider);
+  const checkoutMethod =
+    openProvider === null ? undefined : methods.find((method) => method.provider === openProvider);
+
+  useEffect(() => {
+    if (resource.price <= 0) return;
+    let active = true;
+    setIsLoadingMethods(true);
+    setMethodsError(null);
+    fetchPaymentMethods()
+      .then((result) => {
+        if (!active) return;
+        const availableMethods = result.data.filter(
+          (method) => method.provider !== "feexpay" || method.networks.length > 0,
+        );
+        setMethods(availableMethods);
+        const defaultProvider = availableMethods.some(
+          (method) => method.provider === result.default,
+        )
+          ? result.default
+          : availableMethods[0]?.provider;
+        if (defaultProvider) setSelectedProvider(defaultProvider);
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        setMethodsError(
+          error instanceof Error
+            ? error.message
+            : "Impossible de récupérer les moyens de paiement.",
+        );
+      })
+      .finally(() => {
+        if (active) setIsLoadingMethods(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [methodsRetry, resource.price]);
+
+  const prefetchSelectedModal = () => {
+    if (selectedProvider === "feexpay") prefetchFeexpayModal();
+    else prefetchFedapayModal();
+  };
+
+  const startCheckout = () => {
+    if (selectedMethod) setOpenProvider(selectedProvider);
+  };
+
+  return (
+    <>
+      <aside
+        id="resource-purchase-aside"
+        className="rounded-3xl border border-secondary-foreground/15 bg-background/5 p-6 shadow-2xl md:p-8 md:backdrop-blur-sm"
+      >
+        <p className="text-sm text-secondary-foreground/60">
+          {isFree ? "Accès libre" : originalPrice ? "Prix promotionnel" : "Prix de la ressource"}
+        </p>
+        <div className="mt-2 flex flex-wrap items-baseline gap-3">
+          <p className="font-display text-4xl font-bold">{formatResourcePrice(resource.price)}</p>
+          {originalPrice && (
+            <>
+              <s className="text-lg text-secondary-foreground/50">{originalPrice}</s>
+              <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground">
+                -{discount}%
+              </span>
+            </>
+          )}
+        </div>
+        <p className="mt-3 text-sm leading-relaxed text-secondary-foreground/60">
+          {isFree
+            ? "Préparez un lien sécurisé pour télécharger le fichier."
+            : "Sélectionnez un moyen de paiement pour continuer."}
+        </p>
+
+        {isFree ? (
+          <ResourceDownloadAction slug={resource.slug} />
+        ) : verifiedPayment ? (
+          <button
+            type="button"
+            onClick={onVerifyPayment}
+            className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
+          >
+            <Download size={18} /> Voir le téléchargement
+          </button>
+        ) : (
+          <>
+            {isLoadingMethods ? (
+              <p className="mt-5 flex items-center gap-2 text-sm text-secondary-foreground/70">
+                <LoaderCircle size={16} className="animate-spin" />
+                Chargement des moyens de paiement…
+              </p>
+            ) : methodsError ? (
+              <div role="alert" className="mt-5 text-sm text-destructive">
+                <p>{methodsError}</p>
+                <button
+                  type="button"
+                  onClick={() => setMethodsRetry((attempt) => attempt + 1)}
+                  className="mt-2 cursor-pointer underline underline-offset-2"
+                >
+                  Réessayer
+                </button>
+              </div>
+            ) : methods.length === 0 ? (
+              <p role="alert" className="mt-5 text-sm text-destructive">
+                Aucun moyen de paiement n’est disponible pour le moment.
+              </p>
+            ) : (
+              <>
+                <PaymentMethodSelector
+                  methods={methods}
+                  selectedProvider={selectedProvider}
+                  onSelect={setSelectedProvider}
+                />
+                <button
+                  type="button"
+                  onPointerEnter={prefetchSelectedModal}
+                  onTouchStart={prefetchSelectedModal}
+                  onClick={startCheckout}
+                  aria-label={`Acheter cette ressource avec ${selectedMethod?.label} · ${formatResourcePrice(resource.price)}`}
+                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
+                >
+                  <CreditCard size={18} />
+                  {selectedMethod
+                    ? `Payer avec ${selectedMethod.label}`
+                    : "Continuer vers le paiement"}
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={onVerifyPayment}
+              className="mt-3 w-full cursor-pointer text-center text-xs text-secondary-foreground/60 underline-offset-4 transition hover:text-accent hover:underline"
+            >
+              J'ai déjà payé
+            </button>
+          </>
+        )}
+
+        <div className="mt-5 space-y-3 border-t border-secondary-foreground/15 pt-5 text-xs text-secondary-foreground/65">
+          <p className="flex items-center gap-2">
+            <MessageCircle size={14} className="text-accent" />
+            Réponse de l'équipe STAF PRINT CENTER
+          </p>
+          <p className="flex items-center gap-2">
+            <ShieldCheck size={14} className="text-accent" />
+            Licence d'utilisation incluse
+          </p>
+          <p className="flex items-center gap-2">
+            <MonitorCheck size={14} className="text-accent" />
+            Fichier numérique, aucun envoi physique
+          </p>
+        </div>
+      </aside>
+
+      {openProvider === "fedapay" && (
+        <Suspense fallback={null}>
+          <FedapayCheckoutModal resource={resource} isOpen onClose={() => setOpenProvider(null)} />
+        </Suspense>
+      )}
+      {openProvider === "feexpay" && checkoutMethod && (
+        <Suspense fallback={null}>
+          <FeexpayCheckoutModal
+            resource={resource}
+            method={checkoutMethod}
+            isOpen
+            onClose={() => setOpenProvider(null)}
+          />
+        </Suspense>
+      )}
+    </>
+  );
+}

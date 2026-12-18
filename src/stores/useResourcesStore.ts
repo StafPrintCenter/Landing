@@ -146,6 +146,9 @@ export async function createResourceCheckout(
   if (details.email?.trim()) formData.append("email", details.email.trim());
   if (details.firstName?.trim()) formData.append("firstName", details.firstName.trim());
   if (details.lastName?.trim()) formData.append("lastName", details.lastName.trim());
+  formData.append("provider", details.provider);
+  if (details.network) formData.append("network", details.network);
+  if (details.phone?.trim()) formData.append("phone", details.phone.trim());
 
   const url = resolveApiUrl(`/api/public/resources/${encodeURIComponent(slug)}/checkout`);
   const response = await fetch(url, { method: "POST", body: formData });

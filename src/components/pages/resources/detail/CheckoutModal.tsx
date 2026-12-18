@@ -52,15 +52,18 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
         email: invalidEmail ? "" : email.trim(),
         firstName,
         lastName,
+        provider: "fedapay",
       });
-      if (!checkout.paymentUrl) {
-        throw new Error("Le lien de paiement n'a pas été fourni.");
-      }
-
       storeResourceCheckoutId(resource.slug, checkout.id);
-      window.location.assign(checkout.paymentUrl);
+      if (checkout.action === "redirect" && checkout.paymentUrl) {
+        window.location.assign(checkout.paymentUrl);
+      } else {
+        throw new Error("FedaPay n'a pas retourné de lien de paiement valide.");
+      }
     } catch (submitError) {
-      setError(submitError instanceof Error ? submitError.message : "Impossible de démarrer le paiement.");
+      setError(
+        submitError instanceof Error ? submitError.message : "Impossible de démarrer le paiement.",
+      );
       setIsSubmitting(false);
     }
   };
@@ -83,7 +86,11 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
       disabled={isSubmitting}
       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground sm:w-auto"
     >
-      {isSubmitting ? <LoaderCircle size={16} className="animate-spin" /> : <ArrowRight size={16} />}
+      {isSubmitting ? (
+        <LoaderCircle size={16} className="animate-spin" />
+      ) : (
+        <ArrowRight size={16} />
+      )}
       {isSubmitting ? "Préparation…" : "Continuer vers le paiement"}
     </button>
   );
@@ -110,9 +117,14 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
 
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium">E-mail (pour recevoir votre reçu)</span>
+            <span className="mb-1.5 block text-sm font-medium">
+              E-mail (pour recevoir votre reçu)
+            </span>
             <span className="relative block">
-              <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Mail
+                size={16}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              />
               <input
                 ref={emailInputRef}
                 type="email"
@@ -154,7 +166,9 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
           {showNameFields && (
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-1.5 block text-sm font-medium">Prénom <span className="text-muted-foreground">(facultatif)</span></span>
+                <span className="mb-1.5 block text-sm font-medium">
+                  Prénom <span className="text-muted-foreground">(facultatif)</span>
+                </span>
                 <input
                   type="text"
                   name="firstName"
@@ -165,7 +179,9 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block text-sm font-medium">Nom <span className="text-muted-foreground">(facultatif)</span></span>
+                <span className="mb-1.5 block text-sm font-medium">
+                  Nom <span className="text-muted-foreground">(facultatif)</span>
+                </span>
                 <input
                   type="text"
                   name="lastName"
@@ -181,20 +197,27 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
 
         <div className="shrink-0 border-t border-border bg-background px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
           {error && (
-            <p role="alert" className="mb-3 rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">
+            <p
+              role="alert"
+              className="mb-3 rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive"
+            >
               {error}
             </p>
           )}
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
-            <button type="button" onClick={handleClose} disabled={isSubmitting} className="w-full cursor-pointer rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted disabled:opacity-50 sm:w-auto">
+            <button
+              type="button"
+              onClick={handleClose}
+              disabled={isSubmitting}
+              className="w-full cursor-pointer rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted disabled:opacity-50 sm:w-auto"
+            >
               Annuler
             </button>
             {continueButton}
           </div>
           <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
-            Vous recevrez une demande de confirmation sur votre téléphone. Validez la pour finaliser.
-
-            Après le paiement, vous reviendrez sur la page de téléchargement. Ne fermez pas la page.
+            Vous serez redirigé vers la page de paiement sécurisée FedaPay. Après le paiement, vous
+            reviendrez sur la page de téléchargement.
           </p>
         </div>
       </form>

@@ -5,5 +5,7 @@ export { ResourceDetailSkeleton } from "./Skeleton";
 export { ResourceDetailNotFound } from "./NotFound";
 export { ResourceDetailError } from "./Error";
 export { ResourceCheckoutModal } from "./CheckoutModal";
+export { FeexpayCheckoutModal } from "./FeexpayCheckoutModal";
+export { PurchaseAside } from "./PurchaseAside";
 export { VerifyPaymentModal } from "./VerifyPaymentModal";
 export { ResourceDownloadAction } from "./DownloadAction";

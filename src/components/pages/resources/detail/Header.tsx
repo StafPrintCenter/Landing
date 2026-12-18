@@ -5,13 +5,9 @@ import {
   BadgeCheck,
   CreditCard,
   Download,
-  Eye,
   FileCheck2,
   Layers3,
-  MessageCircle,
-  MonitorCheck,
   Share2,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import {
@@ -24,23 +20,15 @@ import { buildShareUrl } from "@/lib/share/build-share-url";
 import { storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 import { useIsAdSession } from "@/lib/ad-session";
-import { ResourceDownloadAction } from "./DownloadAction";
+import { PurchaseAside } from "./PurchaseAside";
 
 let shareModalImport: Promise<typeof import("@/components/modal/ShareModal")> | null = null;
-let checkoutModalImport: Promise<typeof import("./CheckoutModal")> | null = null;
 let verifyPaymentModalImport: Promise<typeof import("./VerifyPaymentModal")> | null = null;
 
 const ShareModal = lazy(() => {
   shareModalImport ??= import("@/components/modal/ShareModal");
   return shareModalImport.then((module) => ({
     default: module.ShareModal,
-  }));
-});
-
-const ResourceCheckoutModal = lazy(() => {
-  checkoutModalImport ??= import("./CheckoutModal");
-  return checkoutModalImport.then((module) => ({
-    default: module.ResourceCheckoutModal,
   }));
 });
 
@@ -55,10 +43,6 @@ function prefetchShareModal() {
   shareModalImport ??= import("@/components/modal/ShareModal");
 }
 
-function prefetchCheckoutModal() {
-  checkoutModalImport ??= import("./CheckoutModal");
-}
-
 function prefetchVerifyPaymentModal() {
   verifyPaymentModalImport ??= import("./VerifyPaymentModal");
 }
@@ -70,20 +54,18 @@ interface ResourceDetailHeaderProps {
 export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
   const isAdSession = useIsAdSession();
   const [isShareOpen, setIsShareOpen] = useState(false);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isVerifyOpen, setIsVerifyOpen] = useState(false);
   const [verifiedPayment, setVerifiedPayment] = useState<ResourcePayment | null>(null);
   const Icon = getResourceIcon(resource);
   const isFree = resource.price === 0;
-  const discount = resource.discountPercentage > 0 ? resource.discountPercentage : null;
-  const originalPrice =
-    discount !== null && resource.originalPrice !== null
-      ? formatResourcePrice(resource.originalPrice)
-      : null;
   const formattedPrice = formatResourcePrice(resource.price);
   const purchaseLabel = `Acheter · ${formattedPrice}`;
   const purchaseAriaLabel = `Acheter cette ressource · ${formattedPrice}`;
   const shareUrl = buildShareUrl(`/ressources/${resource.slug}`);
+  const openVerifyModal = () => {
+    prefetchVerifyPaymentModal();
+    setIsVerifyOpen(true);
+  };
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-secondary text-secondary-foreground">
@@ -165,89 +147,11 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
             </div>
           </div>
 
-          <aside className="rounded-3xl border border-secondary-foreground/15 bg-background/5 p-6 shadow-2xl md:p-8 md:backdrop-blur-sm">
-            <p className="text-sm text-secondary-foreground/60">
-              {isFree
-                ? "Accès libre"
-                : originalPrice
-                  ? "Prix promotionnel"
-                  : "Prix de la ressource"}
-            </p>
-            <div className="mt-2 flex flex-wrap items-baseline gap-3">
-              <p className="font-display text-4xl font-bold">
-                {formatResourcePrice(resource.price)}
-              </p>
-              {originalPrice && (
-                <>
-                  <s className="text-lg text-secondary-foreground/50">{originalPrice}</s>
-                  <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground">
-                    -{discount}%
-                  </span>
-                </>
-              )}
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-secondary-foreground/60">
-              {isFree
-                ? "Préparez un lien sécurisé pour télécharger le fichier."
-                : "Le paiement est sécurisé par FedaPay."}
-            </p>
-            {isFree ? (
-              <ResourceDownloadAction slug={resource.slug} />
-            ) : verifiedPayment ? (
-              <button
-                type="button"
-                onPointerEnter={prefetchVerifyPaymentModal}
-                onTouchStart={prefetchVerifyPaymentModal}
-                onClick={() => setIsVerifyOpen(true)}
-                className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
-              >
-                <Download size={18} /> Voir le téléchargement
-              </button>
-            ) : (
-              <div className="mt-6">
-                <button
-                  type="button"
-                  onPointerEnter={() => {
-                    if (verifiedPayment) prefetchVerifyPaymentModal();
-                    else prefetchCheckoutModal();
-                  }}
-                  onTouchStart={() => {
-                    if (verifiedPayment) prefetchVerifyPaymentModal();
-                    else prefetchCheckoutModal();
-                  }}
-                  onClick={() => setIsCheckoutOpen(true)}
-                  aria-label={purchaseAriaLabel}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
-                >
-                  <CreditCard size={18} /> {purchaseLabel}
-                </button>
-                <button
-                  type="button"
-                  onPointerEnter={prefetchVerifyPaymentModal}
-                  onTouchStart={prefetchVerifyPaymentModal}
-                  onClick={() => setIsVerifyOpen(true)}
-                  className="mt-3 w-full cursor-pointer text-center text-xs text-secondary-foreground/60 underline-offset-4 transition hover:text-accent hover:underline"
-                >
-                  J'ai déjà payé
-                </button>
-              </div>
-            )}
-            <div className="mt-5 space-y-3 border-t border-secondary-foreground/15 pt-5 text-xs text-secondary-foreground/65">
-              <p className="flex items-center gap-2">
-                <MessageCircle size={14} className="text-accent" />
-                Réponse de l'équipe STAF PRINT CENTER
-              </p>
-              <p className="flex items-center gap-2">
-                <ShieldCheck size={14} className="text-accent" />
-                Licence d'utilisation incluse
-              </p>
-              <p className="flex items-center gap-2">
-                <MonitorCheck size={14} className="text-accent" />
-                Fichier numérique, aucun envoi physique
-              </p>
-              {/* <p className="flex items-center gap-2"><Download size={14} className="text-accent" />{resource.downloadsCount} téléchargements</p> */}
-            </div>
-          </aside>
+          <PurchaseAside
+            resource={resource}
+            verifiedPayment={verifiedPayment}
+            onVerifyPayment={openVerifyModal}
+          />
         </div>
       </div>
       {!isFree && (
@@ -257,15 +161,15 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               type="button"
               onClick={() => {
                 if (verifiedPayment) {
-                  prefetchVerifyPaymentModal();
-                  setIsVerifyOpen(true);
+                  openVerifyModal();
                 } else {
-                  prefetchCheckoutModal();
-                  setIsCheckoutOpen(true);
+                  document
+                    .getElementById("resource-purchase-aside")
+                    ?.scrollIntoView({ behavior: "smooth", block: "center" });
                 }
               }}
-              onPointerEnter={prefetchCheckoutModal}
-              onTouchStart={prefetchCheckoutModal}
+              onPointerEnter={verifiedPayment ? prefetchVerifyPaymentModal : undefined}
+              onTouchStart={verifiedPayment ? prefetchVerifyPaymentModal : undefined}
               aria-label={verifiedPayment ? "Voir le téléchargement" : purchaseAriaLabel}
               className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${
                 isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
@@ -297,32 +201,19 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
           />
         </Suspense>
       )}
-      {!isFree && (
-        <>
-          {isCheckoutOpen && (
-            <Suspense fallback={null}>
-              <ResourceCheckoutModal
-                resource={resource}
-                isOpen={isCheckoutOpen}
-                onClose={() => setIsCheckoutOpen(false)}
-              />
-            </Suspense>
-          )}
-          {isVerifyOpen && (
-            <Suspense fallback={null}>
-              <VerifyPaymentModal
-                resource={resource}
-                isOpen={isVerifyOpen}
-                onClose={() => setIsVerifyOpen(false)}
-                initialPayment={verifiedPayment}
-                onApproved={(payment) => {
-                  storeResourceCheckoutId(resource.slug, payment.id);
-                  setVerifiedPayment(payment);
-                }}
-              />
-            </Suspense>
-          )}
-        </>
+      {!isFree && isVerifyOpen && (
+        <Suspense fallback={null}>
+          <VerifyPaymentModal
+            resource={resource}
+            isOpen={isVerifyOpen}
+            onClose={() => setIsVerifyOpen(false)}
+            initialPayment={verifiedPayment}
+            onApproved={(payment) => {
+              storeResourceCheckoutId(resource.slug, payment.id);
+              setVerifiedPayment(payment);
+            }}
+          />
+        </Suspense>
       )}
     </section>
   );
