@@ -5,6 +5,7 @@ import { formatResourcePrice } from "@/data/resources";
 import { checkoutModalOpen, initiateCheckout } from "@/lib/pixel";
 import { createResourceCheckout, storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import type { APIResource } from "@/data/resources";
+import { AbandonCheckoutModal } from "./AbandonCheckoutModal";
 
 interface ResourceCheckoutModalProps {
   resource: APIResource;
@@ -20,6 +21,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showNameFields, setShowNameFields] = useState(false);
+  const [isAbandonConfirmationOpen, setIsAbandonConfirmationOpen] = useState(false);
   const wasOpenRef = useRef(false);
   const initiateCheckoutSentRef = useRef(false);
   const emailInputRef = useRef<HTMLInputElement>(null);
@@ -68,14 +70,19 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
     }
   };
 
-  const handleClose = () => {
+  const requestClose = () => {
     if (isSubmitting) return;
+    setIsAbandonConfirmationOpen(true);
+  };
+
+  const confirmAbandon = () => {
     setEmail("");
     setFirstName("");
     setLastName("");
     setEmailIsInvalid(false);
     setError(null);
     setShowNameFields(false);
+    setIsAbandonConfirmationOpen(false);
     initiateCheckoutSentRef.current = false;
     onClose();
   };
@@ -98,7 +105,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
   return (
     <BaseModal
       isOpen={isOpen}
-      onClose={handleClose}
+      onClose={requestClose}
       variant="center"
       maxWidthClassName="max-w-lg"
       panelClassName="max-h-[100dvh] overflow-hidden"
@@ -207,7 +214,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
             <button
               type="button"
-              onClick={handleClose}
+              onClick={requestClose}
               disabled={isSubmitting}
               className="w-full cursor-pointer rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted disabled:opacity-50 sm:w-auto"
             >
@@ -221,6 +228,11 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
           </p>
         </div>
       </form>
+      <AbandonCheckoutModal
+        isOpen={isAbandonConfirmationOpen}
+        onKeepShopping={() => setIsAbandonConfirmationOpen(false)}
+        onConfirmAbandon={confirmAbandon}
+      />
     </BaseModal>
   );
 }

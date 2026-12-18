@@ -8,6 +8,7 @@ import {
 } from "@/data/resources";
 import { checkoutModalOpen, initiateCheckout } from "@/lib/pixel";
 import { createResourceCheckout, storeResourceCheckoutId } from "@/stores/useResourcesStore";
+import { AbandonCheckoutModal } from "./AbandonCheckoutModal";
 
 interface FeexpayCheckoutModalProps {
   resource: APIResource;
@@ -28,6 +29,7 @@ export function FeexpayCheckoutModal({
   const [emailIsInvalid, setEmailIsInvalid] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isAbandonConfirmationOpen, setIsAbandonConfirmationOpen] = useState(false);
   const wasOpenRef = useRef(false);
   const checkoutStartedRef = useRef(false);
   const emailInputRef = useRef<HTMLInputElement>(null);
@@ -86,13 +88,18 @@ export function FeexpayCheckoutModal({
     }
   };
 
-  const handleClose = () => {
+  const requestClose = () => {
     if (isSubmitting) return;
+    setIsAbandonConfirmationOpen(true);
+  };
+
+  const confirmAbandon = () => {
     setNetwork(method.networks[0]?.code ?? "");
     setPhone("");
     setEmail("");
     setEmailIsInvalid(false);
     setError(null);
+    setIsAbandonConfirmationOpen(false);
     checkoutStartedRef.current = false;
     onClose();
   };
@@ -100,7 +107,7 @@ export function FeexpayCheckoutModal({
   return (
     <BaseModal
       isOpen={isOpen}
-      onClose={handleClose}
+      onClose={requestClose}
       variant="center"
       maxWidthClassName="max-w-lg"
       panelClassName="max-h-[100dvh] overflow-hidden"
@@ -206,7 +213,7 @@ export function FeexpayCheckoutModal({
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
             <button
               type="button"
-              onClick={handleClose}
+              onClick={requestClose}
               disabled={isSubmitting}
               className="w-full cursor-pointer rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted disabled:opacity-50 sm:w-auto"
             >
@@ -214,7 +221,7 @@ export function FeexpayCheckoutModal({
             </button>
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || !network || !phone.trim()}
               className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {isSubmitting ? (
@@ -231,6 +238,11 @@ export function FeexpayCheckoutModal({
           </p>
         </div>
       </form>
+      <AbandonCheckoutModal
+        isOpen={isAbandonConfirmationOpen}
+        onKeepShopping={() => setIsAbandonConfirmationOpen(false)}
+        onConfirmAbandon={confirmAbandon}
+      />
     </BaseModal>
   );
 }
