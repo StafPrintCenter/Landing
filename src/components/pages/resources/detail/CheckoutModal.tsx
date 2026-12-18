@@ -230,6 +230,8 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
       </form>
       <AbandonCheckoutModal
         isOpen={isAbandonConfirmationOpen}
+        resourceTitle={resource.title}
+        resourcePrice={formatResourcePrice(resource.price)}
         onKeepShopping={() => setIsAbandonConfirmationOpen(false)}
         onConfirmAbandon={confirmAbandon}
       />

@@ -240,6 +240,8 @@ export function FeexpayCheckoutModal({
       </form>
       <AbandonCheckoutModal
         isOpen={isAbandonConfirmationOpen}
+        resourceTitle={resource.title}
+        resourcePrice={formatResourcePrice(resource.price)}
         onKeepShopping={() => setIsAbandonConfirmationOpen(false)}
         onConfirmAbandon={confirmAbandon}
       />
