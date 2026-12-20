@@ -1,13 +1,12 @@
 const SPC = "https://cdn.jsdelivr.net/gh/stafprintcenter/Files";
-const About = `${SPC}/Site/landing/about`;
+const LOGO = `${SPC}/Images/Logos`;
+const HERE = `${SPC}/Site`;
 
-const STEVE = "https://cdn.jsdelivr.net/gh/steveasterafovo/Files/Images/Logos/SteveAsterAfovo";
 
 export default {
-  atHr: `${About}/hero.png`,
-  atGf: `${About}/gf.png`,
-  atFt: `${About}/finition.png`,
-
-  stafMc: `${STEVE}-MC.png`,
-  stafMw: `${STEVE}-MW.png`,
+  mc: `${LOGO}/BASE-MC.png`,
+  mw: `${LOGO}/BASE-MW.png`,
+  dc: `${LOGO}/BASE-DC.png`,
+  dw: `${LOGO}/BASE-DW.png`,
+  meta: `${HERE}/all/meta/landing.avif`,
 };

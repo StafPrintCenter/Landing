@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SITE, FOOTER_LEGAL_LINKS } from "@/data/site";
-import logo from "@/assets/logos.json";
+import logo from "@/assets/logos";
 import { FacebookIcon, InstagramIcon, LinkedinIcon, TiktokIcon, XIcon } from "../icons";
 
 const SOCIAL_LINKS = [

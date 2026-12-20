@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { TYPE_LABELS, type SearchItem } from "@/lib/search";
 import { useSearchHistory } from "@/hooks/use-search-history";
 import { useGlobalSearchData } from "@/hooks/use-global-search-data";
-import logos from "@/assets/logos.json";
+import logos from "@/assets/logos";
 
 type Props = { open: boolean; onOpenChange: (v: boolean) => void };
 

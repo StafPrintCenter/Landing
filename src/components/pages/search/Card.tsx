@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { getDisciplineColorClass, getSearchTypeColorClass } from "@/data/categories";
 import { TYPE_LABELS, type SearchItem } from "@/lib/search";
-import logos from "@/assets/logos.json";
+import logos from "@/assets/logos";
 
 interface SearchResultCardProps {
   item: SearchItem;
