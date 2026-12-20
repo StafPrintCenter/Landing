@@ -71,7 +71,7 @@ export function Pagination({
   const isLast = currentPage >= lastPage;
 
   const btnBase =
-    "inline-flex h-9 min-w-9 items-center justify-center rounded-full border px-3 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40";
+    "inline-flex h-9 min-w-9 items-center justify-center rounded-full border px-3 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer";
 
   return (
     <nav
