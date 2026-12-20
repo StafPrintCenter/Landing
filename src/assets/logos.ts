@@ -5,8 +5,8 @@ const STEVE = "https://cdn.jsdelivr.net/gh/steveasterafovo/Files/Images/Logos/St
 
 export default {
   atHr: `${About}/hero.png`,
-  atGf: `${SPC}/gf.png`,
-  atFt: `${SPC}/finition.png`,
+  atGf: `${About}/gf.png`,
+  atFt: `${About}/finition.png`,
 
   stafMc: `${STEVE}-MC.png`,
   stafMw: `${STEVE}-MW.png`,
