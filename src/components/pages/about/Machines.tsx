@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/site/Reveal";
 import { MACHINES } from "@/data/atelier";
-import images from "@/assets/images.json";
+import images from "@/assets/images";
 
 export function AboutMachines() {
   return (

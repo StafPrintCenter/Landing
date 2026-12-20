@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { SITE } from "@/data/site";
-import images from "@/assets/images.json";
+import images from "@/assets/images";
 import { useStatsStore } from "@/stores/useStatsStore";
 import { StatsSkeleton } from "./StatsSkeleton";
 import { createWhatsAppContactMessage, withWhatsAppMessage } from "@/lib/message/whatsapp";

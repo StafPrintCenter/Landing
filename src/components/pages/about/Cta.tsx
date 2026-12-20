@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Quote } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { SITE } from "@/data/site";
-import images from "@/assets/images.json";
+import images from "@/assets/images";
 import { useDarkMode } from "@/hooks/use-dark-mode";
 
 export function AboutCta() {
