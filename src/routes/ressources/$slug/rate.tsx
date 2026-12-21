@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { zodValidator } from "@tanstack/zod-adapter";
-import { ArrowLeft, LoaderCircle } from "lucide-react";
+import { ArrowLeft, LoaderCircle, CornerDownLeft } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { SITE } from "@/data/site";
 import { RatingForm, ReviewSummary } from "@/components/pages/resources/rating";
@@ -118,7 +118,7 @@ function ResourceRatingPage() {
             params={{ slug }}
             className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary"
           >
-            <ArrowLeft size={15} /> Retour à la ressource
+            <CornerDownLeft size={15} /> Retour à la ressource
           </Link>
         </nav>
 
