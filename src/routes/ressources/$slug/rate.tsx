@@ -3,10 +3,15 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { zodValidator } from "@tanstack/zod-adapter";
-import { ArrowLeft, LoaderCircle, CornerDownLeft } from "lucide-react";
+import { ArrowLeft, CornerDownLeft } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { SITE } from "@/data/site";
-import { RatingForm, ReviewSummary } from "@/components/pages/resources/rating";
+import {
+  RatingForm,
+  RatingLoadingState,
+  RatingNotFoundState,
+  ReviewSummary,
+} from "@/components/pages/resources/rating";
 import {
   fetchResourceReview,
   fetchResourceBySlug,
@@ -118,24 +123,23 @@ function ResourceRatingPage() {
             params={{ slug }}
             className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary"
           >
-            <CornerDownLeft size={15} /> Retour à la ressource
+            <CornerDownLeft size={15} />
+            <span className="block min-w-0 max-w-48 truncate md:max-w-72" title={resource.title}>
+              Retour à {resource.title}
+            </span>
           </Link>
         </nav>
 
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm md:p-10">
           {query.isLoading ? (
-            <div className="flex flex-col items-center gap-3 py-12 text-center text-sm text-muted-foreground">
-              <LoaderCircle size={24} className="animate-spin" />
-              Chargement du formulaire…
-            </div>
+            <RatingLoadingState />
           ) : !token ? (
-            <RatingMessage
+            <RatingNotFoundState
               title="Lien incomplet"
               message="Le lien de notation ne contient pas de jeton valide."
             />
           ) : query.isError || !invitation ? (
-            <RatingMessage
-              title="Lien introuvable"
+            <RatingNotFoundState
               message={
                 query.error instanceof Error
                   ? query.error.message
@@ -174,6 +178,7 @@ function ResourceRatingPage() {
                   review={invitation.review}
                   isSubmitting={isSubmitting}
                   error={error}
+                  onCancel={invitation.hasReviewed ? () => setIsEditing(false) : undefined}
                   onSubmit={handleSubmit}
                 />
               )}
@@ -182,14 +187,5 @@ function ResourceRatingPage() {
         </div>
       </section>
     </SiteShell>
-  );
-}
-
-function RatingMessage({ title, message }: { title: string; message: string }) {
-  return (
-    <div className="py-8 text-center">
-      <h1 className="font-display text-2xl font-bold">{title}</h1>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{message}</p>
-    </div>
   );
 }

@@ -22,6 +22,7 @@ import { storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 import { useIsAdSession } from "@/lib/ad-session";
 import { PurchaseAside } from "./PurchaseAside";
+import { ResourceDemoModal } from "./ResourceDemoModal";
 
 let shareModalImport: Promise<typeof import("@/components/modal/ShareModal")> | null = null;
 let verifyPaymentModalImport: Promise<typeof import("./VerifyPaymentModal")> | null = null;
@@ -156,6 +157,11 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                   </>
                 )}
               </div>
+              {resource.demoUrl && (
+                <div className="mt-7">
+                  <ResourceDemoModal resource={resource} />
+                </div>
+              )}
             </div>
           </div>
 

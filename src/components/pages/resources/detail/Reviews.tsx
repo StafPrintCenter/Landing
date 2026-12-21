@@ -124,14 +124,35 @@ export function ResourceReviews({
             Ce qu’en pensent les clients.
           </h2>
         </div>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          {typeof averageRating === "number" && (
-            <>
-              <Star size={16} className="fill-accent text-accent" />
-              <span className="font-semibold text-foreground">{averageRating.toFixed(1)} / 5</span>
-            </>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            {typeof averageRating === "number" && (
+              <>
+                <Star size={16} className="fill-accent text-accent" />
+                <span className="font-semibold text-foreground">
+                  {averageRating.toFixed(1)} / 5
+                </span>
+              </>
+            )}
+            <span>{reviewsCount ?? reviews.length} avis</span>
+          </div>
+          {reviews.length > 5 && (
+            <button
+              type="button"
+              onClick={() => setShowAll((current) => !current)}
+              className="hidden cursor-pointer items-center gap-2 text-sm font-semibold text-primary hover:underline md:inline-flex"
+            >
+              {showAll ? (
+                <>
+                  Voir les derniers avis <ArrowUp size={15} />
+                </>
+              ) : (
+                <>
+                  Voir tous les avis ({reviews.length}) <ArrowDown size={15} />
+                </>
+              )}
+            </button>
           )}
-          <span>{reviewsCount ?? reviews.length} avis</span>
         </div>
       </div>
 
@@ -195,7 +216,7 @@ export function ResourceReviews({
         <button
           type="button"
           onClick={() => setShowAll((current) => !current)}
-          className="mt-6 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary hover:underline"
+          className="mt-6 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary hover:underline md:hidden"
         >
           {showAll ? (
             <>

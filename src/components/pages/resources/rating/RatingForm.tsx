@@ -6,10 +6,11 @@ interface RatingFormProps {
   review: ResourceReviewInvitation["review"];
   isSubmitting: boolean;
   error: string | null;
+  onCancel?: () => void;
   onSubmit: (submission: ResourceReviewSubmission) => void;
 }
 
-export function RatingForm({ review, isSubmitting, error, onSubmit }: RatingFormProps) {
+export function RatingForm({ review, isSubmitting, error, onCancel, onSubmit }: RatingFormProps) {
   const [rating, setRating] = useState(review?.rating ?? 0);
   const [reviewerName, setReviewerName] = useState(review?.reviewerName ?? "");
   const [reviewText, setReviewText] = useState(review?.review ?? "");
@@ -94,14 +95,30 @@ export function RatingForm({ review, isSubmitting, error, onSubmit }: RatingForm
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {isSubmitting && <LoaderCircle size={16} className="animate-spin" />}
-        {isSubmitting ? "Enregistrement…" : review ? "Mettre à jour mon avis" : "Envoyer mon avis"}
-      </button>
+      <div className="flex flex-col-reverse gap-3 sm:flex-row">
+        {onCancel && (
+          <button
+            type="button"
+            onClick={onCancel}
+            disabled={isSubmitting}
+            className="inline-flex cursor-pointer items-center justify-center rounded-full border border-border px-5 py-3.5 text-sm font-semibold transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-60 sm:flex-1"
+          >
+            Annuler
+          </button>
+        )}
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isSubmitting && <LoaderCircle size={16} className="animate-spin" />}
+          {isSubmitting
+            ? "Enregistrement…"
+            : review
+              ? "Mettre à jour mon avis"
+              : "Envoyer mon avis"}
+        </button>
+      </div>
     </form>
   );
 }
