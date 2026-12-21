@@ -22,12 +22,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { title: OPTIMIZED_TITLE },
         { name: "description", content: OPTIMIZED_DESC },
         { name: "author", content: `${SITE.manager}` },
+        { name: "theme-color", content: "#181060" },
 
         /* Open Graph / Facebook / WhatsApp */
         { property: "og:title", content: OPTIMIZED_TITLE },
         { property: "og:description", content: OPTIMIZED_DESC },
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: `${SITE.name}` },
+        { property: "og:logo", content: `${logo.mc}` },
         { property: "og:image", content: `${logo.meta}` },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
