@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { BaseModal } from "@/components/modal/BaseModal";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, X } from "lucide-react";
 import type { APIResource } from "@/data/resources";
 
 export function ResourceMedia({ resource }: { resource: APIResource }) {
@@ -23,36 +23,14 @@ export function ResourceMedia({ resource }: { resource: APIResource }) {
 
   return (
     <>
-      <section className="container-x pb-10 pt-2 md:pb-12 md:pt-4">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Aperçus</p>
-          <h2 className="mt-2 font-display text-2xl font-bold">
-            Découvrez la ressource en images.
-          </h2>
-        </div>
-        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-          {images.map((image, index) => (
-            <button
-              key={`${image.url}-${index}`}
-              type="button"
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Voir ${image.label.toLowerCase()} en grand`}
-              className="group cursor-zoom-in overflow-hidden rounded-xl border border-border bg-muted text-left"
-            >
-              <img
-                src={image.url}
-                alt={`${image.label} de ${resource.title}`}
-                loading="lazy"
-                decoding="async"
-                className="aspect-4/3 w-full object-cover transition duration-300 group-hover:scale-105"
-              />
-              <span className="block px-3 py-2 text-xs font-medium text-muted-foreground">
-                {image.label}
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
+      <button
+        type="button"
+        onClick={() => setActiveIndex(0)}
+        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-secondary-foreground/30 bg-white/5 px-5 py-3 text-sm font-semibold text-secondary-foreground transition hover:border-accent/50 hover:text-accent"
+      >
+        <Eye size={16} aria-hidden="true" />
+        Aperçu
+      </button>
 
       <BaseModal
         isOpen={activeIndex !== null}
@@ -96,9 +74,30 @@ export function ResourceMedia({ resource }: { resource: APIResource }) {
               alt={`${images[activeIndex].label} de ${resource.title}`}
               className="max-h-[78vh] w-full object-contain"
             />
-            <p className="pt-3 text-center text-sm text-white/75">
-              {images[activeIndex].label} · {activeIndex + 1} / {images.length}
-            </p>
+            <div className="flex items-center justify-between gap-4 pt-3 text-sm text-white/75">
+              <span>{images[activeIndex].label}</span>
+              <span>
+                {activeIndex + 1} / {images.length}
+              </span>
+            </div>
+            {images.length > 1 && (
+              <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                {images.map((image, index) => (
+                  <button
+                    key={`${image.url}-${index}`}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    aria-label={`Afficher ${image.label.toLowerCase()}`}
+                    aria-pressed={index === activeIndex}
+                    className={`shrink-0 cursor-pointer overflow-hidden rounded-md border-2 ${
+                      index === activeIndex ? "border-accent" : "border-transparent"
+                    }`}
+                  >
+                    <img src={image.url} alt="" loading="lazy" className="h-12 w-16 object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </BaseModal>

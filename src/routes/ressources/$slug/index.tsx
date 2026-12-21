@@ -8,7 +8,6 @@ import {
   ResourceDetailRelated,
   ResourceDetailSections,
   ResourceDetailSkeleton,
-  ResourceMedia,
   ResourceReviews,
 } from "@/components/pages/resources/detail";
 import { fetchResourceBySlug } from "@/stores/useResourcesStore";
@@ -73,7 +72,6 @@ function ResourceDetailPage() {
   return (
     <SiteShell>
       <ResourceDetailHeader resource={resource} />
-      <ResourceMedia resource={resource} />
       <ResourceDetailSections resource={resource} />
       <ResourceReviews
         slug={resource.slug}

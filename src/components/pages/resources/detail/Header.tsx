@@ -23,6 +23,7 @@ import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 import { useIsAdSession } from "@/lib/ad-session";
 import { PurchaseAside } from "./PurchaseAside";
 import { ResourceDemoModal } from "./ResourceDemoModal";
+import { ResourceMedia } from "./ResourceMedia";
 
 let shareModalImport: Promise<typeof import("@/components/modal/ShareModal")> | null = null;
 let verifyPaymentModalImport: Promise<typeof import("./VerifyPaymentModal")> | null = null;
@@ -128,6 +129,26 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
                 {resource.title}
               </h1>
+              {(resource.demoUrl || resource.cover || resource.previews?.length) && (
+                <div
+                  className={`mt-5 grid gap-3 ${
+                    resource.demoUrl && (resource.cover || resource.previews?.length)
+                      ? "grid-cols-2"
+                      : "grid-cols-1"
+                  }`}
+                >
+                  {resource.demoUrl && (
+                    <div className="[&>button]:w-full">
+                      <ResourceDemoModal resource={resource} />
+                    </div>
+                  )}
+                  {(resource.cover || resource.previews?.length) && (
+                    <div className="[&>button]:w-full">
+                      <ResourceMedia resource={resource} />
+                    </div>
+                  )}
+                </div>
+              )}
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary-foreground/75">
                 {resource.description ?? resource.short}
               </p>
@@ -157,11 +178,6 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                   </>
                 )}
               </div>
-              {resource.demoUrl && (
-                <div className="mt-7">
-                  <ResourceDemoModal resource={resource} />
-                </div>
-              )}
             </div>
           </div>
 
