@@ -39,9 +39,37 @@ export async function fetchPublicResources(params: Parameters<typeof fetchList>[
 
 export function fetchResourceBySlug(
   slug: string,
-  options?: { trackView?: boolean },
+  options?: {
+    trackView?: boolean;
+    reviewSort?: "oldest" | "newest" | "highest" | "lowest";
+    reviewRating?: number;
+    reviewPage?: number;
+    reviewPerPage?: number;
+  },
 ): Promise<APIResource | null> {
-  return fetchById(slug, options);
+  const query = new URLSearchParams();
+  if (options?.trackView === false) query.set("trackView", "false");
+  if (options?.reviewSort) query.set("reviewSort", options.reviewSort);
+  if (options?.reviewRating !== undefined) {
+    query.set("reviewRating", String(options.reviewRating));
+  }
+  if (options?.reviewPage !== undefined) query.set("reviewPage", String(options.reviewPage));
+  if (options?.reviewPerPage !== undefined) {
+    query.set("reviewPerPage", String(options.reviewPerPage));
+  }
+
+  const queryString = query.toString();
+  const url = resolveApiUrl(
+    `/api/public/resources/${encodeURIComponent(slug)}${queryString ? `?${queryString}` : ""}`,
+  );
+  return fetch(url).then(async (response) => {
+    if (response.status === 404) return null;
+    if (!response.ok) {
+      throw await parseApiError(response, "Erreur lors de la récupération de la ressource.");
+    }
+    const result: { data: APIResource } = await response.json();
+    return result.data;
+  });
 }
 
 export async function fetchResourceForPayment(resourceId: string): Promise<APIResource | null> {

@@ -22,6 +22,15 @@ export type APIResourceReview = {
   createdAt: string;
 };
 
+export type ResourceReviewsPagination = {
+  currentPage: number;
+  perPage: number;
+  total: number;
+  lastPage: number;
+  from: number | null;
+  to: number | null;
+};
+
 export type APIResource = {
   id?: string;
   slug: string;
@@ -42,6 +51,7 @@ export type APIResource = {
   reviewsCount?: number;
   averageRating?: number | null;
   reviews?: APIResourceReview[];
+  reviewsPagination?: ResourceReviewsPagination;
   description?: string;
   includes?: string[];
   outcomes?: string[];

@@ -1,8 +1,18 @@
 import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Pencil, Star } from "lucide-react";
-import type { APIResourceReview } from "@/data/resources";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  LoaderCircle,
+  Pencil,
+  Star,
+} from "lucide-react";
+import type { APIResource, APIResourceReview } from "@/data/resources";
 import { getResourceReviewSession } from "@/lib/resource-review-session";
+import { fetchResourceBySlug } from "@/stores/useResourcesStore";
 import {
   Carousel,
   CarouselContent,
@@ -60,21 +70,50 @@ function ReviewCard({
   );
 }
 
-export function ResourceReviews({
-  slug,
-  reviews,
-  reviewsCount,
-  averageRating,
-}: {
-  slug: string;
-  reviews: APIResourceReview[];
-  reviewsCount?: number;
-  averageRating?: number | null;
-}) {
+const REVIEWS_PER_PAGE_OPTIONS = [5, 10, 20, 50, 100];
+const EMPTY_REVIEWS: APIResourceReview[] = [];
+
+export function ResourceReviews({ resource }: { resource: APIResource }) {
+  const slug = resource.slug;
   const [showAll, setShowAll] = useState(false);
   const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [editTokens, setEditTokens] = useState<Record<string, string>>({});
+  const [reviewSort, setReviewSort] = useState<"oldest" | "newest" | "highest" | "lowest">(
+    "newest",
+  );
+  const [reviewRating, setReviewRating] = useState<number | undefined>(undefined);
+  const [reviewPage, setReviewPage] = useState(1);
+  const [reviewPerPage, setReviewPerPage] = useState(10);
+
+  const reviewsQuery = useQuery({
+    queryKey: ["resources", "reviews", slug, reviewSort, reviewRating, reviewPage, reviewPerPage],
+    queryFn: async () => {
+      const result = await fetchResourceBySlug(slug, {
+        trackView: false,
+        reviewSort,
+        reviewRating,
+        reviewPage,
+        reviewPerPage,
+      });
+      if (!result) throw new Error("Cette ressource est introuvable.");
+      return result;
+    },
+    initialData:
+      reviewSort === "newest" &&
+      reviewRating === undefined &&
+      reviewPage === 1 &&
+      reviewPerPage === 10
+        ? resource
+        : undefined,
+    placeholderData: (previousData) => previousData,
+    retry: false,
+  });
+  const displayedResource = reviewsQuery.data ?? resource;
+  const reviews = displayedResource.reviews ?? EMPTY_REVIEWS;
+  const pagination = displayedResource.reviewsPagination;
+  const reviewsCount = pagination?.total ?? resource.reviewsCount ?? reviews.length;
+  const averageRating = resource.averageRating;
   const latestReviews = reviews.slice(0, 5);
 
   useEffect(() => {
@@ -113,6 +152,24 @@ export function ResourceReviews({
     return () => window.clearTimeout(timer);
   }, [reviews, slug]);
 
+  const setSort = (value: typeof reviewSort) => {
+    setReviewSort(value);
+    setReviewPage(1);
+  };
+
+  const setRating = (value: number | undefined) => {
+    setReviewRating(value);
+    setReviewPage(1);
+  };
+
+  const setPerPage = (value: number) => {
+    setReviewPerPage(value);
+    setReviewPage(1);
+  };
+
+  const hasMultiplePages = (pagination?.lastPage ?? 1) > 1;
+  const hasReviewsToExpand = (resource.reviewsCount ?? resource.reviews?.length ?? 0) > 5;
+
   return (
     <section className="container-x pb-16 md:pb-20" aria-labelledby="resource-reviews-heading">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -136,10 +193,13 @@ export function ResourceReviews({
             )}
             <span>{reviewsCount ?? reviews.length} avis</span>
           </div>
-          {reviews.length > 5 && (
+          {hasReviewsToExpand && (
             <button
               type="button"
-              onClick={() => setShowAll((current) => !current)}
+              onClick={() => {
+                setShowAll((current) => !current);
+                setReviewPage(1);
+              }}
               className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary hover:underline"
             >
               {showAll ? (
@@ -148,7 +208,8 @@ export function ResourceReviews({
                 </>
               ) : (
                 <>
-                  Voir tous les avis ({reviews.length}) <ArrowDown size={15} />
+                  Voir tous les avis ({resource.reviewsCount ?? reviews.length}){" "}
+                  <ArrowDown size={15} />
                 </>
               )}
             </button>
@@ -156,9 +217,75 @@ export function ResourceReviews({
         </div>
       </div>
 
-      {reviews.length === 0 ? (
+      {showAll && (
+        <div className="mt-6 flex flex-wrap items-end gap-3 rounded-xl border border-border bg-card p-4">
+          <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
+            Trier par
+            <select
+              value={reviewSort}
+              onChange={(event) => setSort(event.target.value as typeof reviewSort)}
+              className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
+            >
+              <option value="newest">Plus récents</option>
+              <option value="oldest">Plus anciens</option>
+              <option value="highest">Meilleures notes</option>
+              <option value="lowest">Notes les plus basses</option>
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
+            Note
+            <select
+              value={reviewRating ?? ""}
+              onChange={(event) =>
+                setRating(event.target.value ? Number(event.target.value) : undefined)
+              }
+              className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
+            >
+              <option value="">Toutes les notes</option>
+              {[5, 4, 3, 2, 1].map((rating) => (
+                <option key={rating} value={rating}>
+                  {rating} étoile{rating > 1 ? "s" : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
+            Avis par page
+            <select
+              value={reviewPerPage}
+              onChange={(event) => setPerPage(Number(event.target.value))}
+              className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
+            >
+              {REVIEWS_PER_PAGE_OPTIONS.map((count) => (
+                <option key={count} value={count}>
+                  {count}
+                </option>
+              ))}
+            </select>
+          </label>
+          {reviewsQuery.isFetching && (
+            <span className="inline-flex items-center gap-2 pb-2 text-xs text-muted-foreground">
+              <LoaderCircle size={14} className="animate-spin" />
+              Mise à jour…
+            </span>
+          )}
+        </div>
+      )}
+
+      {reviewsQuery.isError && !reviewsQuery.data ? (
+        <p
+          role="alert"
+          className="mt-7 rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-sm text-destructive"
+        >
+          {reviewsQuery.error instanceof Error
+            ? reviewsQuery.error.message
+            : "Impossible de charger les avis."}
+        </p>
+      ) : reviews.length === 0 ? (
         <p className="mt-7 rounded-2xl border border-border bg-card p-6 text-sm text-muted-foreground">
-          Aucun avis pour le moment. Soyez le premier à partager votre expérience.
+          {reviewRating
+            ? "Aucun avis ne correspond à cette note."
+            : "Aucun avis pour le moment. Soyez le premier à partager votre expérience."}
         </p>
       ) : showAll ? (
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -209,6 +336,43 @@ export function ResourceReviews({
               </button>
             </div>
           )}
+        </div>
+      )}
+
+      {showAll && hasMultiplePages && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm text-muted-foreground">
+            Avis {pagination?.from ?? 0}–{pagination?.to ?? 0} sur {pagination?.total ?? 0}
+          </p>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setReviewPage((page) => Math.max(1, page - 1))}
+              disabled={reviewPage <= 1 || reviewsQuery.isFetching}
+              aria-label="Page précédente"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ArrowLeft size={16} />
+            </button>
+            <span className="text-sm text-muted-foreground">
+              Page{" "}
+              {reviewsQuery.isPlaceholderData
+                ? reviewPage
+                : (pagination?.currentPage ?? reviewPage)}{" "}
+              / {pagination?.lastPage ?? 1}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setReviewPage((page) => Math.min(pagination?.lastPage ?? page, page + 1))
+              }
+              disabled={reviewPage >= (pagination?.lastPage ?? 1) || reviewsQuery.isFetching}
+              aria-label="Page suivante"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ArrowRight size={16} />
+            </button>
+          </div>
         </div>
       )}
     </section>

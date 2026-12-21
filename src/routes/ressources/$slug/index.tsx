@@ -73,12 +73,7 @@ function ResourceDetailPage() {
     <SiteShell>
       <ResourceDetailHeader resource={resource} />
       <ResourceDetailSections resource={resource} />
-      <ResourceReviews
-        slug={resource.slug}
-        reviews={resource.reviews ?? []}
-        reviewsCount={resource.reviewsCount}
-        averageRating={resource.averageRating}
-      />
+      <ResourceReviews resource={resource} />
       <ResourceDetailRelated resource={resource} />
     </SiteShell>
   );
