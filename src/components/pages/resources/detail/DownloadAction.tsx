@@ -8,6 +8,7 @@ interface PreparedDownload {
   url: string;
   fileName: string;
   expiresAt: number;
+  reviewUrl?: string;
 }
 
 interface ResourceDownloadActionProps {
@@ -59,6 +60,7 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
         url: download.url,
         fileName: download.file_name,
         expiresAt: Date.now() + Math.max(0, download.expires_in) * 1000,
+        reviewUrl: download.review_url,
       });
     } catch (error) {
       toast.error(
@@ -124,6 +126,14 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
               Lien valable encore {Math.floor(secondsLeft / 60)}:
               {String(secondsLeft % 60).padStart(2, "0")}
             </span>
+            {preparedDownload.reviewUrl && (
+              <a
+                href={preparedDownload.reviewUrl}
+                className="mt-3 text-xs font-semibold text-accent underline underline-offset-4"
+              >
+                Noter cette ressource
+              </a>
+            )}
           </div>
         )}
       </div>

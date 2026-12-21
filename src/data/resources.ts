@@ -14,6 +14,14 @@ import {
 export const RESOURCE_CATEGORIES = ["Gabarit", "Guide", "Outil"] as const;
 export type ResourceCategory = (typeof RESOURCE_CATEGORIES)[number];
 
+export type APIResourceReview = {
+  id: string;
+  reviewerName?: string;
+  rating: number;
+  review?: string;
+  createdAt: string;
+};
+
 export type APIResource = {
   id?: string;
   slug: string;
