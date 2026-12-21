@@ -5,6 +5,7 @@ import {
   BadgeCheck,
   CreditCard,
   Download,
+  Eye,
   FileCheck2,
   Layers3,
   Share2,
@@ -142,7 +143,18 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                   <BadgeCheck size={16} className="text-accent" />
                   {resource.status}
                 </span>
-                {/* <span className="inline-flex items-center gap-2"><Eye size={16} className="text-accent" />{resource.viewsCount} vues</span> */}
+                {typeof resource.downloadsCount === "number" && resource.downloadsCount >= 50 && (
+                  <>
+                    <span className="inline-flex items-center gap-2">
+                      <Eye size={16} className="text-accent" />
+                      {resource.viewsCount} vues
+                    </span>
+                    <span className="inline-flex items-center gap-2">
+                      <Download size={16} className="text-accent" />
+                      {resource.downloadsCount} téléchargements
+                    </span>
+                  </>
+                )}
               </div>
             </div>
           </div>

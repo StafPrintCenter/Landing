@@ -8,6 +8,7 @@ import {
   ResourceDetailRelated,
   ResourceDetailSections,
   ResourceDetailSkeleton,
+  ResourceReviews,
 } from "@/components/pages/resources/detail";
 import { fetchResourceBySlug } from "@/stores/useResourcesStore";
 import { SITE } from "@/data/site";
@@ -32,22 +33,22 @@ export const Route = createFileRoute("/ressources/$slug/")({
     return {
       meta: resource
         ? [
-          { title },
-          { name: "description", content: description },
-          { property: "og:type", content: "website" },
-          { property: "og:title", content: title },
-          { property: "og:description", content: description },
-          ...(resource.cover
-            ? [
-              { property: "og:image", content: resource.cover },
-              { property: "og:image:alt", content: resource.title },
-              { name: "twitter:card", content: "summary_large_image" },
-              { name: "twitter:image", content: resource.cover },
-            ]
-            : [{ name: "twitter:card", content: "summary" }]),
-          { name: "twitter:title", content: title },
-          { name: "twitter:description", content: description },
-        ]
+            { title },
+            { name: "description", content: description },
+            { property: "og:type", content: "website" },
+            { property: "og:title", content: title },
+            { property: "og:description", content: description },
+            ...(resource.cover
+              ? [
+                  { property: "og:image", content: resource.cover },
+                  { property: "og:image:alt", content: resource.title },
+                  { name: "twitter:card", content: "summary_large_image" },
+                  { name: "twitter:image", content: resource.cover },
+                ]
+              : [{ name: "twitter:card", content: "summary" }]),
+            { name: "twitter:title", content: title },
+            { name: "twitter:description", content: description },
+          ]
         : [{ title }],
       links: [{ rel: "canonical", href: buildShareUrl(url) }],
     };
@@ -72,6 +73,11 @@ function ResourceDetailPage() {
     <SiteShell>
       <ResourceDetailHeader resource={resource} />
       <ResourceDetailSections resource={resource} />
+      <ResourceReviews
+        reviews={resource.reviews ?? []}
+        reviewsCount={resource.reviewsCount}
+        averageRating={resource.averageRating}
+      />
       <ResourceDetailRelated resource={resource} />
     </SiteShell>
   );

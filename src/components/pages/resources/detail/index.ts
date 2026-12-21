@@ -1,5 +1,6 @@
 export { ResourceDetailHeader } from "./Header";
 export { ResourceDetailSections } from "./Sections";
+export { ResourceReviews } from "./Reviews";
 export { ResourceDetailRelated } from "./Related";
 export { ResourceDetailSkeleton } from "./Skeleton";
 export { ResourceDetailNotFound } from "./NotFound";

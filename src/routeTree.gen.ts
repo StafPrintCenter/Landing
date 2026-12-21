@@ -48,6 +48,7 @@ import { Route as ToolsRessourcesIndexRouteImport } from './routes/tools/ressour
 import { Route as RessourcesSlugIndexRouteImport } from './routes/ressources/$slug/index'
 import { Route as CareersOffersIndexRouteImport } from './routes/careers/offers/index'
 import { Route as CareersInternshipIndexRouteImport } from './routes/careers/internship/index'
+import { Route as RessourcesSlugRateRouteImport } from './routes/ressources/$slug/rate'
 import { Route as RessourcesSlugLookRouteImport } from './routes/ressources/$slug/look'
 import { Route as CareersInternshipCheckRouteImport } from './routes/careers/internship/check'
 import { Route as ToolsRessourcesSlugIndexRouteImport } from './routes/tools/ressources/$slug/index'
@@ -250,6 +251,11 @@ const CareersInternshipIndexRoute = CareersInternshipIndexRouteImport.update({
   path: '/careers/internship/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RessourcesSlugRateRoute = RessourcesSlugRateRouteImport.update({
+  id: '/ressources/$slug/rate',
+  path: '/ressources/$slug/rate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RessourcesSlugLookRoute = RessourcesSlugLookRouteImport.update({
   id: '/ressources/$slug/look',
   path: '/ressources/$slug/look',
@@ -320,6 +326,7 @@ export interface FileRoutesByFullPath {
   '/verify-certificate/': typeof VerifyCertificateIndexRoute
   '/careers/internship/check': typeof CareersInternshipCheckRoute
   '/ressources/$slug/look': typeof RessourcesSlugLookRoute
+  '/ressources/$slug/rate': typeof RessourcesSlugRateRoute
   '/careers/internship/': typeof CareersInternshipIndexRoute
   '/careers/offers/': typeof CareersOffersIndexRoute
   '/ressources/$slug/': typeof RessourcesSlugIndexRoute
@@ -367,6 +374,7 @@ export interface FileRoutesByTo {
   '/verify-certificate': typeof VerifyCertificateIndexRoute
   '/careers/internship/check': typeof CareersInternshipCheckRoute
   '/ressources/$slug/look': typeof RessourcesSlugLookRoute
+  '/ressources/$slug/rate': typeof RessourcesSlugRateRoute
   '/careers/internship': typeof CareersInternshipIndexRoute
   '/careers/offers': typeof CareersOffersIndexRoute
   '/ressources/$slug': typeof RessourcesSlugIndexRoute
@@ -415,6 +423,7 @@ export interface FileRoutesById {
   '/verify-certificate/': typeof VerifyCertificateIndexRoute
   '/careers/internship/check': typeof CareersInternshipCheckRoute
   '/ressources/$slug/look': typeof RessourcesSlugLookRoute
+  '/ressources/$slug/rate': typeof RessourcesSlugRateRoute
   '/careers/internship/': typeof CareersInternshipIndexRoute
   '/careers/offers/': typeof CareersOffersIndexRoute
   '/ressources/$slug/': typeof RessourcesSlugIndexRoute
@@ -464,6 +473,7 @@ export interface FileRouteTypes {
     | '/verify-certificate/'
     | '/careers/internship/check'
     | '/ressources/$slug/look'
+    | '/ressources/$slug/rate'
     | '/careers/internship/'
     | '/careers/offers/'
     | '/ressources/$slug/'
@@ -511,6 +521,7 @@ export interface FileRouteTypes {
     | '/verify-certificate'
     | '/careers/internship/check'
     | '/ressources/$slug/look'
+    | '/ressources/$slug/rate'
     | '/careers/internship'
     | '/careers/offers'
     | '/ressources/$slug'
@@ -558,6 +569,7 @@ export interface FileRouteTypes {
     | '/verify-certificate/'
     | '/careers/internship/check'
     | '/ressources/$slug/look'
+    | '/ressources/$slug/rate'
     | '/careers/internship/'
     | '/careers/offers/'
     | '/ressources/$slug/'
@@ -606,6 +618,7 @@ export interface RootRouteChildren {
   VerifyCertificateIndexRoute: typeof VerifyCertificateIndexRoute
   CareersInternshipCheckRoute: typeof CareersInternshipCheckRoute
   RessourcesSlugLookRoute: typeof RessourcesSlugLookRoute
+  RessourcesSlugRateRoute: typeof RessourcesSlugRateRoute
   CareersInternshipIndexRoute: typeof CareersInternshipIndexRoute
   CareersOffersIndexRoute: typeof CareersOffersIndexRoute
   RessourcesSlugIndexRoute: typeof RessourcesSlugIndexRoute
@@ -891,6 +904,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersInternshipIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ressources/$slug/rate': {
+      id: '/ressources/$slug/rate'
+      path: '/ressources/$slug/rate'
+      fullPath: '/ressources/$slug/rate'
+      preLoaderRoute: typeof RessourcesSlugRateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ressources/$slug/look': {
       id: '/ressources/$slug/look'
       path: '/ressources/$slug/look'
@@ -974,6 +994,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyCertificateIndexRoute: VerifyCertificateIndexRoute,
   CareersInternshipCheckRoute: CareersInternshipCheckRoute,
   RessourcesSlugLookRoute: RessourcesSlugLookRoute,
+  RessourcesSlugRateRoute: RessourcesSlugRateRoute,
   CareersInternshipIndexRoute: CareersInternshipIndexRoute,
   CareersOffersIndexRoute: CareersOffersIndexRoute,
   RessourcesSlugIndexRoute: RessourcesSlugIndexRoute,
