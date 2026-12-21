@@ -140,7 +140,7 @@ export function ResourceReviews({
             <button
               type="button"
               onClick={() => setShowAll((current) => !current)}
-              className="hidden cursor-pointer items-center gap-2 text-sm font-semibold text-primary hover:underline md:inline-flex"
+              className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary hover:underline"
             >
               {showAll ? (
                 <>
@@ -210,24 +210,6 @@ export function ResourceReviews({
             </div>
           )}
         </div>
-      )}
-
-      {reviews.length > 5 && (
-        <button
-          type="button"
-          onClick={() => setShowAll((current) => !current)}
-          className="mt-6 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary hover:underline md:hidden"
-        >
-          {showAll ? (
-            <>
-              Voir les derniers avis <ArrowUp size={15} />
-            </>
-          ) : (
-            <>
-              Voir tous les avis ({reviews.length}) <ArrowDown size={15} />
-            </>
-          )}
-        </button>
       )}
     </section>
   );

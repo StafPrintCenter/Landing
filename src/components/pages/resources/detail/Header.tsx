@@ -165,7 +165,7 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
                   <BadgeCheck size={16} className="text-accent" />
                   {resource.status}
                 </span>
-                {typeof resource.downloadsCount === "number" && resource.downloadsCount >= 50 && (
+                {typeof resource.downloadsCount === "number" && (
                   <>
                     <span className="inline-flex items-center gap-2">
                       <Eye size={16} className="text-accent" />

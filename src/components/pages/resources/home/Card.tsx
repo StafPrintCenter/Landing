@@ -77,7 +77,7 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
             <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
               <div className="flex flex-col gap-1 text-xs text-muted-foreground">
                 <span>{resource.format}</span>
-                {typeof resource.downloadsCount === "number" && resource.downloadsCount >= 50 && (
+                {typeof resource.downloadsCount === "number" && (
                   <span className="inline-flex items-center gap-3">
                     <span className="inline-flex items-center gap-1">
                       <Eye size={12} />
