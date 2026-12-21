@@ -46,7 +46,7 @@ export function ResourceDemoModal({ resource }: { resource: APIResource }) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent/50 bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition hover:opacity-90"
+        className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-accent/50 bg-accent px-5 py-3 text-center text-sm font-semibold text-accent-foreground transition hover:opacity-90"
       >
         <Play size={16} fill="currentColor" />
         Voir la démo
