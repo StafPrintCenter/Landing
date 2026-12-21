@@ -1,11 +1,22 @@
 import { ArrowDownUp, ArrowUpDown, SlidersHorizontal } from "lucide-react";
-import { RESOURCE_CATEGORIES as RESOURCE_CATEGORY_VALUES, type ResourceCategory } from "@/data/resources";
+import {
+  RESOURCE_CATEGORIES as RESOURCE_CATEGORY_VALUES,
+  type ResourceCategory,
+} from "@/data/resources";
 
 export const RESOURCE_CATEGORIES = ["Tout", ...RESOURCE_CATEGORY_VALUES] as const;
 export type ResourceCategoryFilter = (typeof RESOURCE_CATEGORIES)[number];
 export const RESOURCE_PRICE_FILTERS = ["all", "free", "paid"] as const;
 export type ResourcePriceFilter = (typeof RESOURCE_PRICE_FILTERS)[number];
-export const RESOURCE_SORT_OPTIONS = ["default", "alpha", "price", "downloads", "views"] as const;
+export const RESOURCE_SORT_OPTIONS = [
+  "default",
+  "alpha",
+  "price",
+  "downloads",
+  "views",
+  "reviews",
+  "rating",
+] as const;
 export type ResourceSortOption = (typeof RESOURCE_SORT_OPTIONS)[number];
 export const RESOURCE_SORT_DIRECTIONS = ["asc", "desc"] as const;
 export type ResourceSortDirection = (typeof RESOURCE_SORT_DIRECTIONS)[number];
@@ -22,6 +33,8 @@ const SORT_LABELS: Record<ResourceSortOption, string> = {
   price: "Prix",
   downloads: "Téléchargements",
   views: "Nombre de vues",
+  reviews: "Nombre d’avis",
+  rating: "Note moyenne",
 };
 
 interface ResourceFiltersProps {
@@ -57,25 +70,32 @@ export function ResourceHomeFilters({
               type="button"
               aria-pressed={category === item}
               onClick={() => onCategoryChange(item)}
-              className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition ${category === item
-                ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                : "border-border bg-card hover:border-primary"
-                }`}
+              className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition ${
+                category === item
+                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                  : "border-border bg-card hover:border-primary"
+              }`}
             >
               {item}
             </button>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-border bg-card p-1" aria-label="Filtrer par tarif">
+          <div
+            className="inline-flex rounded-full border border-border bg-card p-1"
+            aria-label="Filtrer par tarif"
+          >
             {RESOURCE_PRICE_FILTERS.map((item) => (
               <button
                 key={item}
                 type="button"
                 aria-pressed={priceFilter === item}
                 onClick={() => onPriceFilterChange(item)}
-                className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition ${priceFilter === item ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
+                className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                  priceFilter === item
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
               >
                 {PRICE_FILTER_LABELS[item]}
               </button>
@@ -98,12 +118,15 @@ export function ResourceHomeFilters({
             type="button"
             onClick={() => onSortDirChange(sortDir === "asc" ? "desc" : "asc")}
             disabled={!isSortable}
-            title={isSortable ? `Inverser : ${SORT_LABELS[sortBy]}` : "Choisissez un critère de tri"}
+            title={
+              isSortable ? `Inverser : ${SORT_LABELS[sortBy]}` : "Choisissez un critère de tri"
+            }
             aria-label="Inverser l'ordre de tri"
-            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition ${isSortable
-              ? "cursor-pointer border-border bg-card text-foreground hover:border-primary hover:text-primary"
-              : "cursor-not-allowed border-border/50 bg-muted text-muted-foreground/40"
-              }`}
+            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition ${
+              isSortable
+                ? "cursor-pointer border-border bg-card text-foreground hover:border-primary hover:text-primary"
+                : "cursor-not-allowed border-border/50 bg-muted text-muted-foreground/40"
+            }`}
           >
             {sortDir === "asc" ? <ArrowDownUp size={16} /> : <ArrowUpDown size={16} />}
           </button>

@@ -86,7 +86,7 @@ export function ResourceMedia({ resource }: { resource: APIResource }) {
                   alt={`Aperçu ${index + 1} de ${resource.title}`}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+                  className="aspect-4/3 w-full object-cover transition duration-300 group-hover:scale-105"
                 />
               </button>
             ))}
