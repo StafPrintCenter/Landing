@@ -7,6 +7,8 @@ import type {
   ResourceDownload,
   ResourcePayment,
   ResourcePublicState,
+  ResourceReviewInvitation,
+  ResourceReviewSubmission,
 } from "@/data/resources";
 import { createResourceStore } from "./createResourceStore";
 import { resolveApiUrl } from "@/lib/api/resolve-url";
@@ -196,6 +198,52 @@ export async function fetchResourceDownload(
   }
 
   const result: { data: ResourceDownload } = await response.json();
+  return result.data;
+}
+
+export async function fetchResourceReview(
+  slug: string,
+  token: string,
+): Promise<ResourceReviewInvitation> {
+  const url = resolveApiUrl(
+    `/api/public/resources/${encodeURIComponent(slug)}/reviews/${encodeURIComponent(token)}`,
+  );
+  const response = await fetch(url, { headers: { Accept: "application/json" } });
+
+  if (!response.ok) {
+    throw await parseApiError(response, "Impossible de récupérer le formulaire de notation.");
+  }
+
+  const result: { data: ResourceReviewInvitation } = await response.json();
+  return result.data;
+}
+
+export async function submitResourceReview(
+  slug: string,
+  token: string,
+  submission: ResourceReviewSubmission,
+  isEdit: boolean,
+) {
+  const url = resolveApiUrl(
+    `/api/public/resources/${encodeURIComponent(slug)}/reviews/${encodeURIComponent(token)}`,
+  );
+  const response = await fetch(url, {
+    method: isEdit ? "PUT" : "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(submission),
+  });
+
+  if (!response.ok) {
+    throw await parseApiError(
+      response,
+      isEdit ? "Impossible de modifier votre avis." : "Impossible d'enregistrer votre avis.",
+    );
+  }
+
+  const result: { data: NonNullable<ResourceReviewInvitation["review"]> } = await response.json();
   return result.data;
 }
 

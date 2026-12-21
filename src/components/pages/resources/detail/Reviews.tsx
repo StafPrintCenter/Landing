@@ -111,7 +111,7 @@ export function ResourceReviews({
                   type="button"
                   aria-label="Avis précédent"
                   onClick={() => carouselApi?.scrollPrev()}
-                  className="absolute left-0 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-sm"
+                  className="absolute left-0 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-sm cursor-pointer"
                 >
                   <ArrowLeft size={16} />
                 </button>
@@ -119,7 +119,7 @@ export function ResourceReviews({
                   type="button"
                   aria-label="Avis suivant"
                   onClick={() => carouselApi?.scrollNext()}
-                  className="absolute right-0 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-sm"
+                  className="absolute right-0 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-sm cursor-pointer"
                 >
                   <ArrowRight size={16} />
                 </button>

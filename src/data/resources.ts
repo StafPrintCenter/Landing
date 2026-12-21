@@ -27,8 +27,11 @@ export type APIResource = {
   short: string;
   format: string;
   meta: string;
-  viewsCount: number;
-  downloadsCount: number;
+  viewsCount?: number;
+  downloadsCount?: number;
+  reviewsCount?: number;
+  averageRating?: number | null;
+  reviews?: APIResourceReview[];
   description?: string;
   includes?: string[];
   outcomes?: string[];
@@ -48,7 +51,29 @@ export interface ResourceDownload {
   url: string;
   expires_in: number;
   file_name: string;
+  review_url?: string;
   remaining_downloads?: number;
+}
+
+export interface ResourceReviewInvitation {
+  resource: {
+    slug: string;
+    title: string;
+  };
+  hasReviewed: boolean;
+  canEdit: boolean;
+  editableUntil: string | null;
+  review:
+    | (Pick<APIResourceReview, "id" | "reviewerName" | "rating" | "review"> & {
+        editableUntil: string | null;
+      })
+    | null;
+}
+
+export interface ResourceReviewSubmission {
+  rating: number;
+  reviewerName?: string;
+  review?: string;
 }
 
 export interface ResourceActivityMetric {
