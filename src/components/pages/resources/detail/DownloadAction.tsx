@@ -138,65 +138,45 @@ export function ResourceDownloadAction({ slug, transactionId }: ResourceDownload
         )}
       </div>
       <MobileStickyAction>
-        {(isCollapsed) =>
-          preparedDownload && secondsLeft > 0 ? (
-            hasClickedDownload ? (
-              <button
-                type="button"
-                disabled
-                aria-label="Téléchargement lancé"
-                className={`inline-flex max-w-[calc(100vw-5rem)] cursor-not-allowed items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground opacity-60 transition-all duration-300 ${
-                  isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
-                }`}
-              >
-                <Download size={18} className="shrink-0" />
-                <span
-                  className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}
-                >
-                  Téléchargement lancé
-                </span>
-              </button>
-            ) : (
-              <a
-                href={preparedDownload.url}
-                download={preparedDownload.fileName}
-                onClick={() => setHasClickedDownload(true)}
-                aria-label="Télécharger maintenant"
-                className={`inline-flex max-w-[calc(100vw-5rem)] items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${
-                  isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
-                }`}
-              >
-                <Download size={18} className="shrink-0" />
-                <span
-                  className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}
-                >
-                  Télécharger maintenant
-                </span>
-              </a>
-            )
-          ) : (
+        {preparedDownload && secondsLeft > 0 ? (
+          hasClickedDownload ? (
             <button
               type="button"
-              onClick={() => void handlePrepareDownload()}
-              disabled={isPreparing || isDownloadLimitReached}
-              aria-label={actionLabel}
-              className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center rounded-full border-2 border-dashed border-accent/60 bg-accent/5 text-sm font-bold text-accent transition-all duration-300 hover:border-accent hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-60 ${
-                isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
-              }`}
+              disabled
+              aria-label="Téléchargement lancé"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground opacity-60"
             >
-              {isPreparing ? (
-                <LoaderCircle size={18} className="shrink-0 animate-spin" />
-              ) : (
-                <Download size={18} className="shrink-0" />
-              )}
-              <span
-                className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-64 opacity-100"}`}
-              >
-                {actionLabel}
-              </span>
+              <Download size={18} />
+              Téléchargement lancé
             </button>
+          ) : (
+            <a
+              href={preparedDownload.url}
+              download={preparedDownload.fileName}
+              onClick={() => setHasClickedDownload(true)}
+              aria-label="Télécharger maintenant"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:opacity-90"
+            >
+              <Download size={18} />
+              Télécharger maintenant
+            </a>
           )
-        }
+        ) : (
+          <button
+            type="button"
+            onClick={() => void handlePrepareDownload()}
+            disabled={isPreparing || isDownloadLimitReached}
+            aria-label={actionLabel}
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-dashed border-accent/60 bg-accent/5 px-5 py-3.5 text-sm font-bold text-accent transition hover:border-accent hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {isPreparing ? (
+              <LoaderCircle size={18} className="animate-spin" />
+            ) : (
+              <Download size={18} />
+            )}
+            {actionLabel}
+          </button>
+        )}
       </MobileStickyAction>
     </>
   );

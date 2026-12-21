@@ -190,37 +190,25 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
       </div>
       {!isFree && (
         <MobileStickyAction>
-          {(isCollapsed) => (
-            <button
-              type="button"
-              onClick={() => {
-                if (verifiedPayment) {
-                  openVerifyModal();
-                } else {
-                  document
-                    .getElementById("resource-purchase-aside")
-                    ?.scrollIntoView({ behavior: "smooth", block: "center" });
-                }
-              }}
-              onPointerEnter={verifiedPayment ? prefetchVerifyPaymentModal : undefined}
-              onTouchStart={verifiedPayment ? prefetchVerifyPaymentModal : undefined}
-              aria-label={verifiedPayment ? "Voir le téléchargement" : purchaseAriaLabel}
-              className={`inline-flex max-w-[calc(100vw-5rem)] cursor-pointer items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground transition-all duration-300 hover:opacity-90 ${
-                isCollapsed ? "h-14 w-14 shrink-0 p-0" : "gap-2 px-5 py-3.5"
-              }`}
-            >
-              {verifiedPayment ? (
-                <Download size={18} className="shrink-0" />
-              ) : (
-                <CreditCard size={18} className="shrink-0" />
-              )}
-              <span
-                className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-in-out ${isCollapsed ? "max-w-0 -translate-x-1 opacity-0" : "max-w-56 opacity-100"}`}
-              >
-                {verifiedPayment ? "Voir le téléchargement" : purchaseLabel}
-              </span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              if (verifiedPayment) {
+                openVerifyModal();
+              } else {
+                document
+                  .getElementById("resource-purchase-aside")
+                  ?.scrollIntoView({ behavior: "smooth", block: "center" });
+              }
+            }}
+            onPointerEnter={verifiedPayment ? prefetchVerifyPaymentModal : undefined}
+            onTouchStart={verifiedPayment ? prefetchVerifyPaymentModal : undefined}
+            aria-label={verifiedPayment ? "Voir le téléchargement" : purchaseAriaLabel}
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:opacity-90"
+          >
+            {verifiedPayment ? <Download size={18} /> : <CreditCard size={18} />}
+            {verifiedPayment ? "Voir le téléchargement" : purchaseLabel}
+          </button>
         </MobileStickyAction>
       )}
       {isShareOpen && (
