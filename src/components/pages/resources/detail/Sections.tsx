@@ -46,19 +46,6 @@ export function ResourceDetailSections({ resource }: { resource: APIResource }) 
         </div>
 
         <div className="space-y-6">
-          {resource.cover && (
-            <div className="overflow-hidden rounded-2xl border border-border">
-              <img
-                src={resource.cover}
-                alt={resource.title}
-                width={1600}
-                height={900}
-                loading="lazy"
-                decoding="async"
-                className="aspect-video w-full object-cover"
-              />
-            </div>
-          )}
           {resource.audience && (
             <div className="rounded-2xl border border-border bg-muted/60 p-6">
               <BookOpenCheck className="text-primary" size={24} />
