@@ -223,8 +223,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
             {continueButton}
           </div>
           <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
-            Vous serez redirigé vers la page de paiement sécurisée FedaPay. Après le paiement, vous
-            reviendrez sur la page de téléchargement.
+            Vous serez redirigé vers la page de paiement sécurisée FedaPay. Après le paiement, vous reviendrez sur la page de téléchargement.
           </p>
         </div>
       </form>

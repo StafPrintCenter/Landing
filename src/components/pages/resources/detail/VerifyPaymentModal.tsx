@@ -80,7 +80,7 @@ export function VerifyPaymentModal({
           {isApproved ? "Paiement approuvé" : "Vérifier mon paiement"}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Saisissez l’identifiant de transaction SPC indiqué sur le reçu FedaPay.
+          Saisissez l’identifiant de transaction SPC indiqué sur le reçu de paiement.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-3">

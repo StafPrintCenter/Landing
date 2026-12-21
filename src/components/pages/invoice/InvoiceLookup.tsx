@@ -92,8 +92,7 @@ export function InvoiceLookup({ initialId = "" }: { initialId?: string }) {
               Télécharger ma facture
             </h1>
             <p className="mt-3 text-muted-foreground">
-              Saisissez l’identifiant de transaction SPC indiqué sur le reçu FedaPay pour récupérer
-              votre facture.Elle est disponible en ligne pendant 7 jours après le paiement.
+              Saisissez l’identifiant de transaction SPC indiqué sur le reçu de paiement pour récupérer votre facture.Elle est disponible en ligne pendant 7 jours après le paiement.
             </p>
           </div>
 
