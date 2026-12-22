@@ -36,19 +36,25 @@ export function FooterToolsContact() {
         <ul className="mt-4 space-y-3 text-xs">
           {FOOTER_CONTACTS_LINKS.map((link) => {
             const Icon = link.icon;
-            const opensNewTab = link.href.startsWith("http");
+            const destination = "to" in link ? link.to : link.href;
 
             return (
-              <li key={link.href} className="flex items-start gap-2">
+              <li key={destination} className="flex items-start gap-2">
                 <Icon size={16} className="mt-0.5 text-accent shrink-0" />
-                <a
-                  href={link.href}
-                  target={opensNewTab ? "_blank" : undefined}
-                  rel={opensNewTab ? "noopener noreferrer" : undefined}
-                  className="hover:text-accent transition-colors break-all"
-                >
-                  {link.label}
-                </a>
+                {"to" in link ? (
+                  <Link to={link.to} className="hover:text-accent transition-colors break-all">
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="hover:text-accent transition-colors break-all"
+                  >
+                    {link.label}
+                  </a>
+                )}
               </li>
             );
           })}
