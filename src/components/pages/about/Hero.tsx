@@ -67,7 +67,7 @@ export function AboutHero() {
             <motion.div whileHover={{ y: -6 }} className="relative">
               <div className="overflow-hidden rounded-3xl border border-border shadow-2xl">
                 <img
-                  src={images.atHr}
+                  src={images.aboutHr}
                   alt={`L'atelier de production ${SITE.name}`}
                   width={1600}
                   height={912}

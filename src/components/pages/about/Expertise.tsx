@@ -10,7 +10,7 @@ export function AboutExpertise() {
         <Reveal className="lg:sticky lg:top-28">
           <div className="overflow-hidden rounded-3xl border border-border shadow-xl">
             <img
-              src={images.atFt}
+              src={images.aboutFt}
               alt="Poste de finitions : découpe, pelliculage et cartes de visite"
               width={1200}
               height={912}
