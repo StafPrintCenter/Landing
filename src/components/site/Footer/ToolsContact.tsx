@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { FOOTER_CONTACTS_LINKS, FOOTER_TOOLS_LINKS } from "@/data/site";
+import { FOOTER_TOOLS_LINKS, FOOTER_CONTACTS_LINKS } from "@/data/site";
 
 export function FooterToolsContact() {
   return (
@@ -34,55 +34,24 @@ export function FooterToolsContact() {
           Contact
         </h4>
         <ul className="mt-4 space-y-3 text-xs">
-          <li className="flex items-start gap-2">
-            <MapPin size={16} className="mt-0.5 text-accent shrink-0" />
-            <a
-              href={SITE.maps}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-accent transition-colors"
-            >
-              {SITE.city}
-            </a>
-          </li>
-          <li className="flex items-start gap-2">
-            <Phone size={16} className="mt-0.5 text-accent shrink-0" />
-            <a
-              href={`tel:${SITE.phone.replace(/\s/g, "")}`}
-              className="hover:text-accent transition-colors"
-            >
-              {SITE.phone}
-            </a>
-          </li>
-          <li className="flex items-start gap-2">
-            <WhatsAppIcon size={16} className="mt-0.5 text-accent shrink-0" />
-            <a
-              href={SITE.whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-accent transition-colors"
-            >
-              {SITE.whatsapp}
-            </a>
-          </li>
-          <li className="flex items-start gap-2">
-            <MessagesSquare size={16} className="mt-0.5 text-accent shrink-0" />
-            <a
-              href={`mailto:${SITE.whatsappChannel}`}
-              className="hover:text-accent transition-colors break-all"
-            >
-              Chaîne WhatsApp
-            </a>
-          </li>
-          <li className="flex items-start gap-2">
-            <Mail size={16} className="mt-0.5 text-accent shrink-0" />
-            <a
-              href={`mailto:${SITE.email}`}
-              className="hover:text-accent transition-colors break-all"
-            >
-              {SITE.email}
-            </a>
-          </li>
+          {FOOTER_CONTACTS_LINKS.map((link) => {
+            const Icon = link.icon;
+            const opensNewTab = link.href.startsWith("http");
+
+            return (
+              <li key={link.href} className="flex items-start gap-2">
+                <Icon size={16} className="mt-0.5 text-accent shrink-0" />
+                <a
+                  href={link.href}
+                  target={opensNewTab ? "_blank" : undefined}
+                  rel={opensNewTab ? "noopener noreferrer" : undefined}
+                  className="hover:text-accent transition-colors break-all"
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </div>
