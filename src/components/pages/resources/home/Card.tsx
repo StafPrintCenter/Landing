@@ -24,7 +24,7 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
       aria-label={`Découvrir ${resource.title}`}
     >
       {({ isTransitioning }) => (
-        <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 group-hover:-translate-y-1 group-hover:border-primary/40 group-hover:shadow-xl">
+        <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 group-hover:-translate-y-1 group-hover:border-primary/40 group-hover:shadow-xl">
           <div className="relative flex h-36 items-center justify-center overflow-hidden bg-secondary text-secondary-foreground">
             {resource.cover ? (
               <>

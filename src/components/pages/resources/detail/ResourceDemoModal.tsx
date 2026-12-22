@@ -3,7 +3,7 @@ import { BaseModal } from "@/components/modal/BaseModal";
 import { ExternalLink, Play, X } from "lucide-react";
 import type { APIResource } from "@/data/resources";
 
-function getYouTubeEmbedUrl(url: string) {
+function getYouTubeEmbed(url: string) {
   try {
     const parsedUrl = new URL(url);
     const isYouTube =
@@ -24,7 +24,10 @@ function getYouTubeEmbedUrl(url: string) {
             : undefined));
 
     if (!videoId || !/^[\w-]{6,20}$/.test(videoId)) return null;
-    return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
+    return {
+      url: `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`,
+      isShort: pathSegments[0] === "shorts",
+    };
   } catch {
     return null;
   }
@@ -37,7 +40,7 @@ function isVideoFile(url: string) {
 export function ResourceDemoModal({ resource }: { resource: APIResource }) {
   const [isOpen, setIsOpen] = useState(false);
   const demoUrl = resource.demoUrl?.trim();
-  const youtubeUrl = demoUrl ? getYouTubeEmbedUrl(demoUrl) : null;
+  const youtubeEmbed = demoUrl ? getYouTubeEmbed(demoUrl) : null;
 
   if (!demoUrl) return null;
 
@@ -70,13 +73,17 @@ export function ResourceDemoModal({ resource }: { resource: APIResource }) {
             <X size={18} />
           </button>
         </div>
-        {youtubeUrl ? (
+        {youtubeEmbed ? (
           <iframe
-            src={youtubeUrl}
+            src={youtubeEmbed.url}
             title={`Démo de ${resource.title}`}
             allow="autoplay; encrypted-media; picture-in-picture; web-share"
             allowFullScreen
-            className="aspect-video w-full bg-black"
+            className={`mx-auto block w-full bg-black ${
+              youtubeEmbed.isShort
+                ? "aspect-[9/16] max-h-[calc(100dvh-8rem)] md:aspect-video md:max-h-none"
+                : "aspect-video"
+            }`}
           />
         ) : isVideoFile(demoUrl) ? (
           <video
