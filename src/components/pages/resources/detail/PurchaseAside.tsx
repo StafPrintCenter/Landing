@@ -47,7 +47,7 @@ interface PurchaseAsideProps {
 
 export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: PurchaseAsideProps) {
   const [methods, setMethods] = useState<ResourcePaymentMethod[]>([]);
-  const [selectedProvider, setSelectedProvider] = useState<ResourcePaymentProvider>("fedapay");
+  const [selectedProvider, setSelectedProvider] = useState<ResourcePaymentProvider>("feexpay");
   const [isLoadingMethods, setIsLoadingMethods] = useState(resource.price > 0);
   const [methodsError, setMethodsError] = useState<string | null>(null);
   const [methodsRetry, setMethodsRetry] = useState(0);
@@ -74,11 +74,11 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
           (method) => method.provider !== "feexpay" || method.networks.length > 0,
         );
         setMethods(availableMethods);
-        const defaultProvider = availableMethods.some(
-          (method) => method.provider === result.default,
-        )
-          ? result.default
-          : availableMethods[0]?.provider;
+        const defaultProvider = availableMethods.some((method) => method.provider === "feexpay")
+          ? "feexpay"
+          : availableMethods.some((method) => method.provider === result.default)
+            ? result.default
+            : availableMethods[0]?.provider;
         if (defaultProvider) setSelectedProvider(defaultProvider);
       })
       .catch((error: unknown) => {
