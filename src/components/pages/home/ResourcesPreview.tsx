@@ -36,7 +36,9 @@ export function ResourcesPreview() {
       <div className="container-x py-24">
         <div className="flex items-end justify-between gap-6">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Ressources</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">
+              Ressources
+            </p>
             <h2 className="mt-2 font-display text-4xl font-bold md:text-5xl">
               Des outils pour vos projets.
             </h2>
@@ -49,9 +51,9 @@ export function ResourcesPreview() {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:auto-rows-fr md:grid-cols-3">
           {latestResources.map((resource, index) => (
-            <Reveal key={resource.slug} delay={index * 0.05}>
+            <Reveal key={resource.slug} delay={index * 0.05} className="h-full">
               <ResourceHomeCard resource={resource} />
             </Reveal>
           ))}
