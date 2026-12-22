@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, CalendarDays, Image, LockKeyhole, MessageCircle, Palette, Sparkles } from "lucide-react";
 import { SpcDeskLogo } from "@/components/site";
-import { CHANNEL_PREVIEWS, CHANNEL_SCHEDULE, WHATSAPP_CHANNEL_URL } from "@/data/chaine";
+import { CHANNEL_PREVIEWS, CHANNEL_SCHEDULE } from "@/data/chaine";
 import { SITE } from "@/data/site";
 import { trackChannelJoin, type ChannelButtonLocation } from "@/lib/channel-tracking";
 
