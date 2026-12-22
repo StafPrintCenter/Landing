@@ -140,6 +140,7 @@ export type ResourcePaymentProvider = "fedapay" | "feexpay";
 export interface ResourcePaymentMethod {
   provider: ResourcePaymentProvider;
   label: string;
+  isDefault: boolean;
   flow: "redirect" | "push";
   networks: Array<{ code: string; label: string }>;
   limits?: { min: number; max: number };
