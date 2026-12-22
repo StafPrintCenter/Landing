@@ -6,9 +6,9 @@ import {
   BadgeCheck,
   MapPin,
   Phone,
-  MessageCircle,
   MessagesSquare,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/site/icons";
 
 export const SITE = {
   name: "STAF PRINT CENTER",
