@@ -9,6 +9,7 @@ export const SITE = {
   phone: "+229 01 66 52 36 39",
   whatsapp: "+229 01 60 30 06 07",
   whatsappLink: "https://wa.me/2290160300607",
+  whatsappChannel: "https://whatsapp.com/channel/0029Vb9iP9E1iUxQx1x11T1R",
   email: "contact@stafprint.com",
   maps: "https://maps.app.goo.gl/4mbhWctm6LnTgYsAA",
   notice: "https://search.google.com/local/reviews?placeid=ChIJPb8nmaNbOxARzgX2S_y9o_M",
@@ -46,7 +47,7 @@ export const NAV_LINKS = [
   { label: "FAQs", to: "/faqs" },
 ] as const;
 
-export const FOOTER_ACTION_LINKS = [
+export const FOOTER_TOOLS_LINKS = [
   { label: "S'inscrire à la newsletter", to: "/newsletter", icon: Mail },
   { label: "Prendre un rendez-vous", to: "/appointment", icon: Calendar },
   { label: "L'écosystème", to: "/ecosystem", icon: Network },

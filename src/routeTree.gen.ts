@@ -15,6 +15,7 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as LookupRouteImport } from './routes/lookup'
 import { Route as EthiqueRouteImport } from './routes/ethique'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
+import { Route as ChannelRouteImport } from './routes/channel'
 import { Route as AppointmentRouteImport } from './routes/appointment'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -84,6 +85,11 @@ const EthiqueRoute = EthiqueRouteImport.update({
 const EcosystemRoute = EcosystemRouteImport.update({
   id: '/ecosystem',
   path: '/ecosystem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChannelRoute = ChannelRouteImport.update({
+  id: '/channel',
+  path: '/channel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppointmentRoute = AppointmentRouteImport.update({
@@ -292,6 +298,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/appointment': typeof AppointmentRoute
+  '/channel': typeof ChannelRoute
   '/ecosystem': typeof EcosystemRoute
   '/ethique': typeof EthiqueRoute
   '/lookup': typeof LookupRoute
@@ -340,6 +347,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/appointment': typeof AppointmentRoute
+  '/channel': typeof ChannelRoute
   '/ecosystem': typeof EcosystemRoute
   '/ethique': typeof EthiqueRoute
   '/lookup': typeof LookupRoute
@@ -389,6 +397,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/appointment': typeof AppointmentRoute
+  '/channel': typeof ChannelRoute
   '/ecosystem': typeof EcosystemRoute
   '/ethique': typeof EthiqueRoute
   '/lookup': typeof LookupRoute
@@ -439,6 +448,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/appointment'
+    | '/channel'
     | '/ecosystem'
     | '/ethique'
     | '/lookup'
@@ -487,6 +497,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/appointment'
+    | '/channel'
     | '/ecosystem'
     | '/ethique'
     | '/lookup'
@@ -535,6 +546,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/appointment'
+    | '/channel'
     | '/ecosystem'
     | '/ethique'
     | '/lookup'
@@ -584,6 +596,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AppointmentRoute: typeof AppointmentRoute
+  ChannelRoute: typeof ChannelRoute
   EcosystemRoute: typeof EcosystemRoute
   EthiqueRoute: typeof EthiqueRoute
   LookupRoute: typeof LookupRoute
@@ -671,6 +684,13 @@ declare module '@tanstack/react-router' {
       path: '/ecosystem'
       fullPath: '/ecosystem'
       preLoaderRoute: typeof EcosystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/channel': {
+      id: '/channel'
+      path: '/channel'
+      fullPath: '/channel'
+      preLoaderRoute: typeof ChannelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/appointment': {
@@ -960,6 +980,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AppointmentRoute: AppointmentRoute,
+  ChannelRoute: ChannelRoute,
   EcosystemRoute: EcosystemRoute,
   EthiqueRoute: EthiqueRoute,
   LookupRoute: LookupRoute,

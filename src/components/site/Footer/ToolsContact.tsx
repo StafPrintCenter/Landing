@@ -1,17 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { SITE, FOOTER_ACTION_LINKS } from "@/data/site";
+import { Mail, MapPin, Phone, MessagesSquare } from "lucide-react";
+import { SITE, FOOTER_TOOLS_LINKS } from "@/data/site";
 import { WhatsAppIcon } from "../icons";
 
 export function FooterToolsContact() {
   return (
     <div className="grid gap-8 sm:grid-cols-2">
+      {/* OUTILS */}
       <div>
         <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-accent">
           Outils
         </h4>
         <div className="mt-4 flex flex-col gap-1">
-          {FOOTER_ACTION_LINKS.map((link) => {
+          {FOOTER_TOOLS_LINKS.map((link) => {
             const Icon = link.icon;
             return (
               <Link
@@ -29,6 +30,7 @@ export function FooterToolsContact() {
         </div>
       </div>
 
+      {/* CONTACT */}
       <div>
         <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-accent">
           Contact
