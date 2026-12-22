@@ -26,7 +26,7 @@ export function ChannelSchedule() {
                 </span>
                 <p className="text-base leading-6">
                   <strong className="font-display font-bold text-foreground">{item.day}</strong>
-                  <span className="text-muted-foreground"> — {item.text}</span>
+                  <span className="text-muted-foreground"> - {item.text}</span>
                 </p>
               </li>
             );
