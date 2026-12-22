@@ -1,7 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MapPin, Phone, MessagesSquare } from "lucide-react";
-import { SITE, FOOTER_TOOLS_LINKS } from "@/data/site";
-import { WhatsAppIcon } from "../icons";
+import { FOOTER_CONTACTS_LINKS, FOOTER_TOOLS_LINKS } from "@/data/site";
 
 export function FooterToolsContact() {
   return (
