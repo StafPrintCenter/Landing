@@ -79,11 +79,10 @@ export function ResourceDemoModal({ resource }: { resource: APIResource }) {
             title={`Démo de ${resource.title}`}
             allow="autoplay; encrypted-media; picture-in-picture; web-share"
             allowFullScreen
-            className={`mx-auto block w-full bg-black ${
-              youtubeEmbed.isShort
-                ? "aspect-[9/16] max-h-[calc(100dvh-8rem)] md:aspect-video md:max-h-none"
+            className={`mx-auto block w-full bg-black ${youtubeEmbed.isShort
+                ? "aspect-9/16 max-h-[calc(100dvh-8rem)] md:aspect-video md:max-h-none"
                 : "aspect-video"
-            }`}
+              }`}
           />
         ) : isVideoFile(demoUrl) ? (
           <video
