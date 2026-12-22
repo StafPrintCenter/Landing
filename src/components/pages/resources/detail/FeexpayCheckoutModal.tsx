@@ -70,8 +70,15 @@ export function FeexpayCheckoutModal({
         email: email.trim(),
       });
 
-      if (checkout.action !== "await_confirmation") {
-        throw new Error("FeexPay n'a pas confirmé la création de la demande de paiement.");
+      const isWaitingForConfirmation = checkout.action === "await_confirmation";
+      const isAlreadyApproved = checkout.status === "approved";
+
+      if (!isWaitingForConfirmation && !isAlreadyApproved) {
+        throw new Error(
+          checkout.status === "declined"
+            ? "Le paiement a été refusé. Vérifiez votre solde ou réessayez."
+            : "Impossible de démarrer le paiement FeexPay. Réessayez dans un instant.",
+        );
       }
 
       storeResourceCheckoutId(resource.slug, checkout.id);
