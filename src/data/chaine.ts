@@ -1,4 +1,4 @@
-export const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029Vb9iP9E1iUxQx1x11T1R";
+import images from "@/assets/images";
 
 export const CHANNEL_SCHEDULE = [
   {
