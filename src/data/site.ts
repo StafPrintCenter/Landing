@@ -68,8 +68,8 @@ export const FOOTER_TOOLS_LINKS = [
 export const FOOTER_CONTACTS_LINKS = [
   { label: SITE.city, href: SITE.maps, icon: MapPin },
   { label: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}`, icon: Phone },
-  { label: SITE.whatsapp, href: SITE.whatsappLink, icon: MessageCircle },
-  { label: "Chaîne WhatsApp", href: SITE.whatsappChannel, icon: MessagesSquare },
+  { label: SITE.whatsapp, href: SITE.whatsappLink, icon: WhatsAppIcon },
+  { label: "Chaîne WhatsApp", to: "/channel", icon: MessagesSquare },
   { label: SITE.email, href: `mailto:${SITE.email}`, icon: Mail },
 ] as const;
 

@@ -10,8 +10,8 @@ export default {
   aboutFt: `${About}/finition.png`,
 
   channelLun: `${Channel}/1lun.webp`,
-  channelMer: `${Channel}/1mer.webp`,
-  channelVend: `${Channel}/1vend.webp`,
+  channelMer: `${Channel}/2mer.webp`,
+  channelVend: `${Channel}/3vend.webp`,
   channelMeta: `${Channel}/meta.webp`,
 
   stafMc: `${STEVE}-MC.png`,
