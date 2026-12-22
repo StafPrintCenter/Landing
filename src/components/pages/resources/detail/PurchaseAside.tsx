@@ -47,7 +47,7 @@ interface PurchaseAsideProps {
 
 export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: PurchaseAsideProps) {
   const [methods, setMethods] = useState<ResourcePaymentMethod[]>([]);
-  const [selectedProvider, setSelectedProvider] = useState<ResourcePaymentProvider>("feexpay");
+  const [selectedProvider, setSelectedProvider] = useState<ResourcePaymentProvider | null>(null);
   const [isLoadingMethods, setIsLoadingMethods] = useState(resource.price > 0);
   const [methodsError, setMethodsError] = useState<string | null>(null);
   const [methodsRetry, setMethodsRetry] = useState(0);
@@ -58,7 +58,8 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
       ? formatResourcePrice(resource.originalPrice)
       : null;
   const isFree = resource.price === 0;
-  const selectedMethod = methods.find((method) => method.provider === selectedProvider);
+  const selectedMethod =
+    methods.find((method) => method.provider === selectedProvider) ?? methods[0];
   const checkoutMethod =
     openProvider === null ? undefined : methods.find((method) => method.provider === openProvider);
 
@@ -74,12 +75,11 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
           (method) => method.provider !== "feexpay" || method.networks.length > 0,
         );
         setMethods(availableMethods);
-        const defaultProvider = availableMethods.some((method) => method.provider === "feexpay")
-          ? "feexpay"
-          : availableMethods.some((method) => method.provider === result.default)
-            ? result.default
-            : availableMethods[0]?.provider;
-        if (defaultProvider) setSelectedProvider(defaultProvider);
+        const defaultMethod =
+          availableMethods.find((method) => method.isDefault) ??
+          availableMethods.find((method) => method.provider === result.default) ??
+          availableMethods[0];
+        setSelectedProvider(defaultMethod?.provider ?? null);
       })
       .catch((error: unknown) => {
         if (!active) return;
@@ -99,12 +99,12 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
   }, [methodsRetry, resource.price]);
 
   const prefetchSelectedModal = () => {
-    if (selectedProvider === "feexpay") prefetchFeexpayModal();
-    else prefetchFedapayModal();
+    if (selectedMethod?.provider === "feexpay") prefetchFeexpayModal();
+    if (selectedMethod?.provider === "fedapay") prefetchFedapayModal();
   };
 
   const startCheckout = () => {
-    if (selectedMethod) setOpenProvider(selectedProvider);
+    if (selectedMethod) setOpenProvider(selectedMethod.provider);
   };
 
   return (
@@ -167,24 +167,26 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
               </p>
             ) : (
               <>
-                <PaymentMethodSelector
-                  methods={methods}
-                  selectedProvider={selectedProvider}
-                  onSelect={setSelectedProvider}
-                />
-                <button
-                  type="button"
-                  onPointerEnter={prefetchSelectedModal}
-                  onTouchStart={prefetchSelectedModal}
-                  onClick={startCheckout}
-                  aria-label={`Acheter cette ressource avec ${selectedMethod?.label} · ${formatResourcePrice(resource.price)}`}
-                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
-                >
-                  <CreditCard size={18} />
-                  {selectedMethod
-                    ? `Payer avec ${selectedMethod.label}`
-                    : "Continuer vers le paiement"}
-                </button>
+                {selectedMethod && (
+                  <>
+                    <PaymentMethodSelector
+                      methods={methods}
+                      selectedProvider={selectedMethod.provider}
+                      onSelect={setSelectedProvider}
+                    />
+                    <button
+                      type="button"
+                      onPointerEnter={prefetchSelectedModal}
+                      onTouchStart={prefetchSelectedModal}
+                      onClick={startCheckout}
+                      aria-label={`Acheter cette ressource avec ${selectedMethod.label} · ${formatResourcePrice(resource.price)}`}
+                      className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
+                    >
+                      <CreditCard size={18} />
+                      Payer avec {selectedMethod.label}
+                    </button>
+                  </>
+                )}
               </>
             )}
             <button
