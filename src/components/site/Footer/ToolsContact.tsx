@@ -49,7 +49,10 @@ export function FooterToolsContact() {
           </li>
           <li className="flex items-start gap-2">
             <Phone size={16} className="mt-0.5 text-accent shrink-0" />
-            <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="hover:text-accent transition-colors">
+            <a
+              href={`tel:${SITE.phone.replace(/\s/g, "")}`}
+              className="hover:text-accent transition-colors"
+            >
               {SITE.phone}
             </a>
           </li>
@@ -65,8 +68,20 @@ export function FooterToolsContact() {
             </a>
           </li>
           <li className="flex items-start gap-2">
+            <MessagesSquare size={16} className="mt-0.5 text-accent shrink-0" />
+            <a
+              href={`mailto:${SITE.whatsappChannel}`}
+              className="hover:text-accent transition-colors break-all"
+            >
+              Chaîne WhatsApp
+            </a>
+          </li>
+          <li className="flex items-start gap-2">
             <Mail size={16} className="mt-0.5 text-accent shrink-0" />
-            <a href={`mailto:${SITE.email}`} className="hover:text-accent transition-colors break-all">
+            <a
+              href={`mailto:${SITE.email}`}
+              className="hover:text-accent transition-colors break-all"
+            >
               {SITE.email}
             </a>
           </li>
