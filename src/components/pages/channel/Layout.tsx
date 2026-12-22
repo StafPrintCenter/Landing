@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { ChannelFooter } from "./ChannelFooter";
-import { ChannelHeader } from "./ChannelHeader";
+import { ChannelHeader, ChannelFooter } from "./";
 
 export function ChannelLayout({ children }: { children: ReactNode }) {
   return (
