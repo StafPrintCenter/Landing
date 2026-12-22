@@ -18,14 +18,14 @@ export const CHANNEL_SCHEDULE = [
 export const CHANNEL_PREVIEWS = [
   {
     src: images.channelLun,
-    alt: "Aperçu temporaire d’une astuce de design publiée le lundi",
+    alt: "Aperçu d’une astuce de design publiée le lundi",
   },
   {
     src: images.channelMer,
-    alt: "Aperçu temporaire des coulisses de réalisations publiées le mercredi",
+    alt: "Aperçu des coulisses de réalisations publiées le mercredi",
   },
   {
     src: images.channelVend,
-    alt: "Aperçu temporaire d’un conseil de marque publié le vendredi",
+    alt: "Aperçu d’un conseil de marque publié le vendredi",
   },
 ] as const;
