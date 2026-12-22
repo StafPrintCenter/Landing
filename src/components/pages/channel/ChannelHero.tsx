@@ -1,5 +1,5 @@
 import { BadgeCheck } from "lucide-react";
-import { ChannelButton } from "./ChannelButton";
+import { ChannelButton } from "./";
 
 export function ChannelHero() {
   return (

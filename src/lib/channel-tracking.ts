@@ -1,4 +1,4 @@
-import { WHATSAPP_CHANNEL_URL } from "@/data/chaine";
+import { SITE } from "@/data/site";
 
 declare global {
   interface Window {
@@ -15,7 +15,7 @@ export function trackChannelJoin(location: ChannelButtonLocation) {
   window.dataLayer.push({
     event: "join_whatsapp_channel",
     button_location: location,
-    destination: WHATSAPP_CHANNEL_URL,
+    destination: SITE.whatsappChannel,
   });
 
   window.fbq?.("trackCustom", "JoinWhatsAppChannel", {

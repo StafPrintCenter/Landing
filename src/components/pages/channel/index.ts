@@ -1,5 +1,6 @@
-export { ChannelLayout } from "./ChannelLayout";
+export { ChannelLayout } from "./Layout";
 export { ChannelHero } from "./ChannelHero";
-export { ChannelSchedule } from "./ChannelSchedule";
-export { ChannelPreviews } from "./ChannelPreviews";
-export { ChannelClosing } from "./ChannelClosing";
+export { ChannelSchedule } from "./Schedule";
+export { ChannelPreviews } from "./Previews";
+export { ChannelClosing } from "./Closing";
+export { ChannelButton } from "./Button";

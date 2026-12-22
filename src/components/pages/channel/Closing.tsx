@@ -1,13 +1,12 @@
 import { ArrowRight, LockKeyhole } from "lucide-react";
 import { SITE } from "@/data/site";
-import { ChannelButton } from "./ChannelButton";
+import { ChannelButton } from "./Button";
 
 export function ChannelClosing() {
   return (
     <section className="container-x mx-auto max-w-3xl py-10 text-center sm:py-14">
       <p className="text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-        <strong className="font-display font-bold text-foreground">{SITE.name}</strong>, studio
-        créatif de Porto-Novo depuis 2019 : impression, design, sites web et formations.
+        <strong className="font-display font-bold text-foreground">{SITE.name}</strong>, studio créatif de Porto-Novo depuis 2019 : impression, design, sites web et formations.
       </p>
       <div className="mx-auto mt-6 flex max-w-xl items-start justify-center gap-3 rounded-2xl bg-muted p-4 text-left sm:items-center sm:text-center">
         <LockKeyhole aria-hidden="true" size={21} className="mt-0.5 shrink-0 text-leaf sm:mt-0" />
