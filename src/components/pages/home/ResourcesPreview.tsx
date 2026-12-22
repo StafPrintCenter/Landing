@@ -4,6 +4,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { ResourceHomeCard } from "@/components/pages/resources/home/Card";
 import { ResourcesSkeleton } from "@/components/skeleton/HomeResources";
 import { useResourcesStore } from "@/stores/useResourcesStore";
+import type { APIResource } from "@/data/resources";
 
 export function ResourcesPreview() {
   const { resources, isLoading, isError } = useResourcesStore({ perPage: 100 });
@@ -25,7 +26,7 @@ export function ResourcesPreview() {
     );
   }
 
-  const latestResources = [...resources]
+  const latestResources: APIResource[] = [...resources]
     .sort((left, right) => Date.parse(right.createdAt) - Date.parse(left.createdAt))
     .slice(0, 3);
 
@@ -53,7 +54,7 @@ export function ResourcesPreview() {
 
         <div className="mt-10 grid gap-5 md:auto-rows-fr md:grid-cols-3">
           {latestResources.map((resource, index) => (
-            <Reveal key={resource.slug} delay={index * 0.05} className="h-full">
+            <Reveal key={resource.slug} delay={index * 0.05} className="flex">
               <ResourceHomeCard resource={resource} />
             </Reveal>
           ))}
