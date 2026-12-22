@@ -1,4 +1,14 @@
-import { Mail, Calendar, Network, Download, BadgeCheck } from "lucide-react";
+import {
+  Mail,
+  Calendar,
+  Network,
+  Download,
+  BadgeCheck,
+  MapPin,
+  Phone,
+  MessageCircle,
+  MessagesSquare,
+} from "lucide-react";
 
 export const SITE = {
   name: "STAF PRINT CENTER",
@@ -24,7 +34,7 @@ export const SITE = {
     nb: "4",
     label: "avis clients",
     stars: "5.0",
-  }
+  },
 };
 
 export const SITE_LINK = {
@@ -53,6 +63,14 @@ export const FOOTER_TOOLS_LINKS = [
   { label: "L'écosystème", to: "/ecosystem", icon: Network },
   { label: "Ressources", to: "/ressources", icon: Download },
   { label: "Vérifier un certificat", to: "/verify-certificate", icon: BadgeCheck },
+] as const;
+
+export const FOOTER_CONTACTS_LINKS = [
+  { label: SITE.city, href: SITE.maps, icon: MapPin },
+  { label: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}`, icon: Phone },
+  { label: SITE.whatsapp, href: SITE.whatsappLink, icon: MessageCircle },
+  { label: "Chaîne WhatsApp", href: SITE.whatsappChannel, icon: MessagesSquare },
+  { label: SITE.email, href: `mailto:${SITE.email}`, icon: Mail },
 ] as const;
 
 export const FOOTER_LEGAL_LINKS = [
