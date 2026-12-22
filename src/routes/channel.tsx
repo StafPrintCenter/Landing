@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, CalendarDays, Image, LockKeyhole, MessageCircle, Palette, Sparkles } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarDays, Image, LockKeyhole, Palette, Sparkles } from "lucide-react";
 import { SpcDeskLogo } from "@/components/site";
 import { CHANNEL_PREVIEWS, CHANNEL_SCHEDULE } from "@/data/chaine";
 import { SITE } from "@/data/site";
 import { trackChannelJoin, type ChannelButtonLocation } from "@/lib/channel-tracking";
+import { WhatsAppIcon } from "@/components/site/icons";
 
 const PAGE_URL = "https://stafprint.com/chaine";
 const SHARE_IMAGE = "https://stafprint.com/chaine/og-chaine-whatsapp.png";
@@ -42,12 +43,12 @@ const SCHEDULE_ICONS = [Palette, Image, Sparkles] as const;
 function ChannelButton({ location }: { location: ChannelButtonLocation }) {
   return (
     <a
-      href={WHATSAPP_CHANNEL_URL}
+      href={SITE.whatsappChannel}
       rel="noopener"
       onClick={() => trackChannelJoin(location)}
       className="group inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-leaf px-7 py-4 text-center font-display text-base font-bold text-cream shadow-lg transition hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf sm:w-auto"
     >
-      <MessageCircle aria-hidden="true" size={22} />
+      <WhatsAppIcon aria-hidden="true" size={22} />
       Rejoindre la chaîne
       <ArrowRight aria-hidden="true" size={19} className="transition-transform group-hover:translate-x-1" />
     </a>
