@@ -77,7 +77,7 @@ export function ResourceDetailHeader({ resource, children }: ResourceDetailHeade
         <section className="relative -mx-5 overflow-hidden border-b border-border bg-secondary text-secondary-foreground lg:mx-0 lg:col-start-1 lg:row-start-1">
           <div className="pointer-events-none absolute -right-24 -top-24 hidden h-80 w-80 rounded-full bg-primary/20 blur-3xl md:block" />
           <div className="pointer-events-none absolute -bottom-32 left-1/3 hidden h-72 w-72 rounded-full bg-accent/10 blur-3xl md:block" />
-          <div className="relative px-11 py-6 md:px-[3.25rem] md:py-8 lg:px-8">
+          <div className="relative px-11 py-6 md:px-13 md:py-8 lg:px-8">
             <div className="mb-8 flex items-center justify-between gap-4">
               {isAdSession === false ? (
                 <Link
@@ -132,11 +132,10 @@ export function ResourceDetailHeader({ resource, children }: ResourceDetailHeade
               </h1>
               {(resource.demoUrl || resource.cover || resource.previews?.length) && (
                 <div
-                  className={`mt-5 grid gap-3 ${
-                    resource.demoUrl && (resource.cover || resource.previews?.length)
+                  className={`mt-5 grid gap-3 ${resource.demoUrl && (resource.cover || resource.previews?.length)
                       ? "grid-cols-2"
                       : "grid-cols-1"
-                  }`}
+                    }`}
                 >
                   {resource.demoUrl && (
                     <div className="[&>button]:w-full">
