@@ -49,10 +49,12 @@ export function ResourceDemoModal({ resource }: { resource: APIResource }) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
+        aria-label="Voir la démo"
         className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-accent/50 bg-accent px-5 py-3 text-center text-sm font-semibold text-accent-foreground transition hover:opacity-90"
       >
         <Play size={16} fill="currentColor" />
-        Voir la démo
+        <span className="sm:hidden">Démo</span>
+        <span className="hidden sm:inline">Voir la démo</span>
       </button>
 
       <BaseModal
@@ -79,10 +81,11 @@ export function ResourceDemoModal({ resource }: { resource: APIResource }) {
             title={`Démo de ${resource.title}`}
             allow="autoplay; encrypted-media; picture-in-picture; web-share"
             allowFullScreen
-            className={`mx-auto block w-full bg-black ${youtubeEmbed.isShort
+            className={`mx-auto block w-full bg-black ${
+              youtubeEmbed.isShort
                 ? "aspect-9/16 max-h-[calc(100dvh-8rem)] md:aspect-video md:max-h-none"
                 : "aspect-video"
-              }`}
+            }`}
           />
         ) : isVideoFile(demoUrl) ? (
           <video
