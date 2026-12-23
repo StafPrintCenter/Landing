@@ -47,7 +47,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
     try {
       if (!initiateCheckoutSentRef.current) {
         initiateCheckoutSentRef.current = true;
-        initiateCheckout(resource.slug, resource.price);
+        initiateCheckout(resource.slug, resource.effectivePrice);
       }
 
       const checkout = await createResourceCheckout(resource.slug, {
@@ -115,7 +115,7 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
         <div className="shrink-0 px-5 pt-5 sm:px-6 sm:pt-6">
           <h2 className="font-display text-xl font-bold">Acheter cette ressource</h2>
           <p className="mt-1 text-sm font-medium text-foreground">
-            {resource.title} · {formatResourcePrice(resource.price)}
+            {resource.title} · {formatResourcePrice(resource.effectivePrice)}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             Indiquez une adresse valide pour recevoir votre reçu. Ce champ est facultatif.
@@ -223,14 +223,15 @@ export function ResourceCheckoutModal({ resource, isOpen, onClose }: ResourceChe
             {continueButton}
           </div>
           <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
-            Vous serez redirigé vers la page de paiement sécurisée FedaPay. Après le paiement, vous reviendrez sur la page de téléchargement.
+            Vous serez redirigé vers la page de paiement sécurisée FedaPay. Après le paiement, vous
+            reviendrez sur la page de téléchargement.
           </p>
         </div>
       </form>
       <AbandonCheckoutModal
         isOpen={isAbandonConfirmationOpen}
         resourceTitle={resource.title}
-        resourcePrice={formatResourcePrice(resource.price)}
+        resourcePrice={formatResourcePrice(resource.effectivePrice)}
         onKeepShopping={() => setIsAbandonConfirmationOpen(false)}
         onConfirmAbandon={confirmAbandon}
       />

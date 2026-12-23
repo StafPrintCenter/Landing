@@ -49,7 +49,7 @@ interface PurchaseAsideProps {
 export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: PurchaseAsideProps) {
   const [methods, setMethods] = useState<ResourcePaymentMethod[]>([]);
   const [selectedProvider, setSelectedProvider] = useState<ResourcePaymentProvider | null>(null);
-  const [isLoadingMethods, setIsLoadingMethods] = useState(resource.price > 0);
+  const [isLoadingMethods, setIsLoadingMethods] = useState(resource.effectivePrice > 0);
   const [methodsError, setMethodsError] = useState<string | null>(null);
   const [methodsRetry, setMethodsRetry] = useState(0);
   const [openProvider, setOpenProvider] = useState<ResourcePaymentProvider | null>(null);
@@ -58,14 +58,14 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
     discount !== null && resource.originalPrice !== null
       ? formatResourcePrice(resource.originalPrice)
       : null;
-  const isFree = resource.price === 0;
+  const isFree = resource.effectivePrice === 0;
   const selectedMethod =
     methods.find((method) => method.provider === selectedProvider) ?? methods[0];
   const checkoutMethod =
     openProvider === null ? undefined : methods.find((method) => method.provider === openProvider);
 
   useEffect(() => {
-    if (resource.price <= 0) return;
+    if (resource.effectivePrice <= 0) return;
     let active = true;
     setIsLoadingMethods(true);
     setMethodsError(null);
@@ -97,7 +97,7 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
     return () => {
       active = false;
     };
-  }, [methodsRetry, resource.price]);
+  }, [methodsRetry, resource.effectivePrice]);
 
   const prefetchSelectedModal = () => {
     if (selectedMethod?.provider === "feexpay") prefetchFeexpayModal();
@@ -118,7 +118,9 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
           {isFree ? "Accès libre" : originalPrice ? "Prix promotionnel" : "Prix de la ressource"}
         </p>
         <div className="mt-2 flex flex-wrap items-baseline gap-3">
-          <p className="font-display text-4xl font-bold">{formatResourcePrice(resource.price)}</p>
+          <p className="font-display text-4xl font-bold">
+            {formatResourcePrice(resource.effectivePrice)}
+          </p>
           {originalPrice && (
             <>
               <s className="text-lg text-secondary-foreground/50">{originalPrice}</s>
@@ -185,7 +187,7 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
                       onPointerEnter={prefetchSelectedModal}
                       onTouchStart={prefetchSelectedModal}
                       onClick={startCheckout}
-                      aria-label={`Acheter cette ressource avec ${selectedMethod.label} · ${formatResourcePrice(resource.price)}`}
+                      aria-label={`Acheter cette ressource avec ${selectedMethod.label} · ${formatResourcePrice(resource.effectivePrice)}`}
                       className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
                     >
                       <CreditCard size={18} />

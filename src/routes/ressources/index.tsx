@@ -182,7 +182,9 @@ function ResourcesPageContent({ selectedFaqIds }: { selectedFaqIds: string[] }) 
   };
 
   const priceFilteredResources = resources.filter(
-    (resource) => price === "all" || (price === "free" ? resource.price === 0 : resource.price > 0),
+    (resource) =>
+      price === "all" ||
+      (price === "free" ? resource.effectivePrice === 0 : resource.effectivePrice > 0),
   );
   const { data: visibleResources, meta } = paginate(priceFilteredResources, page, perPage);
   const activeFilterCount =
@@ -206,7 +208,7 @@ function ResourcesPageContent({ selectedFaqIds }: { selectedFaqIds: string[] }) 
       <section className="container-x py-12 md:py-16">
         <ResourceHomeHeader
           totalCount={allResources.length}
-          freeCount={allResources.filter((resource) => resource.price === 0).length}
+          freeCount={allResources.filter((resource) => resource.effectivePrice === 0).length}
           onShowStats={() => setIsStatsOpen(true)}
         />
 

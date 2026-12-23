@@ -60,7 +60,7 @@ export function FeexpayCheckoutModal({
     try {
       if (!checkoutStartedRef.current) {
         checkoutStartedRef.current = true;
-        initiateCheckout(resource.slug, resource.price);
+        initiateCheckout(resource.slug, resource.effectivePrice);
       }
 
       const checkout = await createResourceCheckout(resource.slug, {
@@ -124,7 +124,7 @@ export function FeexpayCheckoutModal({
         <div className="shrink-0 px-5 pt-5 sm:px-6 sm:pt-6">
           <h2 className="font-display text-xl font-bold">Paiement Mobile Money</h2>
           <p className="mt-1 text-sm font-medium text-foreground">
-            {resource.title} · {formatResourcePrice(resource.price)}
+            {resource.title} · {formatResourcePrice(resource.effectivePrice)}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             Saisissez le numéro associé à votre compte Mobile Money. Une demande de confirmation
@@ -248,7 +248,7 @@ export function FeexpayCheckoutModal({
       <AbandonCheckoutModal
         isOpen={isAbandonConfirmationOpen}
         resourceTitle={resource.title}
-        resourcePrice={formatResourcePrice(resource.price)}
+        resourcePrice={formatResourcePrice(resource.effectivePrice)}
         onKeepShopping={() => setIsAbandonConfirmationOpen(false)}
         onConfirmAbandon={confirmAbandon}
       />

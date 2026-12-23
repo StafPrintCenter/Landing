@@ -294,7 +294,7 @@ export function PaymentLook({
     `Bonjour ${SITE.name},`,
     `J'ai besoin d'aide concernant le paiement de la ressource « *${resource.title}* ».`,
     `Statut affiché : ${payment?.status ?? "à vérifier"}.`,
-    `Montant : ${formatResourcePrice(payment?.amount ?? resource.price)}.`,
+    `Montant : ${formatResourcePrice(payment?.amount ?? resource.effectivePrice)}.`,
     `Heure du paiement : ${supportTime ?? "à préciser"}.`,
     payment ? `Référence de transaction SPC : ${payment.id}.` : "",
     "Pouvez-vous m'aider à retrouver mon achat ? Merci.",

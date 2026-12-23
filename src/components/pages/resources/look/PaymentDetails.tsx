@@ -98,7 +98,7 @@ export function PaymentDetails({
       )}
       <p className="mt-4 border-t border-border pt-4 text-sm text-muted-foreground">
         Prix de la ressource :{" "}
-        <strong className="text-foreground">{formatResourcePrice(resource.price)}</strong>
+        <strong className="text-foreground">{formatResourcePrice(resource.effectivePrice)}</strong>
         {isApproved && (
           <span className="ml-3 inline-flex items-center gap-1 font-semibold text-leaf">
             <Download size={14} /> Paiement confirmé

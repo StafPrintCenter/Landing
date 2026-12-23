@@ -13,7 +13,7 @@ import { PromotionCountdown } from "@/components/pages/resources/PromotionCountd
 
 export function ResourceHomeCard({ resource }: { resource: APIResource }) {
   const Icon = getResourceIcon(resource);
-  const isFree = resource.price === 0;
+  const isFree = resource.effectivePrice === 0;
   const discount = resource.discountPercentage > 0 ? resource.discountPercentage : null;
 
   return (
@@ -51,7 +51,7 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
               className={`absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${isFree ? "bg-leaf text-cream" : "bg-accent text-accent-foreground"}`}
             >
               {isFree ? <Download size={12} /> : <Sparkles size={12} />}
-              {formatResourcePrice(resource.price)}
+              {formatResourcePrice(resource.effectivePrice)}
             </span>
             {discount !== null && (
               <span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
@@ -112,7 +112,7 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
                     <span>
                       <s>{formatResourcePrice(resource.originalPrice)}</s>{" "}
                       <strong className="text-primary">
-                        {formatResourcePrice(resource.price)}
+                        {formatResourcePrice(resource.effectivePrice)}
                       </strong>
                     </span>
                     {!isFree && resource.promotionEndsAt && (

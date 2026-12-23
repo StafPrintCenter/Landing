@@ -66,8 +66,8 @@ function ResourceDetailPage() {
   useEffect(() => {
     if (trackedSlug.current === resource.slug) return;
     trackedSlug.current = resource.slug;
-    viewContent(resource.slug, resource.price);
-  }, [resource.price, resource.slug]);
+    viewContent(resource.slug, resource.effectivePrice);
+  }, [resource.effectivePrice, resource.slug]);
 
   return (
     <SiteShell>

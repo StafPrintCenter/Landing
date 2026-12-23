@@ -62,8 +62,8 @@ export function ResourceDetailHeader({ resource, children }: ResourceDetailHeade
   const [isVerifyOpen, setIsVerifyOpen] = useState(false);
   const [verifiedPayment, setVerifiedPayment] = useState<ResourcePayment | null>(null);
   const Icon = getResourceIcon(resource);
-  const isFree = resource.price === 0;
-  const formattedPrice = formatResourcePrice(resource.price);
+  const isFree = resource.effectivePrice === 0;
+  const formattedPrice = formatResourcePrice(resource.effectivePrice);
   const purchaseLabel = `Acheter · ${formattedPrice}`;
   const purchaseAriaLabel = `Acheter cette ressource · ${formattedPrice}`;
   const shareUrl = buildShareUrl(`/ressources/${resource.slug}`);
