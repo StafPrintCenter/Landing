@@ -14,3 +14,5 @@ export { PurchaseAside } from "./PurchaseAside";
 export { LicenseCard } from "./LicenseCard";
 export { VerifyPaymentModal } from "./VerifyPaymentModal";
 export { ResourceDownloadAction } from "./DownloadAction";
+export { PromotionCountdown } from "./Countdown";
+export { PaymentMethodSelector } from "./MethodSelector";

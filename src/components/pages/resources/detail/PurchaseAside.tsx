@@ -15,9 +15,7 @@ import {
   type ResourcePaymentProvider,
 } from "@/data/resources";
 import { fetchPaymentMethods } from "@/stores/usePaymentsStore";
-import { ResourceDownloadAction } from "./DownloadAction";
-import { PaymentMethodSelector } from "./PaymentMethodSelector";
-import { PromotionCountdown } from "@/components/pages/resources/PromotionCountdown";
+import { ResourceDownloadAction, PaymentMethodSelector, PromotionCountdown } from "./";
 
 let fedapayModalImport: Promise<typeof import("./CheckoutModal")> | null = null;
 let feexpayModalImport: Promise<typeof import("./FeexpayCheckoutModal")> | null = null;
