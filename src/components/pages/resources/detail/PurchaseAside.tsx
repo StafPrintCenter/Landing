@@ -117,17 +117,17 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
         <p className="text-sm text-secondary-foreground/60">
           {isFree ? "Accès libre" : originalPrice ? "Prix promotionnel" : "Prix de la ressource"}
         </p>
-        <div className="mt-2 flex flex-wrap items-baseline gap-3">
+        <div className="mt-2 flex flex-wrap items-end gap-3">
           <p className="font-display text-4xl font-bold">
             {formatResourcePrice(resource.effectivePrice)}
           </p>
           {originalPrice && (
-            <>
-              <s className="text-lg text-secondary-foreground/50">{originalPrice}</s>
+            <div className="flex flex-col items-center gap-1">
               <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground">
                 -{discount}%
               </span>
-            </>
+              <s className="text-lg text-secondary-foreground/50">{originalPrice}</s>
+            </div>
           )}
         </div>
         {!isFree && discount !== null && resource.promotionEndsAt && (

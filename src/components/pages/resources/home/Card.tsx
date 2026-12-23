@@ -93,8 +93,8 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
                 {typeof resource.reviewsCount === "number" && (
                   <span className="inline-flex items-center gap-1.5">
                     {resource.reviewsCount > 0 &&
-                    resource.averageRating !== null &&
-                    resource.averageRating !== undefined ? (
+                      resource.averageRating !== null &&
+                      resource.averageRating !== undefined ? (
                       <>
                         <Star size={12} className="fill-accent text-accent" />
                         <span className="font-semibold text-foreground">
@@ -115,16 +115,15 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
                         {formatResourcePrice(resource.effectivePrice)}
                       </strong>
                     </span>
-                    {!isFree && resource.promotionEndsAt && (
+                    {/* {!isFree && resource.promotionEndsAt && (
                       <PromotionCountdown endsAt={resource.promotionEndsAt} />
-                    )}
+                    )} */}
                   </>
                 )}
               </div>
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition ${
-                  isTransitioning ? "opacity-80" : "group-hover:gap-2.5 group-hover:opacity-90"
-                }`}
+                className={`inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition ${isTransitioning ? "opacity-80" : "group-hover:gap-2.5 group-hover:opacity-90"
+                  }`}
               >
                 {isTransitioning ? (
                   <>
