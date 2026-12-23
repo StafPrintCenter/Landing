@@ -17,6 +17,7 @@ import {
 import { fetchPaymentMethods } from "@/stores/usePaymentsStore";
 import { ResourceDownloadAction } from "./DownloadAction";
 import { PaymentMethodSelector } from "./PaymentMethodSelector";
+import { PromotionCountdown } from "@/components/pages/resources/PromotionCountdown";
 
 let fedapayModalImport: Promise<typeof import("./CheckoutModal")> | null = null;
 let feexpayModalImport: Promise<typeof import("./FeexpayCheckoutModal")> | null = null;
@@ -127,6 +128,11 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
             </>
           )}
         </div>
+        {!isFree && discount !== null && resource.promotionEndsAt && (
+          <div className="mt-2">
+            <PromotionCountdown endsAt={resource.promotionEndsAt} />
+          </div>
+        )}
         <p className="mt-3 text-sm leading-relaxed text-secondary-foreground/60">
           {isFree
             ? "Préparez un lien sécurisé pour télécharger le fichier."
