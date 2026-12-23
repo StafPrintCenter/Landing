@@ -1,14 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import { SITE } from "@/data/site";
-import { trackChannelJoin, type ChannelButtonLocation } from "@/lib/channel-tracking";
+import { channelJoinClick, type ChannelJoinButtonLocation } from "@/lib/pixel";
 import { WhatsAppIcon } from "@/components/site/icons";
 
-export function ChannelButton({ location }: { location: ChannelButtonLocation }) {
+export function ChannelButton({ location }: { location: ChannelJoinButtonLocation }) {
   return (
     <a
       href={SITE.whatsappChannel}
       rel="noopener"
-      onClick={() => trackChannelJoin(location)}
+      onClick={() => channelJoinClick(location)}
       className="group inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-leaf px-7 py-4 text-center font-display text-base font-bold text-cream shadow-lg transition hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf sm:w-auto"
     >
       <WhatsAppIcon aria-hidden="true" size={22} />

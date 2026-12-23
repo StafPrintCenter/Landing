@@ -3,8 +3,11 @@ import { reportError } from "@/lib/error/reporting";
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
+    clarity?: (...args: unknown[]) => void;
   }
 }
+
+export type ChannelJoinButtonLocation = "hero" | "bottom";
 
 function reportPixelError(error: unknown) {
   try {
@@ -16,6 +19,20 @@ function reportPixelError(error: unknown) {
 
 function isPixelAvailable() {
   return typeof window !== "undefined" && typeof window.fbq === "function";
+}
+
+function isInternalVisit() {
+  if (typeof window === "undefined") return true;
+  if (new URLSearchParams(window.location.search).get("interne") === "1") return true;
+
+  try {
+    return (
+      window.localStorage.getItem("spc:internal") === "1" ||
+      window.sessionStorage.getItem("spc:internal") === "1"
+    );
+  } catch {
+    return false;
+  }
 }
 
 function track(event: string, parameters?: Record<string, unknown>, eventID?: string) {
@@ -65,6 +82,30 @@ export function checkoutModalOpen(slug: string) {
   }
 }
 
+export function channelJoinClick(location: ChannelJoinButtonLocation) {
+  if (typeof window === "undefined" || isInternalVisit()) return;
+
+  if (typeof window.fbq === "function") {
+    try {
+      window.fbq("trackCustom", "ChannelJoinClick", { button_location: location });
+    } catch (error) {
+      reportPixelError(error);
+    }
+  }
+
+  if (typeof window.clarity === "function") {
+    try {
+      window.clarity("event", "ChannelJoinClick");
+    } catch (error) {
+      try {
+        reportError(error, { boundary: "clarity" }, { handled: true });
+      } catch {
+        return;
+      }
+    }
+  }
+}
+
 function readPurchaseStorage(storageName: "sessionStorage" | "localStorage", key: string) {
   try {
     return window[storageName].getItem(key);
@@ -74,7 +115,11 @@ function readPurchaseStorage(storageName: "sessionStorage" | "localStorage", key
   }
 }
 
-function writePurchaseStorage(storageName: "sessionStorage" | "localStorage", key: string, value: string) {
+function writePurchaseStorage(
+  storageName: "sessionStorage" | "localStorage",
+  key: string,
+  value: string,
+) {
   try {
     window[storageName].setItem(key, value);
   } catch (error) {
@@ -84,7 +129,8 @@ function writePurchaseStorage(storageName: "sessionStorage" | "localStorage", ke
 
 function hasPurchaseBeenTracked(eventID: string) {
   const key = `spc:meta-pixel:purchase:${eventID}`;
-  if (readPurchaseStorage("sessionStorage", key) || readPurchaseStorage("localStorage", key)) return true;
+  if (readPurchaseStorage("sessionStorage", key) || readPurchaseStorage("localStorage", key))
+    return true;
   writePurchaseStorage("sessionStorage", key, "1");
   writePurchaseStorage("localStorage", key, "1");
   return false;
