@@ -38,6 +38,8 @@ export type APIResource = {
   category: ResourceCategory;
   price: number;
   originalPrice: number | null;
+  promotionStartsAt?: string | null;
+  promotionEndsAt?: string | null;
   discountPercentage: number;
   cover?: string | null;
   demoUrl?: string | null;
