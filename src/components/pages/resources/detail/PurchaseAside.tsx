@@ -120,7 +120,7 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
             {formatResourcePrice(resource.effectivePrice)}
           </p>
           {originalPrice && (
-            <div className="flex flex-col items-center gap-1">
+            <div className="flex flex-col items-end gap-1">
               <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground">
                 -{discount}%
               </span>

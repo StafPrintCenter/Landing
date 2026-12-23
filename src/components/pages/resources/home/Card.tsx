@@ -9,7 +9,6 @@ import {
   Star,
 } from "lucide-react";
 import { getResourceIcon, formatResourcePrice, type APIResource } from "@/data/resources";
-import { PromotionCountdown } from "@/components/pages/resources/PromotionCountdown";
 
 export function ResourceHomeCard({ resource }: { resource: APIResource }) {
   const Icon = getResourceIcon(resource);
@@ -115,9 +114,6 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
                         {formatResourcePrice(resource.effectivePrice)}
                       </strong>
                     </span>
-                    {/* {!isFree && resource.promotionEndsAt && (
-                      <PromotionCountdown endsAt={resource.promotionEndsAt} />
-                    )} */}
                   </>
                 )}
               </div>
