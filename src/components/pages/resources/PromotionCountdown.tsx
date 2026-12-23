@@ -7,7 +7,7 @@ export function PromotionCountdown({ endsAt }: { endsAt: string }) {
   if (!countdown.formatted) return null;
 
   return (
-    <span className="inline-flex items-center gap-1 text-xs text-primary">
+    <span className="inline-flex items-center gap-1 text-xs text-accent">
       <Clock3 size={12} aria-hidden="true" />
       Fin de la promotion dans {countdown.formatted}
     </span>
