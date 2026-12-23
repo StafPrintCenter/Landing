@@ -22,6 +22,7 @@ import { storeResourceCheckoutId } from "@/stores/useResourcesStore";
 import { MobileStickyAction } from "@/components/shared/MobileStickyAction";
 import { useIsAdSession } from "@/lib/ad-session";
 import { PurchaseAside } from "./PurchaseAside";
+import { LicenseCard } from "./LicenseCard";
 import { ResourceDemoModal } from "./ResourceDemoModal";
 import { ResourceMedia } from "./ResourceMedia";
 
@@ -132,10 +133,11 @@ export function ResourceDetailHeader({ resource, children }: ResourceDetailHeade
               </h1>
               {(resource.demoUrl || resource.cover || resource.previews?.length) && (
                 <div
-                  className={`mt-5 grid gap-3 ${resource.demoUrl && (resource.cover || resource.previews?.length)
+                  className={`mt-5 grid gap-3 ${
+                    resource.demoUrl && (resource.cover || resource.previews?.length)
                       ? "grid-cols-2"
                       : "grid-cols-1"
-                    }`}
+                  }`}
                 >
                   {resource.demoUrl && (
                     <div className="[&>button]:w-full">
@@ -181,12 +183,19 @@ export function ResourceDetailHeader({ resource, children }: ResourceDetailHeade
             </div>
           </div>
         </section>
-        <div className="rounded-3xl bg-secondary text-secondary-foreground lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <PurchaseAside
-            resource={resource}
-            verifiedPayment={verifiedPayment}
-            onVerifyPayment={openVerifyModal}
-          />
+        <div className="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <div className="rounded-3xl bg-secondary text-secondary-foreground">
+            <PurchaseAside
+              resource={resource}
+              verifiedPayment={verifiedPayment}
+              onVerifyPayment={openVerifyModal}
+            />
+          </div>
+          {resource.license && (
+            <div className="mt-4 hidden lg:block">
+              <LicenseCard license={resource.license} />
+            </div>
+          )}
         </div>
         <div className="min-w-0 lg:col-start-1 lg:row-start-2">{children}</div>
       </div>

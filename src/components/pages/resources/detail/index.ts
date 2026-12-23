@@ -11,5 +11,6 @@ export { ResourceCheckoutModal } from "./CheckoutModal";
 export { AbandonCheckoutModal } from "./AbandonCheckoutModal";
 export { FeexpayCheckoutModal } from "./FeexpayCheckoutModal";
 export { PurchaseAside } from "./PurchaseAside";
+export { LicenseCard } from "./LicenseCard";
 export { VerifyPaymentModal } from "./VerifyPaymentModal";
 export { ResourceDownloadAction } from "./DownloadAction";
