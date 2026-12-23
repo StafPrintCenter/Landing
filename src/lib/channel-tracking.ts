@@ -19,7 +19,7 @@ export function trackChannelJoin(location: ChannelButtonLocation) {
   });
 
   window.fbq?.("trackCustom", "JoinWhatsAppChannel", {
-    content_name: "Chaîne WhatsApp STAF PRINT",
+    content_name: "Chaîne WhatsApp DE STAF PRINT",
     content_category: "WhatsApp Channele",
     button_location: location,
   });
