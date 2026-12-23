@@ -71,9 +71,10 @@ function ResourceDetailPage() {
 
   return (
     <SiteShell>
-      <ResourceDetailHeader resource={resource} />
-      <ResourceDetailSections resource={resource} />
-      <ResourceReviews resource={resource} />
+      <ResourceDetailHeader resource={resource}>
+        <ResourceDetailSections resource={resource} />
+        <ResourceReviews resource={resource} />
+      </ResourceDetailHeader>
       <ResourceDetailRelated resource={resource} />
     </SiteShell>
   );

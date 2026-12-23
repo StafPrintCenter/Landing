@@ -171,7 +171,7 @@ export function ResourceReviews({ resource }: { resource: APIResource }) {
   const hasReviewsToExpand = (resource.reviewsCount ?? resource.reviews?.length ?? 0) > 5;
 
   return (
-    <section className="container-x pb-16 md:pb-20" aria-labelledby="resource-reviews-heading">
+    <section className="pb-12 md:pb-16" aria-labelledby="resource-reviews-heading">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-primary">

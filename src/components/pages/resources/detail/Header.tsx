@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -52,9 +52,10 @@ function prefetchVerifyPaymentModal() {
 
 interface ResourceDetailHeaderProps {
   resource: APIResource;
+  children?: ReactNode;
 }
 
-export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
+export function ResourceDetailHeader({ resource, children }: ResourceDetailHeaderProps) {
   const isAdSession = useIsAdSession();
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isVerifyOpen, setIsVerifyOpen] = useState(false);
@@ -71,38 +72,38 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-secondary text-secondary-foreground">
-      <div className="pointer-events-none absolute -right-24 -top-24 hidden h-80 w-80 rounded-full bg-primary/20 blur-3xl md:block" />
-      <div className="pointer-events-none absolute -bottom-32 left-1/3 hidden h-72 w-72 rounded-full bg-accent/10 blur-3xl md:block" />
-      <div className="container-x relative py-10">
-        <div className="mb-8 flex items-center justify-between gap-4">
-          {isAdSession === false ? (
-            <Link
-              to="/ressources"
-              className="inline-flex items-center gap-2 text-sm font-medium text-secondary-foreground/70 transition hover:text-accent"
-            >
-              <ArrowLeft size={14} /> Toutes les ressources
-            </Link>
-          ) : (
-            <span
-              aria-hidden="true"
-              className="invisible inline-flex items-center gap-2 text-sm font-medium"
-            >
-              <ArrowLeft size={14} /> Toutes les ressources
-            </span>
-          )}
-          <button
-            type="button"
-            onPointerEnter={prefetchShareModal}
-            onTouchStart={prefetchShareModal}
-            onClick={() => setIsShareOpen(true)}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-secondary-foreground/80 transition-colors hover:border-accent/50 hover:text-accent"
-          >
-            <Share2 size={14} /> Partager
-          </button>
-        </div>
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10">
-          <div>
+    <div className="container-x py-10">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10">
+        <section className="relative overflow-hidden border-b border-border bg-secondary text-secondary-foreground lg:col-start-1 lg:row-start-1">
+          <div className="pointer-events-none absolute -right-24 -top-24 hidden h-80 w-80 rounded-full bg-primary/20 blur-3xl md:block" />
+          <div className="pointer-events-none absolute -bottom-32 left-1/3 hidden h-72 w-72 rounded-full bg-accent/10 blur-3xl md:block" />
+          <div className="relative p-6 md:p-8">
+            <div className="mb-8 flex items-center justify-between gap-4">
+              {isAdSession === false ? (
+                <Link
+                  to="/ressources"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-secondary-foreground/70 transition hover:text-accent"
+                >
+                  <ArrowLeft size={14} /> Toutes les ressources
+                </Link>
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="invisible inline-flex items-center gap-2 text-sm font-medium"
+                >
+                  <ArrowLeft size={14} /> Toutes les ressources
+                </span>
+              )}
+              <button
+                type="button"
+                onPointerEnter={prefetchShareModal}
+                onTouchStart={prefetchShareModal}
+                onClick={() => setIsShareOpen(true)}
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-secondary-foreground/80 transition-colors hover:border-accent/50 hover:text-accent"
+              >
+                <Share2 size={14} /> Partager
+              </button>
+            </div>
             <div>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="rounded-full border border-secondary-foreground/15 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent">
@@ -180,13 +181,15 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
               </div>
             </div>
           </div>
-
+        </section>
+        <div className="rounded-3xl bg-secondary text-secondary-foreground lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
           <PurchaseAside
             resource={resource}
             verifiedPayment={verifiedPayment}
             onVerifyPayment={openVerifyModal}
           />
         </div>
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">{children}</div>
       </div>
       {!isFree && (
         <MobileStickyAction>
@@ -237,6 +240,6 @@ export function ResourceDetailHeader({ resource }: ResourceDetailHeaderProps) {
           />
         </Suspense>
       )}
-    </section>
+    </div>
   );
 }
