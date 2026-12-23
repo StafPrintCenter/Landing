@@ -132,11 +132,10 @@ export function ResourceDetailHeader({ resource, children }: ResourceDetailHeade
               </h1>
               {(resource.demoUrl || resource.cover || resource.previews?.length) && (
                 <div
-                  className={`mt-5 grid gap-3 ${
-                    resource.demoUrl && (resource.cover || resource.previews?.length)
-                      ? "grid-cols-2"
-                      : "grid-cols-1"
-                  }`}
+                  className={`mt-5 grid gap-3 ${resource.demoUrl && (resource.cover || resource.previews?.length)
+                    ? "grid-cols-2"
+                    : "grid-cols-1"
+                    }`}
                 >
                   {resource.demoUrl && (
                     <div className="[&>button]:w-full">
