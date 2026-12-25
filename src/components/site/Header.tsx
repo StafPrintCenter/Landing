@@ -39,6 +39,8 @@ export function Header() {
 
   return (
     <header
+      // STYLE A NETOYER APRES
+      style={{ top: "var(--holiday-banner-height, 0px)" }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/95 md:bg-background/85 md:backdrop-blur-xl border-b border-border" : "bg-transparent"
         }`}
     >

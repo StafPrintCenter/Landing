@@ -387,3 +387,79 @@
     text-underline-offset: 0.15em;
   }
 }
+
+/* A RETIRER PLUS TARD */
+.site-main {
+  padding-top: calc(4rem + var(--holiday-banner-height, 0px));
+}
+
+@media (min-width: 768px) {
+  .site-main {
+    padding-top: calc(5rem + var(--holiday-banner-height, 0px));
+  }
+}
+
+.holiday-welcome {
+  background-image: radial-gradient(ellipse at top, color-mix(in oklab, var(--sun) 12%, transparent), transparent 65%);
+}
+
+body:has([data-holiday-dialog][data-state="open"]) .site-cookie-consent {
+  visibility: hidden;
+}
+
+.holiday-card {
+  background-image: radial-gradient(ellipse at top right, color-mix(in oklab, var(--clay) 30%, transparent), transparent 55%);
+}
+
+.holiday-snow>span {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: var(--foreground);
+  opacity: 0.16;
+  animation: holiday-snowfall linear infinite;
+}
+
+@keyframes holiday-snowfall {
+  from {
+    transform: translate3d(0, -10px, 0);
+  }
+
+  to {
+    transform: translate3d(35px, 105vh, 0);
+  }
+}
+
+.holiday-confetti {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  animation: holiday-burst 2s ease-out both;
+}
+
+@keyframes holiday-burst {
+  0% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--confetti-x), 65vh) rotate(var(--confetti-turn));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .holiday-snow,
+  .holiday-confetti {
+    display: none;
+  }
+}
