@@ -13,7 +13,7 @@ import images from "@/assets/images";
 const PAGE_TITLE = "Chaîne WhatsApp STAF PRINT | Design & Impression au Bénin";
 const PAGE_DESC = `Rejoignez gratuitement la chaîne WhatsApp ${SITE.name} : astuces de design, coulisses d’impression et conseils de marque, trois fois par semaine.`;
 
-export const Route = createFileRoute("/channel")({
+export const Route = createFileRoute("/chanel")({
   ssr: true,
   head: () => ({
     meta: [
