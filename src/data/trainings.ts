@@ -30,6 +30,7 @@ export type APIFormation = {
   startDate?: string | null;
   endDate?: string | null;
   registrationDeadline?: string | null;
+  updatedAt?: string;
   short: string;
   audience?: string;
   objectives: string[];

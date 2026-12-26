@@ -71,6 +71,7 @@ export type APIJobOffer = {
   isExpired?: boolean;
   canApply?: boolean;
   createdAt?: string;
+  updatedAt?: string;
 };
 
 // --- Configuration des statuts de candidature ---

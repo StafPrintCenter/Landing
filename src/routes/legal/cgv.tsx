@@ -1,5 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ScrollText, FileSignature, Banknote, Printer, Truck, GraduationCap, Copyright, Scale, } from "lucide-react";
+import {
+  ScrollText,
+  FileSignature,
+  Banknote,
+  Printer,
+  Truck,
+  GraduationCap,
+  Copyright,
+  Scale,
+  Download,
+} from "lucide-react";
 import { LegalLayout, type LegalSection } from "@/components/pages/legal";
 import { SITE } from "@/data/site";
 import { buildShareUrl } from "@/lib/share/build-share-url";
@@ -195,6 +205,35 @@ function getSections(): LegalSection[] {
         </div>
       ),
     },
+    {
+      id: "ressources-numeriques",
+      number: "09",
+      icon: Download,
+      title: "Ressources numériques",
+      content: (
+        <div>
+          <ul className="mt-2 list-disc space-y-2 pl-5">
+            <li>
+              <span className="font-bold">Objet :</span>{" "} Les ressources numériques sont des fichiers téléchargeables (gabarits, guides et outils), gratuits ou payants, fournis sans envoi physique.
+            </li>
+            <li>
+              <span className="font-bold">Prix et paiement :</span>{" "} Le prix en FCFA est affiché sur la fiche de chaque ressource. Le paiement est dû en totalité à la commande, par les moyens proposés au moment du paiement. L'acompte de 50 % prévu pour les autres prestations ne s'applique pas.
+            </li>
+            <li>
+              <span className="font-bold">Livraison :</span>{" "} Le téléchargement est accessible après confirmation du paiement. En cas de problème, contactez-nous par e-mail à{" "}
+              <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>{" "} ou par{" "}
+              <a className="underline" href={SITE.whatsappLink}>WhatsApp</a>.
+            </li>
+            <li>
+              <span className="font-bold">Licence :</span>{" "} La licence indiquée sur la fiche de chaque ressource s'applique. Sauf mention contraire, la revente, le partage et la redistribution sont interdits.
+            </li>
+            <li>
+              <span className="font-bold">Rétractation et remboursement :</span>{" "} En demandant le téléchargement immédiat, le Client reconnaît que, lorsque la législation applicable le prévoit, le commencement de la fourniture peut entraîner la perte de son droit de rétractation. Un fichier défectueux ou non conforme, ou un double débit, est corrigé, remplacé ou remboursé dans un délai de sept (7) jours ouvrés après signalement.
+            </li>
+          </ul>
+        </div>
+      ),
+    },
   ];
 }
 
@@ -205,7 +244,7 @@ function CgvPage() {
       badge="Document contractuel"
       title="Conditions Générales de Vente"
       description={`Les modalités de commande, paiement, production et livraison applicables à toute prestation ${SITE.name}.`}
-      lastUpdated="21 août 2026"
+      lastUpdated="26 décembre 2026"
       sections={getSections()}
       contactQuestion="Une question sur ces conditions générales de vente ?"
     />

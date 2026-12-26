@@ -22,6 +22,7 @@ export type APIService = {
   color: string;
   features: string[];
   process: ServiceProcessStep[] | null;
+  updatedAt?: string;
 };
 
 // 💡 Process par défaut

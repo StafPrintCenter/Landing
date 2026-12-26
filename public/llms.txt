@@ -4,15 +4,15 @@
 
 Base URL: https://stafprint.com/
 
-SPC conçoit des supports de communication et des produits numériques, réalise des travaux d'impression et propose des formations professionnelles en présentiel à Porto-Novo.
+SPC conçoit des supports de communication et des produits numériques, réalise des travaux d'impression et propose des formations professionnelles en ligne et en présentiel à Porto-Novo.
 
 Pour les informations à jour, consulter les pages officielles ci-dessous. Le sitemap recense les pages publiques indexables.
 
 ## Présentation et contact
 
-- [Accueil](/)
-- [À propos de l'atelier](/about): présentation et savoir-faire de SPC.
-- [Demander un devis](/#contact): formulaire de contact.
+- [Accueil](https://stafprint.com/)
+- [À propos de l'atelier](https://stafprint.com/about): présentation et savoir-faire de SPC.
+- [Demander un devis](https://stafprint.com/#contact): formulaire de contact.
 - [Localisation](https://maps.app.goo.gl/4mbhWctm6LnTgYsAA): Porto-Novo, Bénin.
 - [Téléphone](tel:+2290166523639)
 - [WhatsApp](https://wa.me/2290160300607)
@@ -20,29 +20,32 @@ Pour les informations à jour, consulter les pages officielles ci-dessous. Le si
 
 ## Services et réalisations
 
-- [Catalogue des services](/services): offres et détails des prestations.
-- [Réalisations](/projects): projets clients de SPC.
-- [Écosystème](/ecosystem): plateformes et outils de SPC.
+- [Catalogue des services](https://stafprint.com/services): offres et détails des prestations.
+- [Réalisations](https://stafprint.com/projects): projets clients de SPC.
+- [Écosystème](https://stafprint.com/ecosystem): plateformes et outils de SPC.
 
 ## Formations et ressources
 
-- [Catalogue des formations](/trainings): formations professionnelles proposées par SPC.
-- [Ressources](/ressources): guides, modèles et autres ressources.
+- [Catalogue des formations](https://stafprint.com/trainings): formations professionnelles en ligne et en présentiel proposées par SPC.
+- [Ressources](https://stafprint.com/ressources): guides, modèles et autres ressources.
 
 ## Actualités et assistance
 
-- [Articles](/articles): conseils autour du design, de l'impression et du numérique.
-- [Questions fréquentes](/faqs)
-- [Offres d'emploi](/careers/offers)
-- [Chaîne WhatsApp](/channel)
+- [Articles](https://stafprint.com/articles): conseils autour du design, de l'impression et du numérique.
+- [Questions fréquentes](https://stafprint.com/faqs)
+- [Offres d'emploi](https://stafprint.com/careers/offers)
+- [Chaîne WhatsApp](https://stafprint.com/channel)
+- [Prendre rendez-vous](https://stafprint.com/appointment)
+- [Signalement éthique](https://stafprint.com/ethique)
 
 ## Informations légales
 
-- [Mentions légales](/legal/mentions)
-- [Conditions générales de vente](/legal/cgv)
-- [Politique de confidentialité](/legal/privacy)
+- [Mentions légales](https://stafprint.com/legal/mentions)
+- [Conditions générales de vente](https://stafprint.com/legal/cgv)
+- [Politique de confidentialité](https://stafprint.com/legal/privacy)
 
 ## Références techniques
 
-- [Sitemap XML](/sitemap.xml): index des pages publiques du site.
-- [Politique robots](/robots.txt): directives d'exploration.
+- [Documentation](https://docs.stafprint.com/docs/landing/index): documentation de l'écosystème SPC.
+- [Sitemap XML](https://stafprint.com/sitemap.xml): index des pages publiques du site.
+- [Politique robots](https://stafprint.com/robots.txt): directives d'exploration.

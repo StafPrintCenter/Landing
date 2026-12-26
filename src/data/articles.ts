@@ -13,6 +13,7 @@ export type APIArticle = {
   author: string;
   category: ArticleCategory;
   date: string;
+  updatedAt?: string;
   readMinutes: number;
   excerpt: string;
   cover: string;
