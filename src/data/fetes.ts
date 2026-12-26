@@ -16,7 +16,7 @@ export const GREETING_MESSAGES = {
 export type GreetingKind = keyof typeof GREETING_MESSAGES;
 
 export function isHolidayActive(date: Date, pathname: string) {
-  return pathname !== "/chanel" && !pathname.startsWith("/chanel/") && date.getTime() >= Date.parse(HOLIDAY_START) && date.getTime() < Date.parse(HOLIDAY_END);
+  return pathname !== "/channel" && !pathname.startsWith("/channel/") && date.getTime() >= Date.parse(HOLIDAY_START) && date.getTime() < Date.parse(HOLIDAY_END);
 }
 
 export function getGreetingText(recipient: string, sender: string, kind: GreetingKind) {
