@@ -1,4 +1,4 @@
-import { CHANNEL_PREVIEWS } from "@/data/chaine";
+import { CHANNEL_PREVIEWS } from "@/data/channel";
 
 export function ChannelPreviews() {
   return (

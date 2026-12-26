@@ -1,5 +1,5 @@
 import { CalendarDays, Image, Palette, Sparkles } from "lucide-react";
-import { CHANNEL_SCHEDULE } from "@/data/chaine";
+import { CHANNEL_SCHEDULE } from "@/data/channel";
 
 const SCHEDULE_ICONS = [Palette, Image, Sparkles] as const;
 
