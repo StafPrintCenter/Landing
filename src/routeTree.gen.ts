@@ -15,7 +15,7 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as LookupRouteImport } from './routes/lookup'
 import { Route as EthiqueRouteImport } from './routes/ethique'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
-import { Route as ChanelRouteImport } from './routes/chanel'
+import { Route as ChannelRouteImport } from ./ routes / channel.tsxel'
 import { Route as AppointmentRouteImport } from './routes/appointment'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -87,9 +87,9 @@ const EcosystemRoute = EcosystemRouteImport.update({
   path: '/ecosystem',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ChanelRoute = ChanelRouteImport.update({
-  id: '/chanel',
-  path: '/chanel',
+const ChannelRoute = ChannelRouteImport.update({
+  id: '/channel',
+  path: '/channel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppointmentRoute = AppointmentRouteImport.update({
@@ -298,7 +298,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/appointment': typeof AppointmentRoute
-  '/chanel': typeof ChanelRoute
+  '/channel': typeof ChannelRoute
   '/ecosystem': typeof EcosystemRoute
   '/ethique': typeof EthiqueRoute
   '/lookup': typeof LookupRoute
@@ -347,7 +347,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/appointment': typeof AppointmentRoute
-  '/chanel': typeof ChanelRoute
+  '/channel': typeof ChannelRoute
   '/ecosystem': typeof EcosystemRoute
   '/ethique': typeof EthiqueRoute
   '/lookup': typeof LookupRoute
@@ -397,7 +397,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/appointment': typeof AppointmentRoute
-  '/chanel': typeof ChanelRoute
+  '/channel': typeof ChannelRoute
   '/ecosystem': typeof EcosystemRoute
   '/ethique': typeof EthiqueRoute
   '/lookup': typeof LookupRoute
@@ -445,158 +445,158 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/about'
-    | '/appointment'
-    | '/chanel'
-    | '/ecosystem'
-    | '/ethique'
-    | '/lookup'
-    | '/search'
-    | '/sitemap.xml'
-    | '/status'
-    | '/articles/$slug'
-    | '/careers/check-offer'
-    | '/invoice/$id'
-    | '/legal/cgv'
-    | '/legal/mentions'
-    | '/legal/privacy'
-    | '/newsletter/preferences'
-    | '/newsletter/unsubscribe'
-    | '/reviews/$token'
-    | '/services/$slug'
-    | '/tests/affiliation'
-    | '/tests/calendar'
-    | '/tests/devis'
-    | '/trainings/$id'
-    | '/verify-certificate/$number'
-    | '/articles/'
-    | '/faqs/'
-    | '/invoice/'
-    | '/newsletter/'
-    | '/projects/'
-    | '/ressources/'
-    | '/services/'
-    | '/tests/'
-    | '/tools/'
-    | '/trainings/'
-    | '/verify-certificate/'
-    | '/careers/internship/check'
-    | '/ressources/$slug/look'
-    | '/ressources/$slug/rate'
-    | '/careers/internship/'
-    | '/careers/offers/'
-    | '/ressources/$slug/'
-    | '/tools/ressources/'
-    | '/careers/offers/$slug/apply'
-    | '/tools/ressources/$slug/look'
-    | '/careers/offers/$slug/'
-    | '/tools/ressources/$slug/'
+  | '/'
+  | '/about'
+  | '/appointment'
+  | '/channel'
+  | '/ecosystem'
+  | '/ethique'
+  | '/lookup'
+  | '/search'
+  | '/sitemap.xml'
+  | '/status'
+  | '/articles/$slug'
+  | '/careers/check-offer'
+  | '/invoice/$id'
+  | '/legal/cgv'
+  | '/legal/mentions'
+  | '/legal/privacy'
+  | '/newsletter/preferences'
+  | '/newsletter/unsubscribe'
+  | '/reviews/$token'
+  | '/services/$slug'
+  | '/tests/affiliation'
+  | '/tests/calendar'
+  | '/tests/devis'
+  | '/trainings/$id'
+  | '/verify-certificate/$number'
+  | '/articles/'
+  | '/faqs/'
+  | '/invoice/'
+  | '/newsletter/'
+  | '/projects/'
+  | '/ressources/'
+  | '/services/'
+  | '/tests/'
+  | '/tools/'
+  | '/trainings/'
+  | '/verify-certificate/'
+  | '/careers/internship/check'
+  | '/ressources/$slug/look'
+  | '/ressources/$slug/rate'
+  | '/careers/internship/'
+  | '/careers/offers/'
+  | '/ressources/$slug/'
+  | '/tools/ressources/'
+  | '/careers/offers/$slug/apply'
+  | '/tools/ressources/$slug/look'
+  | '/careers/offers/$slug/'
+  | '/tools/ressources/$slug/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/about'
-    | '/appointment'
-    | '/chanel'
-    | '/ecosystem'
-    | '/ethique'
-    | '/lookup'
-    | '/search'
-    | '/sitemap.xml'
-    | '/status'
-    | '/articles/$slug'
-    | '/careers/check-offer'
-    | '/invoice/$id'
-    | '/legal/cgv'
-    | '/legal/mentions'
-    | '/legal/privacy'
-    | '/newsletter/preferences'
-    | '/newsletter/unsubscribe'
-    | '/reviews/$token'
-    | '/services/$slug'
-    | '/tests/affiliation'
-    | '/tests/calendar'
-    | '/tests/devis'
-    | '/trainings/$id'
-    | '/verify-certificate/$number'
-    | '/articles'
-    | '/faqs'
-    | '/invoice'
-    | '/newsletter'
-    | '/projects'
-    | '/ressources'
-    | '/services'
-    | '/tests'
-    | '/tools'
-    | '/trainings'
-    | '/verify-certificate'
-    | '/careers/internship/check'
-    | '/ressources/$slug/look'
-    | '/ressources/$slug/rate'
-    | '/careers/internship'
-    | '/careers/offers'
-    | '/ressources/$slug'
-    | '/tools/ressources'
-    | '/careers/offers/$slug/apply'
-    | '/tools/ressources/$slug/look'
-    | '/careers/offers/$slug'
-    | '/tools/ressources/$slug'
+  | '/'
+  | '/about'
+  | '/appointment'
+  | '/channel'
+  | '/ecosystem'
+  | '/ethique'
+  | '/lookup'
+  | '/search'
+  | '/sitemap.xml'
+  | '/status'
+  | '/articles/$slug'
+  | '/careers/check-offer'
+  | '/invoice/$id'
+  | '/legal/cgv'
+  | '/legal/mentions'
+  | '/legal/privacy'
+  | '/newsletter/preferences'
+  | '/newsletter/unsubscribe'
+  | '/reviews/$token'
+  | '/services/$slug'
+  | '/tests/affiliation'
+  | '/tests/calendar'
+  | '/tests/devis'
+  | '/trainings/$id'
+  | '/verify-certificate/$number'
+  | '/articles'
+  | '/faqs'
+  | '/invoice'
+  | '/newsletter'
+  | '/projects'
+  | '/ressources'
+  | '/services'
+  | '/tests'
+  | '/tools'
+  | '/trainings'
+  | '/verify-certificate'
+  | '/careers/internship/check'
+  | '/ressources/$slug/look'
+  | '/ressources/$slug/rate'
+  | '/careers/internship'
+  | '/careers/offers'
+  | '/ressources/$slug'
+  | '/tools/ressources'
+  | '/careers/offers/$slug/apply'
+  | '/tools/ressources/$slug/look'
+  | '/careers/offers/$slug'
+  | '/tools/ressources/$slug'
   id:
-    | '__root__'
-    | '/'
-    | '/about'
-    | '/appointment'
-    | '/chanel'
-    | '/ecosystem'
-    | '/ethique'
-    | '/lookup'
-    | '/search'
-    | '/sitemap.xml'
-    | '/status'
-    | '/articles/$slug'
-    | '/careers/check-offer'
-    | '/invoice/$id'
-    | '/legal/cgv'
-    | '/legal/mentions'
-    | '/legal/privacy'
-    | '/newsletter/preferences'
-    | '/newsletter/unsubscribe'
-    | '/reviews/$token'
-    | '/services/$slug'
-    | '/tests/affiliation'
-    | '/tests/calendar'
-    | '/tests/devis'
-    | '/trainings/$id'
-    | '/verify-certificate/$number'
-    | '/articles/'
-    | '/faqs/'
-    | '/invoice/'
-    | '/newsletter/'
-    | '/projects/'
-    | '/ressources/'
-    | '/services/'
-    | '/tests/'
-    | '/tools/'
-    | '/trainings/'
-    | '/verify-certificate/'
-    | '/careers/internship/check'
-    | '/ressources/$slug/look'
-    | '/ressources/$slug/rate'
-    | '/careers/internship/'
-    | '/careers/offers/'
-    | '/ressources/$slug/'
-    | '/tools/ressources/'
-    | '/careers/offers/$slug/apply'
-    | '/tools/ressources/$slug/look'
-    | '/careers/offers/$slug/'
-    | '/tools/ressources/$slug/'
+  | '__root__'
+  | '/'
+  | '/about'
+  | '/appointment'
+  | '/channel'
+  | '/ecosystem'
+  | '/ethique'
+  | '/lookup'
+  | '/search'
+  | '/sitemap.xml'
+  | '/status'
+  | '/articles/$slug'
+  | '/careers/check-offer'
+  | '/invoice/$id'
+  | '/legal/cgv'
+  | '/legal/mentions'
+  | '/legal/privacy'
+  | '/newsletter/preferences'
+  | '/newsletter/unsubscribe'
+  | '/reviews/$token'
+  | '/services/$slug'
+  | '/tests/affiliation'
+  | '/tests/calendar'
+  | '/tests/devis'
+  | '/trainings/$id'
+  | '/verify-certificate/$number'
+  | '/articles/'
+  | '/faqs/'
+  | '/invoice/'
+  | '/newsletter/'
+  | '/projects/'
+  | '/ressources/'
+  | '/services/'
+  | '/tests/'
+  | '/tools/'
+  | '/trainings/'
+  | '/verify-certificate/'
+  | '/careers/internship/check'
+  | '/ressources/$slug/look'
+  | '/ressources/$slug/rate'
+  | '/careers/internship/'
+  | '/careers/offers/'
+  | '/ressources/$slug/'
+  | '/tools/ressources/'
+  | '/careers/offers/$slug/apply'
+  | '/tools/ressources/$slug/look'
+  | '/careers/offers/$slug/'
+  | '/tools/ressources/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AppointmentRoute: typeof AppointmentRoute
-  ChanelRoute: typeof ChanelRoute
+  ChannelRoute: typeof ChannelRoute
   EcosystemRoute: typeof EcosystemRoute
   EthiqueRoute: typeof EthiqueRoute
   LookupRoute: typeof LookupRoute
@@ -686,11 +686,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EcosystemRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/chanel': {
-      id: '/chanel'
-      path: '/chanel'
-      fullPath: '/chanel'
-      preLoaderRoute: typeof ChanelRouteImport
+    '/channel': {
+      id: '/channel'
+      path: '/channel'
+      fullPath: '/channel'
+      preLoaderRoute: typeof ChannelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/appointment': {
@@ -980,7 +980,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AppointmentRoute: AppointmentRoute,
-  ChanelRoute: ChanelRoute,
+  ChannelRoute: ChannelRoute,
   EcosystemRoute: EcosystemRoute,
   EthiqueRoute: EthiqueRoute,
   LookupRoute: LookupRoute,
