@@ -6,9 +6,6 @@ import { fetchPublicArticles } from "@/stores/useArticlesStore";
 import { fetchPublicJobOffers } from "@/stores/useJobsStore";
 import { fetchPublicResources } from "@/stores/useResourcesStore";
 
-// Date du jour pour les entités dépourvues de date ISO
-const TODAY = new Date().toISOString().split("T")[0];
-
 interface SitemapEntry {
   path: string;
   lastmod?: string;
@@ -16,14 +13,14 @@ interface SitemapEntry {
   priority?: string;
 }
 
-// Fonction utilitaire pour formater une date ISO au format YYYY-MM-DD
-const formatDate = (dateStr?: string | null): string => {
-  if (!dateStr) return TODAY;
+// Formate une date ISO au format YYYY-MM-DD sans inventer de date de modification.
+const formatDate = (dateStr?: string | null): string | undefined => {
+  if (!dateStr) return undefined;
   try {
     const parsed = new Date(dateStr);
-    return isNaN(parsed.getTime()) ? TODAY : parsed.toISOString().split("T")[0];
+    return isNaN(parsed.getTime()) ? undefined : parsed.toISOString().split("T")[0];
   } catch {
-    return TODAY;
+    return undefined;
   }
 };
 
@@ -36,22 +33,23 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         // 2. Pages statiques de base
         const entries: SitemapEntry[] = [
-          { path: "/", lastmod: TODAY, changefreq: "weekly", priority: "1.0" },
-          { path: "/services", lastmod: TODAY, changefreq: "weekly", priority: "0.8" },
-          { path: "/projects", lastmod: TODAY, changefreq: "weekly", priority: "0.8" },
-          { path: "/trainings", lastmod: TODAY, changefreq: "weekly", priority: "0.8" },
-          { path: "/articles", lastmod: TODAY, changefreq: "weekly", priority: "0.8" },
-          { path: "/faqs", lastmod: TODAY, changefreq: "weekly", priority: "0.7" },
-          { path: "/careers/offers", lastmod: TODAY, changefreq: "weekly", priority: "0.7" },
-          { path: "/ressources", lastmod: TODAY, changefreq: "weekly", priority: "0.8" },
-          { path: "/appointment", lastmod: TODAY, changefreq: "yearly", priority: "0.2" },
-          { path: "/ecosystem", lastmod: TODAY, changefreq: "weekly", priority: "0.6" },
-          { path: "/legal/mentions", lastmod: TODAY, changefreq: "weekly", priority: "0.2" },
-          { path: "/legal/cgv", lastmod: TODAY, changefreq: "weekly", priority: "0.2" },
-          { path: "/legal/privacy", lastmod: TODAY, changefreq: "weekly", priority: "0.2" },
-          { path: "/ethique", lastmod: TODAY, changefreq: "weekly", priority: "0.2" },
-          { path: "/status", lastmod: TODAY, changefreq: "weekly", priority: "0.2" },
-          { path: "/channel", changefreq: "monthly", priority: "0.7" },
+          { path: "/", lastmod: "2026-11-27", changefreq: "weekly", priority: "1.0" },
+          { path: "/about", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.7" },
+          { path: "/services", lastmod: "2026-11-27", changefreq: "weekly", priority: "0.8" },
+          { path: "/projects", lastmod: "2026-11-27", changefreq: "weekly", priority: "0.8" },
+          { path: "/trainings", lastmod: "2026-11-27", changefreq: "weekly", priority: "0.8" },
+          { path: "/articles", lastmod: "2026-11-27", changefreq: "weekly", priority: "0.8" },
+          { path: "/faqs", lastmod: "2026-11-27", changefreq: "weekly", priority: "0.7" },
+          { path: "/careers/offers", lastmod: "2026-12-15", changefreq: "weekly", priority: "0.7" },
+          { path: "/ressources", lastmod: "2026-12-23", changefreq: "weekly", priority: "0.8" },
+          { path: "/appointment", lastmod: "2026-12-17", changefreq: "yearly", priority: "0.2" },
+          { path: "/ecosystem", lastmod: "2026-12-17", changefreq: "weekly", priority: "0.6" },
+          { path: "/legal/mentions", lastmod: "2026-12-15", changefreq: "weekly", priority: "0.2" },
+          { path: "/legal/cgv", lastmod: "2026-12-26", changefreq: "weekly", priority: "0.2" },
+          { path: "/legal/privacy", lastmod: "2026-12-15", changefreq: "weekly", priority: "0.2" },
+          { path: "/ethique", lastmod: "2026-11-26", changefreq: "weekly", priority: "0.2" },
+          { path: "/status", lastmod: "2026-11-26", changefreq: "weekly", priority: "0.2" },
+          { path: "/channel", lastmod: "2026-12-26", changefreq: "monthly", priority: "0.7" },
         ];
 
         // 3. Appel aux APIs publiques avec tolérance de panne
@@ -68,7 +66,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           for (const s of servicesRes.data) {
             entries.push({
               path: `/services/${s.slug}`,
-              lastmod: TODAY,
+              lastmod: formatDate(s.updatedAt),
               changefreq: "monthly",
               priority: "0.7",
             });
@@ -78,6 +76,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           for (const f of formationsRes.data) {
             entries.push({
               path: `/trainings/${f.id}`,
+              lastmod: formatDate(f.updatedAt),
               changefreq: "weekly",
               priority: "0.7",
             });
@@ -87,7 +86,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           for (const a of articlesRes.data) {
             entries.push({
               path: `/articles/${a.slug}`,
-              lastmod: formatDate(a.date),
+              lastmod: formatDate(a.updatedAt ?? a.date),
               changefreq: "weekly",
               priority: "0.6",
             });
@@ -98,7 +97,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             const jobPath = j.slug.startsWith("/") ? j.slug : `/${j.slug}`;
             entries.push({
               path: `/careers/offers${jobPath}`,
-              lastmod: formatDate(j.createdAt),
+              lastmod: formatDate(j.updatedAt ?? j.createdAt),
               changefreq: "monthly",
               priority: "0.6",
             });
