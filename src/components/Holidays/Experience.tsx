@@ -70,7 +70,11 @@ export function HolidayExperience() {
       </div>
       <button onClick={hideBanner} aria-label="Fermer le bandeau de fêtes" className="absolute right-2 top-2 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full hover:bg-cream/10"><X size={15} /></button>
     </div>}
-    {snow && !reduced && <div data-testid="holiday-snow" aria-hidden="true" className="holiday-snow pointer-events-none fixed inset-0 z-30 overflow-hidden">{Array.from({ length: 24 }, (_, i) => <span key={i} style={{ left: `${(i * 43) % 100}%`, width: `${3 + i % 3}px`, height: `${3 + i % 3}px`, animationDuration: `${16 + i % 9}s`, animationDelay: `${-i * 1.7}s` }} />)}</div>}
+    {snow && !reduced && <div data-testid="holiday-snow" aria-hidden="true" className="holiday-snow pointer-events-none fixed inset-0 z-30 overflow-hidden">{Array.from({ length: 32 }, (_, i) => {
+      const flake = i % 3 === 0;
+      const size = flake ? 18 + i % 7 : 6 + i % 7;
+      return <span key={i} className={flake ? "holiday-snowflake" : "holiday-snowball"} style={{ left: `${2 + (i * 43) % 94}%`, width: `${size}px`, height: `${size}px`, opacity: flake ? 0.55 : 0.4 + i % 3 * 0.1, "--snow-drift": `${i % 2 === 0 ? 30 : -30}px`, animationDuration: `${18 + i % 11}s`, animationDelay: `${-((i * 7.3) % (18 + i % 11))}s` } as CSSProperties}>{flake && <Snowflake size={size} strokeWidth={1.6} />}</span>;
+    })}</div>}
     {snow && !banner && !reduced && <button onClick={toggleSnow} className="fixed bottom-5 left-5 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs text-foreground shadow-sm"><Pause size={12} />Arrêter la neige</button>}
     {confetti && <div data-testid="holiday-confetti" aria-hidden="true" className="pointer-events-none fixed inset-0 z-60 overflow-hidden">{Array.from({ length: 42 }, (_, i) => <span key={i} className="holiday-confetti" style={{ "--confetti-x": `${((i * 47) % 100 - 50) * 1.8}vw`, "--confetti-turn": `${i * 51}deg`, backgroundColor: `var(--${i % 3 === 0 ? "sun" : i % 3 === 1 ? "clay" : "leaf"})`, animationDelay: `${i % 5 * 0.04}s` } as CSSProperties} />)}</div>}
     <Dialog open={welcome} onOpenChange={(open) => { if (!open) dismiss(); }}>

@@ -413,20 +413,29 @@ body:has([data-holiday-dialog][data-state="open"]) .site-cookie-consent {
 
 .holiday-snow>span {
   position: absolute;
-  top: -10px;
-  border-radius: 50%;
-  background: var(--foreground);
-  opacity: 0.16;
+  top: -30px;
   animation: holiday-snowfall linear infinite;
+}
+
+.holiday-snowball {
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, var(--card), var(--cream) 65%, color-mix(in oklab, var(--ink) 20%, var(--cream)));
+  border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+  box-shadow: 0 1px 4px color-mix(in oklab, var(--ink) 18%, transparent);
+}
+
+.holiday-snowflake {
+  color: var(--cream);
+  filter: drop-shadow(0 1px 1px color-mix(in oklab, var(--ink) 55%, transparent));
 }
 
 @keyframes holiday-snowfall {
   from {
-    transform: translate3d(0, -10px, 0);
+    transform: translate3d(0, -30px, 0) rotate(0deg);
   }
 
   to {
-    transform: translate3d(35px, 105vh, 0);
+    transform: translate3d(var(--snow-drift), calc(100dvh + 60px), 0) rotate(120deg);
   }
 }
 
