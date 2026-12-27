@@ -94,6 +94,14 @@ function getSections(): LegalSection[] {
                 le cadre d'une prestation.
               </li>
               <li>
+                <span className="font-bold">Avis sur les ressources numériques :</span> Après un
+                achat, le lien d'avis permet de transmettre une note, un commentaire facultatif et
+                un nom d'affichage facultatif. L'avis est associé à la ressource et à l'achat ayant
+                permis l'invitation ; le nom choisi et le commentaire sont publiés sur la fiche
+                publique de la ressource. Le formulaire d'avis ne demande pas d'adresse e-mail ni de
+                numéro de téléphone.
+              </li>
+              <li>
                 <span className="font-bold">Données de suivi de formation :</span> Informations
                 nécessaires à l'inscription, à l'accompagnement pédagogique et au suivi des
                 apprenants.
@@ -168,6 +176,12 @@ function getSections(): LegalSection[] {
               questions, assistance technique et suivi après-vente (intérêt légitime).
             </li>
             <li>
+              <span className="font-bold">La gestion des avis clients :</span> Vérifier l'accès à
+              l'avis au moyen du lien associé à l'achat, recueillir et publier les notes et avis sur
+              les ressources, calculer leur note moyenne et permettre la modification de l'avis
+              pendant les 24 heures suivant son envoi.
+            </li>
+            <li>
               <span className="font-bold">Le recrutement :</span> Évaluation des candidatures pour
               des offres d'emploi ou de stage (mesures précontractuelles).
             </li>
@@ -209,6 +223,13 @@ function getSections(): LegalSection[] {
             <li>
               <span className="font-bold">Données clients & facturation :</span> Conservées pendant
               10 ans conformément aux obligations légales et comptables.
+            </li>
+            <li>
+              <span className="font-bold">Avis sur les ressources :</span> L'avis et le nom
+              d'affichage facultatif restent visibles avec la fiche publique de la ressource. Vous
+              pouvez demander leur retrait ou leur anonymisation en contactant {SITE.email} ; les
+              données nécessaires à la preuve de la transaction peuvent être conservées selon les
+              obligations légales applicables.
             </li>
             <li>
               <span className="font-bold">Fichiers créatifs de projet :</span> Conservés pendant la
@@ -368,6 +389,11 @@ function getSections(): LegalSection[] {
                 <strong>Session de visite :</strong> Prévention des affichages multiples du module
                 de newsletter durant une même session.
               </li>
+              <li>
+                <strong>Modification d'un avis sur une ressource :</strong> Conservation temporaire
+                du jeton d'édition dans le stockage de session du navigateur, au maximum jusqu'à la
+                fin de la période de modification de 24 heures.
+              </li>
             </ul>
           </div>
 
@@ -481,7 +507,7 @@ function ConfidentialitePage() {
       badge="Protection des données"
       title="Politique de confidentialité"
       description={`Chez ${SITE.name}, nous attachons une importance capitale à la protection de vos données personnelles et à la confidentialité de vos projets créatifs. Cette politique détaille comment nous collectons, utilisons, stockons et protégeons vos informations.`}
-      lastUpdated="09 décembre 2026"
+      lastUpdated="27 décembre 2026"
       sections={getSections()}
       contactQuestion="Une question sur la gestion de vos données personnelles ?"
     />

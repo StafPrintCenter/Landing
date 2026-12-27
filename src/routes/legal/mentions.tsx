@@ -118,6 +118,21 @@ function getSections(): LegalSection[] {
               Les informations recueillies via les formulaires (demande de devis, prise de contact, avis, inscription à une formation ou candidature) telles que vos nom, prénom, adresse e-mail, numéro de téléphone et informations relatives à votre projet sont utilisées exclusivement pour traiter votre demande, assurer le suivi de la relation client et gérer nos activités de recrutement.
             </li>
             <li>
+              <span className="font-bold">Avis sur les ressources numériques :</span>{" "}
+              À la suite d'un achat, un lien permet au client de noter la ressource. La note, le
+              commentaire facultatif et le nom d'affichage facultatif sont publiés sur la fiche
+              publique de cette ressource. Le formulaire d'avis ne demande ni adresse e-mail ni
+              numéro de téléphone. Les modalités de collecte, de publication, de conservation et
+              d'exercice de vos droits sont précisées dans notre{" "}
+              <a
+                href={buildShareUrl("/legal/privacy")}
+                className="font-medium text-primary underline underline-offset-4"
+              >
+                politique de confidentialité
+              </a>
+              .
+            </li>
+            <li>
               <span className="font-bold">Données de navigation et de redirection :</span>{" "}
               Lors de l'utilisation de notre site internet ou de notre service de réduction de liens{" "}
               <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em]">
@@ -252,7 +267,7 @@ function MentionsPage() {
       badge="Document officiel"
       title="Mentions légales"
       description={`Les informations légales relatives à l'édition, l'hébergement et l'utilisation du site ${SITE.name}.`}
-      lastUpdated="09 décembre 2026"
+      lastUpdated="27 décembre 2026"
       sections={getSections()}
       contactQuestion="Une question sur ces mentions légales ?"
     />
