@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { SITE, FOOTER_LEGAL_LINKS } from "@/data/site";
 import logo from "@/assets/logos";
-import { FacebookIcon, InstagramIcon, LinkedinIcon, TiktokIcon, XIcon } from "../icons";
+import { FacebookIcon, InstagramIcon, LinkedinIcon, TiktokIcon, XIcon, YoutubeIcon } from "../icons";
 
 const SOCIAL_LINKS = [
   { href: SITE.socials.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
@@ -9,6 +9,7 @@ const SOCIAL_LINKS = [
   { href: SITE.socials.instagram, label: "Instagram", Icon: InstagramIcon },
   { href: SITE.socials.x, label: "X (Twitter)", Icon: XIcon },
   { href: SITE.socials.tiktok, label: "TikTok", Icon: TiktokIcon },
+  { href: SITE.socials.youtube, label: "Youtube", Icon: YoutubeIcon },
 ];
 
 export function FooterBrand() {

@@ -29,6 +29,7 @@ export const SITE = {
     linkedin: "https://linkedin.com/company/stafprintcenter",
     x: "https://x.com/stafprintcenter",
     tiktok: "https://www.tiktok.com/@stafprintcenter",
+    youtube: "https://www.youtube.com/@stafprintcenter",
   },
   opinion: {
     nb: "4",

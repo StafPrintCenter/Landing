@@ -101,9 +101,9 @@ export function ResourceReviews({ resource }: { resource: APIResource }) {
     },
     initialData:
       reviewSort === "newest" &&
-      reviewRating === undefined &&
-      reviewPage === 1 &&
-      reviewPerPage === 10
+        reviewRating === undefined &&
+        reviewPage === 1 &&
+        reviewPerPage === 10
         ? resource
         : undefined,
     placeholderData: (previousData) => previousData,
