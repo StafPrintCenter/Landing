@@ -115,16 +115,18 @@ export function PurchaseAside({ resource, verifiedPayment, onVerifyPayment }: Pu
         <p className="text-sm text-secondary-foreground/60">
           {isFree ? "Accès libre" : originalPrice ? "Prix promotionnel" : "Prix de la ressource"}
         </p>
-        <div className="mt-2 flex flex-wrap items-end gap-3">
-          <p className="font-display text-4xl font-bold">
+        <div className="mt-2 flex flex-nowrap items-end gap-2 md:gap-3">
+          <p className="whitespace-nowrap font-display text-[clamp(1.25rem,7vw,1.75rem)] font-bold lg:text-3xl">
             {formatResourcePrice(resource.effectivePrice)}
           </p>
           {originalPrice && (
-            <div className="flex flex-col items-end gap-1">
-              <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground">
+            <div className="flex shrink-0 flex-col items-center gap-1">
+              <span className="whitespace-nowrap rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-primary-foreground lg:px-2.5 lg:text-xs">
                 -{discount}%
               </span>
-              <s className="text-lg text-secondary-foreground/50">{originalPrice}</s>
+              <s className="whitespace-nowrap text-sm text-secondary-foreground/50 lg:text-base">
+                {originalPrice}
+              </s>
             </div>
           )}
         </div>
