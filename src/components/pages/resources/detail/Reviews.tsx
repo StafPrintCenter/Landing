@@ -191,7 +191,11 @@ export function ResourceReviews({ resource }: { resource: APIResource }) {
                 </span>
               </>
             )}
-            <span>{reviewsCount ?? reviews.length} avis</span>
+            <span>
+              {(reviewsCount ?? reviews.length) === 0
+                ? "Pas encore noté"
+                : `${reviewsCount ?? reviews.length} avis`}
+            </span>
           </div>
           {hasReviewsToExpand && (
             <button

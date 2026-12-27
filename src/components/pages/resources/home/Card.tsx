@@ -103,7 +103,9 @@ export function ResourceHomeCard({ resource }: { resource: APIResource }) {
                     ) : (
                       <MessageSquareText size={12} />
                     )}
-                    {resource.reviewsCount} avis
+                    {resource.reviewsCount === 0
+                      ? "Pas encore noté"
+                      : `${resource.reviewsCount} avis`}
                   </span>
                 )}
                 {discount !== null && resource.originalPrice !== null && (
